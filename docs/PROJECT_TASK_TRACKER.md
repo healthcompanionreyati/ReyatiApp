@@ -94,11 +94,12 @@ This file is the persistent source of truth for implementation work. Every batch
 
 ## Next unblocked implementation queue
 
-- [ ] **NEXT — QV-DEMO-01: validated investor-demo synchronization** — copy only a verified main release, then apply synthetic personas, guided tours, and persistent concept labels in the separate demo application.
+- [x] **DONE — QV-DEMO-01: validated investor-demo synchronization** — production release `dbcd2f2` was synchronized into the isolated investor application, the synthetic persona overlay and guided intelligence lab were preserved, and the private demo was deployed at [qivaya-investor-demo.amaanmalik12.chatgpt.site/demo](https://qivaya-investor-demo.amaanmalik12.chatgpt.site/demo). Production `www.qivaya.com` was not changed.
+- No unblocked implementation task remains. Continue the first blocked item only after its named dependency is available.
 
 ## Blocked external activation work
 
-- [ ] **BLOCKED — QV-QA-02: complete authenticated journey evidence** — the privacy-safe read-only patient/provider/admin verifier and runbook are implemented; production completion requires a dedicated short-lived synthetic provider session. Patient/admin passed with the current account and provider access correctly failed closed.
+- [ ] **BLOCKED — QV-QA-02: complete authenticated journey evidence** — the privacy-safe read-only patient/provider/admin verifier and runbook are implemented. Patient and admin pages pass with the current account. The provider shell renders, but production provider schedule and patient APIs return `403` because the signed-in account has no active organization membership or verified provider profile. Completion requires a dedicated short-lived synthetic provider account or an explicitly approved synthetic membership/profile assignment, followed by the three-role verifier.
 - [ ] **BLOCKED — QV-PILOT-01: real-patient controlled pilot** — requires named clinical, privacy, security, incident, verification, and pilot-operations owners plus agreements and approval evidence.
 - [ ] **BLOCKED — QV-PAY-01: live checkout, refunds, and settlement** — requires approved commercial model, Stripe mode/credentials, finance owners, and controlled acceptance evidence.
 - [ ] **BLOCKED — QV-DOC-03: production malware-scanner activation** — requires approved private-processing contract, credentials, PDF assurance, security review, and named quarantine ownership.
@@ -132,6 +133,7 @@ This file is the persistent source of truth for implementation work. Every batch
 | 2026-08-26 | Provider care-delivery experience batch | Added one provider-console geometry, mobile-navigation, action-form, and dark-theme contract across ten care-delivery workspaces | Current `main` |
 | 2026-08-26 | Partner and admin operations experience batch | Added one operational-console geometry, queue, form, mobile-navigation, and dark-theme contract across twenty partner and governance workspaces | Current `main` |
 | 2026-08-26 | Application-wide UI completion | Added a final shared contract across all 334 patient, provider, partner, admin, authentication, and system routes; completed QV-UX-02 | Current `main` |
+| 2026-08-26 | Investor demo synchronization | Mirrored verified production release `dbcd2f2` into the isolated demo, preserved synthetic personas and the guided intelligence lab, passed the production build and focused rendered suite, and deployed the private Qivaya investor-demo URL | Demo `2032fc0` |
 
 ## Required update sequence
 

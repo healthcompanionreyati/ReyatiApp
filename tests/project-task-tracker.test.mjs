@@ -11,12 +11,15 @@ test("the repository has one persistent task tracker linked from the README", ()
   assert.match(tracker, /^# Qivaya delivery task tracker/m);
 });
 
-test("the task tracker uses stable statuses and has exactly one active batch", () => {
+test("the task tracker uses stable statuses and has at most one active batch", () => {
   for (const status of ["DONE", "IN PROGRESS", "NEXT", "BLOCKED", "DEFERRED"]) {
     assert.match(tracker, new RegExp(`\\b${status}\\b`));
   }
   const activeTasks = tracker.match(/^- \[ \] \*\*IN PROGRESS — QV-[A-Z]+-\d+:/gm) ?? [];
-  assert.equal(activeTasks.length, 1);
+  assert.ok(activeTasks.length <= 1);
+  if (activeTasks.length === 0) {
+    assert.match(tracker, /No unblocked implementation task remains\./);
+  }
 });
 
 test("external activation work remains visibly blocked", () => {
