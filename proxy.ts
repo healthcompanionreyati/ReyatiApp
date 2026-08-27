@@ -40,7 +40,7 @@ const withClerk = clerkMiddleware(
 
 export default clerkEnabled
   ? withClerk
-  : function sitesCompatibilityProxy(_request: NextRequest) {
+  : function sitesCompatibilityProxy() {
       return NextResponse.next();
     };
 

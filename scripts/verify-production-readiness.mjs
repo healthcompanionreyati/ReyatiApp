@@ -1,5 +1,6 @@
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { normalizeVerificationOrigin, readVerificationBody, releaseMatches } from "./verification-contracts.mjs";
 
 const DEFAULT_BASE_URL = "https://www.qivaya.com";
 const TRANSIENT_STATUSES = new Set([408, 425, 429, 500, 502, 503, 504]);
@@ -15,8 +16,9 @@ export const productionChecks = [
 ];
 
 export async function verifyProductionReadiness(options = {}) {
-  const baseUrl = normalizeBaseUrl(options.baseUrl ?? process.env.QIVAYA_BASE_URL ?? DEFAULT_BASE_URL);
+  const baseUrl = normalizeVerificationOrigin(options.baseUrl ?? process.env.QIVAYA_BASE_URL ?? DEFAULT_BASE_URL);
   const expectedRelease = options.expectedRelease ?? process.env.QIVAYA_EXPECTED_RELEASE ?? "";
+  if (expectedRelease && !releaseMatches(expectedRelease, expectedRelease)) throw new Error("Expected release must be a Git SHA of 7 to 40 hexadecimal characters");
   const fetchImpl = options.fetchImpl ?? globalThis.fetch;
   const timeoutMs = positiveInteger(options.timeoutMs, 10_000);
   const retries = nonNegativeInteger(options.retries, 2);
@@ -52,15 +54,32 @@ async function runCheck({ baseUrl, check, expectedRelease, fetchImpl, retries, t
 
   for (let attempt = 1; attempt <= retries + 1; attempt += 1) {
     try {
-      const response = await fetchImpl(new URL(check.path, baseUrl), {
-        redirect: "follow",
+      const requestUrl = new URL(check.path, baseUrl);
+      if (requestUrl.origin !== baseUrl) throw new Error("unexpected_origin");
+      const init = {
+        method: "GET",
+        redirect: "manual",
         headers: {
           Accept: check.kind === "health" ? "application/json" : "text/html,application/xhtml+xml",
           "User-Agent": "Qivaya-Production-Readiness/2.0",
         },
         signal: AbortSignal.timeout(timeoutMs),
-      });
-      lastResult = await validateResponse({ baseUrl, check, expectedRelease, response });
+      };
+      let response = await fetchImpl(requestUrl, init);
+      let finalUrl = requestUrl;
+      let redirectError = "";
+      for (let redirects = 0; response.status >= 300 && response.status < 400; redirects += 1) {
+        const location = response.headers.get("location");
+        await response.body?.cancel();
+        if (!location || redirects >= 3 || check.kind === "health") { redirectError = "unexpected_redirect"; break; }
+        const next = new URL(location, finalUrl);
+        if (next.origin !== baseUrl || next.username || next.password) { redirectError = "unexpected_redirect_origin"; break; }
+        finalUrl = next;
+        response = await fetchImpl(finalUrl, init);
+      }
+      lastResult = redirectError
+        ? failureResult(check, redirectError)
+        : await validateResponse({ baseUrl, check, expectedRelease, response, responseUrl: finalUrl.href });
       lastResult.attempts = attempt;
       if (lastResult.ok || !TRANSIENT_STATUSES.has(response.status)) break;
     } catch (error) {
@@ -74,8 +93,8 @@ async function runCheck({ baseUrl, check, expectedRelease, fetchImpl, retries, t
   return { ...lastResult, durationMs: Date.now() - startedAt };
 }
 
-async function validateResponse({ baseUrl, check, expectedRelease, response }) {
-  const finalUrl = safePublicUrl(response.url || new URL(check.path, baseUrl).href);
+async function validateResponse({ baseUrl, check, expectedRelease, response, responseUrl }) {
+  const finalUrl = safePublicUrl(response.url || responseUrl);
   const headers = validateSecurityHeaders(response.headers, baseUrl, check.kind);
   const base = {
     name: check.name,
@@ -86,7 +105,9 @@ async function validateResponse({ baseUrl, check, expectedRelease, response }) {
     headers: headers.values,
   };
 
+  if (new URL(finalUrl).origin !== baseUrl || response.redirected) return { ...base, ok: false, reason: "unexpected_redirect_origin" };
   if (!response.ok) return { ...base, ok: false, reason: `http_${response.status}` };
+  if (response.status !== 200) return { ...base, ok: false, reason: "unexpected_success_status" };
   if (!headers.ok) return { ...base, ok: false, reason: headers.reason };
 
   if (check.kind === "health") {
@@ -96,15 +117,15 @@ async function validateResponse({ baseUrl, check, expectedRelease, response }) {
     }
     let payload;
     try {
-      payload = await response.json();
+      payload = JSON.parse(await readVerificationBody(response));
     } catch {
       return { ...base, ok: false, reason: "invalid_health_json" };
     }
     const requiredChecks = ["application", "database", "pilotData", "providerCatalog"];
     if (payload?.status !== "ok" || requiredChecks.some((name) => payload?.checks?.[name] !== "ok")) {
-      return { ...base, ok: false, reason: "health_degraded", release: payload?.release ?? null };
+      return { ...base, ok: false, reason: "health_degraded", release: releaseMatches(payload?.release, payload?.release) ? payload.release : null };
     }
-    if (typeof payload.release !== "string" || payload.release.length === 0) {
+    if (!releaseMatches(payload.release, payload.release)) {
       return { ...base, ok: false, reason: "release_missing", release: null };
     }
     if (expectedRelease && !releaseMatches(payload.release, expectedRelease)) {
@@ -117,16 +138,18 @@ async function validateResponse({ baseUrl, check, expectedRelease, response }) {
   if (!contentType.toLowerCase().includes("text/html")) {
     return { ...base, ok: false, reason: "invalid_html_content_type" };
   }
-  const body = (await response.text()).toLowerCase();
+  const body = (await readVerificationBody(response)).toLowerCase();
   if (!body.includes("qivaya")) return { ...base, ok: false, reason: "brand_identity_missing" };
   if (NOT_FOUND_MARKERS.some((marker) => body.includes(marker))) {
     return { ...base, ok: false, reason: "not_found_page_rendered" };
   }
   if (check.kind === "protected-html") {
     const finalPath = new URL(finalUrl).pathname;
-    if (finalPath !== check.path && !finalPath.startsWith("/sign-in")) {
+    if (finalPath !== check.path && !/^\/sign-in(?:\/|$)/.test(finalPath)) {
       return { ...base, ok: false, reason: "unexpected_auth_redirect" };
     }
+  } else if (new URL(finalUrl).pathname !== check.path) {
+    return { ...base, ok: false, reason: "unexpected_page_redirect" };
   }
   return { ...base, ok: true, reason: "ready" };
 }
@@ -159,15 +182,6 @@ function failureResult(check, reason) {
   return { name: check.name, path: check.path, status: 0, finalUrl: null, ok: false, reason, attempts: 0, headers: {} };
 }
 
-function normalizeBaseUrl(value) {
-  const url = new URL(value);
-  if (!["http:", "https:"].includes(url.protocol)) throw new Error("QIVAYA_BASE_URL must use HTTP or HTTPS");
-  url.pathname = "/";
-  url.search = "";
-  url.hash = "";
-  return url.href.replace(/\/$/, "");
-}
-
 function safePublicUrl(value) {
   const url = new URL(value);
   url.username = "";
@@ -175,10 +189,6 @@ function safePublicUrl(value) {
   url.search = "";
   url.hash = "";
   return url.href.replace(/\/$/, url.pathname === "/" ? "/" : "");
-}
-
-function releaseMatches(actual, expected) {
-  return actual === expected || actual.startsWith(expected) || expected.startsWith(actual);
 }
 
 function positiveInteger(value, fallback) {

@@ -41,9 +41,11 @@ function runtimeBoundary() {
   };
 }
 
-function parseMetadata(value: string | null) {
-  try { return value ? JSON.parse(value) as Record<string, unknown> : {}; }
-  catch { return {}; }
+function withoutMembers<T extends { members: unknown }>(value: T) {
+  const { members, ...plan } = value;
+  // Internal participant identities must never enter the public workspace DTO.
+  void members;
+  return plan;
 }
 
 async function collect(userId: string) {
@@ -124,8 +126,8 @@ export async function getPilotParticipantRehearsalCentre(userId: string, request
     generatedAt: new Date().toISOString(),
     suiteVersion,
     ...runtimeBoundary(),
-    plans: data.plans.map(({ members: _members, ...plan }) => plan),
-    selectedPlan: selectedPlan ? (({ members: _members, ...plan }) => plan)(selectedPlan) : null,
+    plans: data.plans.map(withoutMembers),
+    selectedPlan: selectedPlan ? withoutMembers(selectedPlan) : null,
   };
 }
 

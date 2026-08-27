@@ -23,9 +23,9 @@ const arabicChecks: Record<string, string> = {
   external_effects: "الإرسال الخارجي ومنح الوصول محظوران",
 };
 
-async function requestCentre(planId?: string) {
+async function requestCentre(planId?: string, signal?: AbortSignal) {
   const query = planId ? `?planId=${encodeURIComponent(planId)}` : "";
-  const response = await fetch(`/api/admin/pilot-participant-rehearsal${query}`, { cache: "no-store", credentials: "same-origin" });
+  const response = await fetch(`/api/admin/pilot-participant-rehearsal${query}`, { cache: "no-store", credentials: "same-origin", signal });
   const payload = await response.json().catch(() => ({})) as { data?: Centre; message?: string; error?: string };
   if (response.status === 401) {
     window.location.assign(`/sign-in?redirect_url=${encodeURIComponent("/admin/pilot-participant-rehearsal")}`);
@@ -54,7 +54,19 @@ export default function PilotParticipantRehearsalPage() {
     finally { setLoading(false); }
   }, []);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    const controller = new AbortController();
+    void requestCentre(undefined, controller.signal)
+      .then((next) => {
+        if (controller.signal.aborted) return;
+        setData(next); setPlanId(next.selectedPlan?.id ?? "");
+      })
+      .catch((cause) => {
+        if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : "Participant rehearsal is unavailable");
+      })
+      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    return () => controller.abort();
+  }, []);
 
   async function run() {
     if (!data?.selectedPlan) return;

@@ -63,3 +63,11 @@ test("evidence export is aggregate-only and journey is discoverable", async () =
   assert.match(adr, /All seven participant and pilot runtime flags must remain disabled/);
   assert.match(accessibility, /Participant journey rehearsal/);
 });
+
+test("initial workspace loading cancels on unmount without synchronous effect state writes", async () => {
+  const page = await read("app/admin/pilot-participant-rehearsal/page.tsx");
+  assert.match(page, /requestCentre\(undefined, controller\.signal\)/);
+  assert.match(page, /return \(\) => controller\.abort\(\)/);
+  assert.match(page, /if \(controller\.signal\.aborted\) return/);
+  assert.doesNotMatch(page, /useEffect\(\(\) => \{ void load\(\)/);
+});

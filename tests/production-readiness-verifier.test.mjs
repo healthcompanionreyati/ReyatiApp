@@ -98,3 +98,39 @@ function serverUrl(server) {
   if (!address || typeof address === "string") throw new Error("Test server is not listening");
   return `http://127.0.0.1:${address.port}`;
 }
+
+test("production redirects never leave the intended origin", async () => {
+  const seen = [];
+  const result = await verifyProductionReadiness({ baseUrl: "https://www.qivaya.com", retries: 0, checks: [{ name: "home", path: "/", kind: "html" }], fetchImpl: async (url) => {
+    seen.push(String(url));
+    return new Response("", { status: 302, headers: { Location: "https://other.invalid/?token=private" } });
+  } });
+  assert.equal(seen.length, 1);
+  assert.equal(result.passed, false);
+  assert.equal(result.checks[0].reason, "unexpected_redirect_origin");
+  assert.doesNotMatch(JSON.stringify(result), /token=private/);
+});
+
+test("release identity cannot pass using an underspecified or shorter actual SHA", async (t) => {
+  const server = await listen((_request, response) => {
+    response.writeHead(200, { ...securityHeaders, "Cache-Control": "no-store", "Content-Type": "application/json" });
+    response.end(JSON.stringify({ status: "ok", checks: { application: "ok", database: "ok", pilotData: "ok", providerCatalog: "ok" }, release: "abc1234" }));
+  });
+  t.after(() => server.close());
+  const result = await verifyProductionReadiness({ baseUrl: serverUrl(server), expectedRelease: "abc123456789", checks: [{ name: "health", path: "/api/health", kind: "health" }], retries: 0 });
+  assert.equal(result.checks[0].reason, "release_mismatch");
+  await assert.rejects(verifyProductionReadiness({ baseUrl: serverUrl(server), expectedRelease: "a" }), /Git SHA/);
+});
+
+test("a public route redirected to sign-in is not a successful public page check", async (t) => {
+  const server = await listen((request, response) => {
+    if (request.url === "/providers") {
+      response.writeHead(307, { Location: "/sign-in" }); response.end(); return;
+    }
+    response.writeHead(200, { ...securityHeaders, "Content-Type": "text/html" });
+    response.end("<title>Sign in · Qivaya</title>");
+  });
+  t.after(() => server.close());
+  const result = await verifyProductionReadiness({ baseUrl: serverUrl(server), checks: [{ name: "providers", path: "/providers", kind: "html" }], retries: 0 });
+  assert.equal(result.checks[0].reason, "unexpected_page_redirect");
+});

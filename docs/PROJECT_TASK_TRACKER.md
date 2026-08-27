@@ -18,7 +18,7 @@ This file is the persistent source of truth for implementation work. Every batch
 | --- | --- |
 | Production | [www.qivaya.com](https://www.qivaya.com) |
 | Git branch | `main` |
-| Verified release | Current `main`; authoritative SHA is returned by `/api/health` |
+| Source / deployment identity | Current `main` is locally verified; check `/api/health` for the deployed SHA. A branch commit is not a deployment. |
 | Application pages | 334 |
 | API routes | 339 |
 | Automated test files | 155 |
@@ -28,9 +28,11 @@ This file is the persistent source of truth for implementation work. Every batch
 | Protected object storage | Cloudflare R2 adapter and guarded document lifecycle |
 | Authentication | Clerk |
 | Transactional email | Resend integration and webhook foundation |
-| Production health | Application, database, synthetic pilot data, and provider catalogue healthy |
+| Production health | Previously recorded healthy; not rechecked by the local branch-completion gate |
 
 ## Active batch
+
+- [x] **DONE — QV-QA-04: active-branch release-gate hardening** — authenticated API contracts and role isolation, bounded credential-safe requests, complete/fresh release evidence, and explicit migration application counts are enforced. Fixed the pre-existing rehearsal-page effect error and unused-code lint warnings. Typecheck, lint, all 1,125 tests, both application builds, and both worker typechecks passed. [Branch handoff](evidence/branch-completion-2026-08-27.md). No production permission or vendor activation changes.
 
 - [x] **DONE — QV-UX-02: application-wide visual remediation**
   - Completed group: notification-preference governance, patient-profile governance, and provider team-access governance.
@@ -42,6 +44,7 @@ This file is the persistent source of truth for implementation work. Every batch
   - Completed group: provider care plans, diagnostic imaging, insurance, pharmacy, laboratory, encounter continuity, follow-up actions, intake review, accommodation requests, and preparation guides.
   - Completed group: ten partner onboarding/fulfilment/settlement workspaces and ten matching admin benefits, clinical-service, partner, care-plan, and appointment-journey governance workspaces.
   - Completed application-wide contract: all 334 routed workspaces now share containment, responsive navigation, mobile forms, table overflow, dialog sizing, readable dark surfaces, RTL-safe alignment, focus visibility, and reduced-motion behavior.
+  - This is implementation/automated-contract completion, not final visual acceptance. Signed-in desktop/mobile, light/dark, Arabic, and assistive-technology acceptance remain separate from a passing build.
 
 ## Completed foundation
 
@@ -95,11 +98,11 @@ This file is the persistent source of truth for implementation work. Every batch
 ## Next unblocked implementation queue
 
 - [x] **DONE — QV-DEMO-01: validated investor-demo synchronization** — production release `dbcd2f2` was synchronized into the isolated investor application, the synthetic persona overlay and guided intelligence lab were preserved, and the private demo was deployed at [qivaya-investor-demo.amaanmalik12.chatgpt.site/demo](https://qivaya-investor-demo.amaanmalik12.chatgpt.site/demo). Production `www.qivaya.com` was not changed.
-- No unblocked implementation task remains. Continue the first blocked item only after its named dependency is available.
+- No unblocked implementation task remains. External activation and final acceptance tasks below remain blocked independently; this does not mean the product is approved for an unrestricted clinical launch.
 
 ## Blocked external activation work
 
-- [ ] **BLOCKED — QV-QA-02: complete authenticated journey evidence** — the privacy-safe read-only patient/provider/admin verifier and runbook are implemented. Patient and admin pages pass with the current account. The provider shell renders, but production provider schedule and patient APIs return `403` because the signed-in account has no active organization membership or verified provider profile. Completion requires a dedicated short-lived synthetic provider account or an explicitly approved synthetic membership/profile assignment, followed by the three-role verifier.
+- [ ] **BLOCKED — QV-QA-02: complete authenticated journey evidence** — the privacy-safe patient/provider/admin verifier and runbook are implemented. Prior page checks with the current account are not a complete role-isolation pass. Last observed provider schedule/patient APIs returned `403` because the account lacked organization membership and a verified provider profile. Completion requires three approved least-privilege short-lived test sessions, including a verified organization-scoped provider with no platform-admin role, followed by the 22-check verifier and signed-in interaction/visual acceptance. Do not bypass verification or publish fictional clinicians as real care.
 - [ ] **BLOCKED — QV-PILOT-01: real-patient controlled pilot** — requires named clinical, privacy, security, incident, verification, and pilot-operations owners plus agreements and approval evidence.
 - [ ] **BLOCKED — QV-PAY-01: live checkout, refunds, and settlement** — requires approved commercial model, Stripe mode/credentials, finance owners, and controlled acceptance evidence.
 - [ ] **BLOCKED — QV-DOC-03: production malware-scanner activation** — requires approved private-processing contract, credentials, PDF assurance, security review, and named quarantine ownership.
@@ -134,6 +137,7 @@ This file is the persistent source of truth for implementation work. Every batch
 | 2026-08-26 | Partner and admin operations experience batch | Added one operational-console geometry, queue, form, mobile-navigation, and dark-theme contract across twenty partner and governance workspaces | Current `main` |
 | 2026-08-26 | Application-wide UI completion | Added a final shared contract across all 334 patient, provider, partner, admin, authentication, and system routes; completed QV-UX-02 | Current `main` |
 | 2026-08-26 | Investor demo synchronization | Mirrored verified production release `dbcd2f2` into the isolated demo, preserved synthetic personas and the guided intelligence lab, passed the production build and focused rendered suite, and deployed the private Qivaya investor-demo URL | Demo `2032fc0` |
+| 2026-08-27 | Active-branch completion | Hardened both verifiers and release evidence; fixed rehearsal initial loading and lint blockers; 1,125 tests, lint/typecheck, both builds, and both worker typechecks passed. External activations remain blocked. | Local `main`; not pushed or deployed |
 
 ## Required update sequence
 
@@ -141,5 +145,5 @@ This file is the persistent source of truth for implementation work. Every batch
 2. Implement a complete batch, not a single cosmetic fragment.
 3. Run one consolidated focused test gate and one production build for the batch.
 4. If clean, mark the task `DONE`, select the next item, and update the completion log in the same commit.
-5. Push once and verify the production deployment, health endpoint, and runtime errors.
+5. For an authorized deployment batch, push once and verify the production deployment, health endpoint, and runtime errors. For branch-only work, record the local commit without claiming a deployment.
 6. Leave external-intervention items `BLOCKED`; do not silently activate them.

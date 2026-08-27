@@ -20,6 +20,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Downloaded inspection artifacts and generated vendor declarations.
+    "work/**",
+    "workers/**/worker-configuration.d.ts",
   ]),
 ]);
 
