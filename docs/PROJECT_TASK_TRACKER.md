@@ -21,7 +21,7 @@ This file is the persistent source of truth for implementation work. Every batch
 | Source / deployment identity | Current `main` is locally verified; check `/api/health` for the deployed SHA. A branch commit is not a deployment. |
 | Application pages | 334 |
 | API routes | 339 |
-| Automated test files | 155 |
+| Automated test files | 156 |
 | Expand-only migrations | 114 |
 | Hosting | Vercel production |
 | Database | Cloudflare D1 |
@@ -32,9 +32,11 @@ This file is the persistent source of truth for implementation work. Every batch
 
 ## Active batch
 
-**Closed — no active implementation batch.** The work below was completed on `main`, most recently in `a737399`. There are no remaining tracked implementation edits from that batch. This is local branch completion, not a push, deployment, or final product acceptance.
+**Closed — provider acceptance and schedule recovery.** The approved synthetic provider application is pending and unpublished. Live UI checks confirmed patient/admin restrictions; the misleading empty schedule on denied access is corrected locally. Thirteen focused regression tests, typecheck, targeted lint, and the Vercel production build passed. The correction is committed with this tracker update, not pushed or deployed. QV-QA-02 remains blocked independently.
 
 ## Completed implementation batches
+
+- [x] **DONE — QV-PRO-06: provider schedule recovery states** — denied/unavailable schedules no longer show false zero counts or empty success; setup recovery is linked directly; stale patient rows and drawers clear when access is lost; appointment action errors remain distinct from read failures. Thirteen focused handler/render regressions, typecheck, targeted lint, and the Vercel build passed. [Setup and recovery evidence](evidence/provider-setup-2026-08-28.md). Local implementation only; no verification bypass or deployment.
 
 - [x] **DONE — QV-QA-04: active-branch release-gate hardening** — authenticated API contracts and role isolation, bounded credential-safe requests, complete/fresh release evidence, and explicit migration application counts are enforced. Fixed the pre-existing rehearsal-page effect error and unused-code lint warnings. Typecheck, lint, all 1,125 tests, both application builds, and both worker typechecks passed. [Branch handoff](evidence/branch-completion-2026-08-27.md). No production permission or vendor activation changes.
 
@@ -110,6 +112,10 @@ No unblocked implementation task remains. External activation and final acceptan
 ## Blocked external activation work
 
 - [ ] **BLOCKED — QV-QA-02: complete authenticated journey evidence** — the privacy-safe patient/provider/admin verifier and runbook are implemented. Prior page checks with the current account are not a complete role-isolation pass. Last observed provider schedule/patient APIs returned `403` because the account lacked organization membership and a verified provider profile. Completion requires three approved least-privilege short-lived test sessions, including a verified organization-scoped provider with no platform-admin role, followed by the 22-check verifier and signed-in interaction/visual acceptance. Do not bypass verification or publish fictional clinicians as real care.
+  - **2026-08-28 setup progress:** confirmed the existing pilot organization owner's access and, after explicit approval, created one seven-day Practitioner invitation for the selected separate test identity. The UI shows pending acceptance, expiry 2026-09-04, and five existing active members unchanged. The secure link is displayed in the browser only; no token is stored in this tracker. No automatic email delivery was performed. Recipient sign-in/acceptance, provider profile setup, and role-isolation verification remain outstanding; no provider was newly verified or published.
+  - **Recipient registration and acceptance confirmed:** the selected test identity signed in successfully and, after explicit approval, accepted the Practitioner invitation on 2026-08-28. The production UI confirmed “Organization invitation accepted.” Team & permissions remains organization-owner/admin-only, as expected for this role. Provider profile setup and full role-isolation evidence remain outstanding; this acceptance did not grant platform-admin access, verify a provider, or publish services.
+  - **Synthetic provider application submitted:** after explicit approval, submitted reference `SYN-QV-TEST-001` for the selected Practitioner in Qivaya Pilot Medical Centre, specialty “Synthetic test only - not clinical care,” English, zero experience, gender unspecified, and a biography explicitly prohibiting real clinical use/publication. The production UI confirmed “Provider profile submitted for verification,” status `pending`, and zero services. No licence was verified, profile published, or patient booking enabled. Full authenticated journey verification remains blocked on an approved verification/test-environment arrangement; this pending application is not a completed provider acceptance pass.
+  - **Restriction checks recorded:** signed-in provider schedule/patients and platform overview displayed their expected access restrictions. No full HTTP status, mutation workflow, or three-role verification pass is claimed. [Setup and recovery evidence](evidence/provider-setup-2026-08-28.md). Continue positive workflow testing only with an isolated synthetic staging environment or a legitimately verified production provider under an approved test plan.
 - [ ] **BLOCKED — QV-PILOT-01: real-patient controlled pilot** — requires named clinical, privacy, security, incident, verification, and pilot-operations owners plus agreements and approval evidence.
 - [ ] **BLOCKED — QV-PAY-01: live checkout, refunds, and settlement** — requires approved commercial model, Stripe mode/credentials, finance owners, and controlled acceptance evidence.
 - [ ] **BLOCKED — QV-DOC-03: production malware-scanner activation** — requires approved private-processing contract, credentials, PDF assurance, security review, and named quarantine ownership.
@@ -129,6 +135,7 @@ No unblocked implementation task remains. External activation and final acceptan
 
 | Date | Batch | Result | Release |
 | --- | --- | --- | --- |
+| 2026-08-28 | Provider test setup and schedule recovery | Approved pending synthetic profile created; UI restrictions confirmed; schedule failure/empty-state correction and 13 focused regressions validated | Local only; not deployed |
 | 2026-08-25 | Core responsive layouts | Patient wallet, provider discovery/console, and audit geometry stabilized | `f9fb9a8` |
 | 2026-08-25 | Admin/account UI stability | Admin, operations, organizations, account profile, dark theme, and document-family regression contracts | `420dc55` |
 | 2026-08-25 | System-health title recovery | Restored the bilingual production document title after live verification | `ab1f3ad` |

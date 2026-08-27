@@ -38,21 +38,36 @@ export default function ProviderConsole() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState<Action | null>(null);
   const [error, setError] = useState("");
+  const [scheduleError, setScheduleError] = useState("");
+  const [accessDenied, setAccessDenied] = useState(false);
   const [notice, setNotice] = useState("");
   const [confirmDecline, setConfirmDecline] = useState(false);
   const [referenceTime] = useState(() => Date.now());
 
   const loadAppointments = useCallback(async (signal?: AbortSignal) => {
-    setLoading(true); setError("");
+    setLoading(true); setError(""); setScheduleError(""); setAccessDenied(false);
+    setSelectedId(null); setConfirmDecline(false);
     try {
       const response = await fetch("/api/provider/appointments", { cache: "no-store", signal });
-      if (response.status === 401) { window.location.assign("/sign-in?redirect_url=%2Fprovider"); return; }
-      const payload = await response.json().catch(() => ({})) as { appointments?: Appointment[]; message?: string; error?: string };
-      if (!response.ok) throw new Error(ar ? (response.status === 403 ? "يلزم ملف مقدم رعاية موثّق." : "تعذر تحميل جدولك.") : payload.message || (response.status === 403 ? "A verified provider profile is required." : "Unable to load your schedule."));
-      setAppointments(payload.appointments || []);
+      if (signal?.aborted) return;
+      if (response.status === 401) {
+        setAppointments([]);
+        setScheduleError(ar ? "يلزم تسجيل الدخول لعرض الجدول." : "Sign in to view your schedule.");
+        window.location.assign("/sign-in?redirect_url=%2Fprovider"); return;
+      }
+      if (response.status === 403) {
+        setAppointments([]); setAccessDenied(true);
+        setScheduleError(ar ? "يتطلب عرض الجدول ملف مقدم رعاية موثّقاً وعضوية نشطة في المؤسسة. راجع حالة إعداد حسابك." : "Your schedule requires a verified provider profile and active organization membership. Review your setup status to continue.");
+        return;
+      }
+      const payload = await response.json().catch(() => null) as { appointments?: Appointment[] } | null;
+      if (signal?.aborted) return;
+      if (!response.ok || !Array.isArray(payload?.appointments)) throw new Error("Unable to load schedule");
+      setAppointments(payload.appointments);
     } catch (caught) {
-      if (caught instanceof DOMException && caught.name === "AbortError") return;
-      setError(ar ? "تعذر تحميل جدولك." : caught instanceof Error ? caught.message : "Unable to load your schedule.");
+      if (signal?.aborted || (caught instanceof DOMException && caught.name === "AbortError")) return;
+      setAppointments([]);
+      setScheduleError(ar ? "تعذر تحميل جدولك. أعد المحاولة لعرض أحدث المواعيد." : "Your schedule could not be loaded. Try again to see the latest appointments.");
     } finally { if (!signal?.aborted) setLoading(false); }
   }, [ar]);
 
@@ -62,7 +77,8 @@ export default function ProviderConsole() {
     return () => controller.abort();
   }, [loadAppointments]);
 
-  const selected = appointments.find((item) => item.id === selectedId) || null;
+  const scheduleReady = !loading && !scheduleError;
+  const selected = scheduleReady ? appointments.find((item) => item.id === selectedId) || null : null;
   const visible = useMemo(() => appointments.filter((item) => {
     if (filter === "attention") return item.status === "pending";
     if (filter === "upcoming") return !terminalStatuses.includes(item.status) && new Date(item.scheduledEnd).valueOf() > referenceTime;
@@ -90,6 +106,16 @@ export default function ProviderConsole() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ appointmentId: selected.id, version: selected.version, action }),
       });
+      if (response.status === 401) {
+        setAppointments([]); setSelectedId(null); setConfirmDecline(false);
+        setScheduleError(ar ? "يلزم تسجيل الدخول لعرض الجدول." : "Sign in to view your schedule.");
+        window.location.assign("/sign-in?redirect_url=%2Fprovider"); return;
+      }
+      if (response.status === 403) {
+        setAppointments([]); setSelectedId(null); setConfirmDecline(false); setAccessDenied(true);
+        setScheduleError(ar ? "لم يعد حسابك يملك صلاحية إدارة هذا الجدول. راجع إعداد مقدم الرعاية." : "Your account no longer has permission to manage this schedule. Review your provider setup.");
+        return;
+      }
       const payload = await response.json().catch(() => ({})) as { appointment?: { status: string; version: number }; message?: string };
       if (!response.ok || !payload.appointment) throw new Error(ar ? "تعذر تحديث الموعد." : payload.message || "The appointment could not be updated.");
       setAppointments((items) => items.map((item) => item.id === selected.id ? { ...item, ...payload.appointment } : item));
@@ -106,7 +132,7 @@ export default function ProviderConsole() {
       <a href="/provider" className="provider-logo"><img src="/brand/qivaya-logo-reversed.png" alt="Qivaya"/><span>{ar ? "بوابة مقدم الرعاية" : "Provider console"}</span></a>
       <div className="facility-chip"><span>RC</span><div><b>{ar ? "مساحة مقدم الرعاية" : "Provider workspace"}</b><small>{ar ? "عرض ممارس موثّق" : "Authenticated practitioner view"}</small></div></div>
       <nav className="provider-nav">
-        <a className="provider-nav-link active" href="/provider"><span>◫</span>{ar ? "المواعيد" : "Appointments"}{counts.attention > 0 && <em>{counts.attention}</em>}</a>
+        <a className="provider-nav-link active" href="/provider"><span>◫</span>{ar ? "المواعيد" : "Appointments"}{scheduleReady && counts.attention > 0 && <em>{counts.attention}</em>}</a>
         <a className="provider-nav-link" href="/provider/virtual-care"><span>◉</span>{ar ? "الرعاية الافتراضية" : "Virtual care"}</a>
         <a className="provider-nav-link" href="/provider/messages"><span>✦</span>{ar ? "رسائل المتابعة" : "Follow-up messages"}</a>
         <a className="provider-nav-link" href="/provider/referrals"><span>↗</span>{ar ? "الإحالات" : "Referrals"}</a>
@@ -152,23 +178,23 @@ export default function ProviderConsole() {
         <div className="provider-welcome"><div><p>{ar ? "عمليات المواعيد" : "Appointment operations"}</p><h1>{ar ? "جدولك السريري" : "Your clinical schedule"}</h1><span>{ar ? "راجع طلبات المرضى الحقيقية وانقل كل حجز عبر دورة حياة قابلة للتدقيق." : "Review real patient requests and move each booking through an auditable lifecycle."}</span></div><a href="/provider/services" className="provider-live-primary">{ar ? "إدارة التوفر" : "Manage availability"}</a></div>
         <section className="provider-quick-launch" aria-label={ar ? "إجراءات سريعة" : "Quick actions"}>{quickLaunch.map((item) => <a key={item.href} href={item.href}><span>{item.icon}</span><div><b>{ar ? item.ar : item.en}</b><small>{ar ? item.detailAr : item.detailEn}</small></div><i>→</i></a>)}</section>
 
-        <div className="metric-grid">
+        {scheduleReady && <div className="metric-grid">
           <article><span className="metric-icon sand">!</span><div><small>{ar ? "تحتاج قراراً" : "Needs a decision"}</small><b>{reyatiNumber(counts.attention, lang)}</b><p>{ar ? "طلبات معلقة" : "pending requests"}</p></div></article>
           <article><span className="metric-icon cyan">✓</span><div><small>{ar ? "مؤكدة" : "Confirmed"}</small><b>{reyatiNumber(counts.confirmed, lang)}</b><p>{ar ? "زيارات مجدولة" : "scheduled visits"}</p></div></article>
           <article><span className="metric-icon teal">●</span><div><small>{ar ? "مكتملة" : "Completed"}</small><b>{reyatiNumber(counts.completed, lang)}</b><p>{ar ? "زيارات حديثة" : "recent visits"}</p></div></article>
-        </div>
+        </div>}
 
-        {error && <div className="provider-live-error"><span>{error}</span><button onClick={() => void loadAppointments()}>{ar ? "حاول مرة أخرى" : "Try again"}</button></div>}
+        {error && <div className="provider-live-error" role="alert"><span>{error}</span><button disabled={loading} onClick={() => void loadAppointments()}>{ar ? "حاول مرة أخرى" : "Try again"}</button></div>}
         {notice && <div className="provider-live-notice"><span>{notice}</span><button onClick={() => setNotice("")} aria-label={ar ? "إخفاء" : "Dismiss"}>×</button></div>}
 
         <section className="schedule-card provider-live-card">
-          <div className="card-title"><div><h2>{ar ? "المواعيد" : "Appointments"}</h2><p>{ar ? "تظهر فقط الحجوزات الواقعة ضمن نطاق مقدم الرعاية المصرح لك." : "Only bookings inside your authorized provider scope are shown."}</p></div><button onClick={() => void loadAppointments()}>{ar ? "تحديث" : "Refresh"}</button></div>
-          <div className="provider-live-tabs">
+          <div className="card-title"><div><h2>{ar ? "المواعيد" : "Appointments"}</h2><p>{ar ? "تظهر فقط الحجوزات الواقعة ضمن نطاق مقدم الرعاية المصرح لك." : "Only bookings inside your authorized provider scope are shown."}</p></div><button disabled={loading} onClick={() => void loadAppointments()}>{ar ? "تحديث" : "Refresh"}</button></div>
+          {scheduleReady && <div className="provider-live-tabs">
             <button className={filter === "attention" ? "active" : ""} onClick={() => setFilter("attention")}>{ar ? "تحتاج اهتماماً" : "Needs attention"} <span>{reyatiNumber(counts.attention, lang)}</span></button>
             <button className={filter === "upcoming" ? "active" : ""} onClick={() => setFilter("upcoming")}>{ar ? "القادمة" : "Upcoming"}</button>
             <button className={filter === "history" ? "active" : ""} onClick={() => setFilter("history")}>{ar ? "السجل الحديث" : "Recent history"}</button>
-          </div>
-          {loading ? <div className="provider-live-state"><span>◌</span><h2>{ar ? "جارٍ تحميل جدولك" : "Loading your schedule"}</h2><p>{ar ? "جارٍ التحقق من أحدث حالة للمواعيد." : "Checking the latest appointment state."}</p></div> : visible.length === 0 ? <div className="provider-live-state"><span>✓</span><h2>{filter === "attention" ? (ar ? "لا شيء يحتاج قراراً" : "Nothing needs a decision") : (ar ? "لا توجد مواعيد هنا بعد" : "No appointments here yet")}</h2><p>{filter === "attention" ? (ar ? "ستظهر طلبات الحجز الجديدة هنا." : "New booking requests will appear here.") : (ar ? "جرّب عامل تصفية آخر للجدول." : "Try another schedule filter.")}</p></div> : <div className="appointment-list">{visible.map((item) => <button key={item.id} className={`appointment-row ${selectedId === item.id ? "selected" : ""}`} onClick={() => setSelectedId(item.id)}><time>{time(item.scheduledStart)}</time><span className="patient-avatar">{initials(item.patientName)}</span><div><b>{item.patientName}</b><small>{dateTime(item.scheduledStart)} · {label(item.mode)}</small></div><i className={`status ${item.status}`}>{label(item.status)}</i><span className="row-arrow">›</span></button>)}</div>}
+          </div>}
+          {loading ? <div className="provider-live-state" role="status"><span>◌</span><h2>{ar ? "جارٍ تحميل جدولك" : "Loading your schedule"}</h2><p>{ar ? "جارٍ التحقق من أحدث حالة للمواعيد." : "Checking the latest appointment state."}</p></div> : scheduleError ? <div className="provider-live-state" role="alert"><span aria-hidden="true">!</span><h2>{accessDenied ? (ar ? "يلزم إكمال إعداد مقدم الرعاية" : "Provider setup required") : (ar ? "تعذر تحميل الجدول" : "Schedule unavailable")}</h2><p>{scheduleError}</p>{accessDenied ? <a className="provider-live-primary" href="/provider/services">{ar ? "مراجعة إعداد مقدم الرعاية" : "Review provider setup"}</a> : <button onClick={() => void loadAppointments()}>{ar ? "حاول مرة أخرى" : "Try again"}</button>}</div> : visible.length === 0 ? <div className="provider-live-state" role="status"><span>✓</span><h2>{filter === "attention" ? (ar ? "لا شيء يحتاج قراراً" : "Nothing needs a decision") : (ar ? "لا توجد مواعيد هنا بعد" : "No appointments here yet")}</h2><p>{filter === "attention" ? (ar ? "ستظهر طلبات الحجز الجديدة هنا." : "New booking requests will appear here.") : (ar ? "جرّب عامل تصفية آخر للجدول." : "Try another schedule filter.")}</p></div> : <div className="appointment-list">{visible.map((item) => <button key={item.id} className={`appointment-row ${selectedId === item.id ? "selected" : ""}`} onClick={() => setSelectedId(item.id)}><time>{time(item.scheduledStart)}</time><span className="patient-avatar">{initials(item.patientName)}</span><div><b>{item.patientName}</b><small>{dateTime(item.scheduledStart)} · {label(item.mode)}</small></div><i className={`status ${item.status}`}>{label(item.status)}</i><span className="row-arrow">›</span></button>)}</div>}
         </section>
       </div>
     </section>
