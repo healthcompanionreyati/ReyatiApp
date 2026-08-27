@@ -20,6 +20,12 @@ test("the task tracker uses stable statuses and has at most one active batch", (
   if (activeTasks.length === 0) {
     assert.match(tracker, /No unblocked implementation task remains\./);
   }
+  const activeSection = tracker.split(/## Active batch\r?\n/)[1]?.split(/\r?\n## /)[0];
+  assert.ok(activeSection, "Active batch must be explicitly present");
+  assert.doesNotMatch(activeSection, /\*\*DONE —/, "Completed items belong in completed history, not the active batch");
+  if (activeTasks.length === 0) {
+    assert.match(activeSection, /Closed — no active implementation batch/);
+  }
 });
 
 test("external activation work remains visibly blocked", () => {

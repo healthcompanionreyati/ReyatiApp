@@ -32,6 +32,10 @@ This file is the persistent source of truth for implementation work. Every batch
 
 ## Active batch
 
+**Closed — no active implementation batch.** The work below was completed on `main`, most recently in `a737399`. There are no remaining tracked implementation edits from that batch. This is local branch completion, not a push, deployment, or final product acceptance.
+
+## Completed implementation batches
+
 - [x] **DONE — QV-QA-04: active-branch release-gate hardening** — authenticated API contracts and role isolation, bounded credential-safe requests, complete/fresh release evidence, and explicit migration application counts are enforced. Fixed the pre-existing rehearsal-page effect error and unused-code lint warnings. Typecheck, lint, all 1,125 tests, both application builds, and both worker typechecks passed. [Branch handoff](evidence/branch-completion-2026-08-27.md). No production permission or vendor activation changes.
 
 - [x] **DONE — QV-UX-02: application-wide visual remediation**
@@ -95,10 +99,13 @@ This file is the persistent source of truth for implementation work. Every batch
 - [x] **DONE — QV-OPS-01: release evidence automation** — a fail-closed collector retains build, migration, runtime-error scan, health, release identity, security-header, and protected-route evidence without sensitive payloads.
 - [x] **DONE — QV-DOCS-01: documentation reconciliation** — README and readiness reporting now describe the current Qivaya/Vercel/Clerk/D1/R2/Resend architecture and point to this tracker.
 
-## Next unblocked implementation queue
+## Completed investor-demo batch
 
 - [x] **DONE — QV-DEMO-01: validated investor-demo synchronization** — production release `dbcd2f2` was synchronized into the isolated investor application, the synthetic persona overlay and guided intelligence lab were preserved, and the private demo was deployed at [qivaya-investor-demo.amaanmalik12.chatgpt.site/demo](https://qivaya-investor-demo.amaanmalik12.chatgpt.site/demo). Production `www.qivaya.com` was not changed.
-- No unblocked implementation task remains. External activation and final acceptance tasks below remain blocked independently; this does not mean the product is approved for an unrestricted clinical launch.
+
+## Next unblocked implementation queue
+
+No unblocked implementation task remains. External activation and final acceptance tasks below remain blocked independently; this does not mean the product is approved for an unrestricted clinical launch.
 
 ## Blocked external activation work
 
