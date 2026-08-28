@@ -38,3 +38,5 @@ Before saving, the form's 17 key/value pairs and Config selection were inspected
 Documentation-only source change. All three task-tracker checks passed and `git diff --check` passed. No runtime source/dependency change required another application build or UI audit for this batch.
 
 See [task tracker](../PROJECT_TASK_TRACKER.md) and [staging runbook](../runbooks/isolated-staging.md).
+
+Follow-up: [QV-STG-08](staging-storage-credentials-2026-08-28.md) subsequently completed the approved R2 credential creation and encrypted gateway/R2 transfer. The pending-credential statements above describe the earlier Clerk batch's verification point.

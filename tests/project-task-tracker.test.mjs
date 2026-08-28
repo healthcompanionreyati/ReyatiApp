@@ -18,7 +18,8 @@ test("the task tracker uses stable statuses and has at most one active batch", (
   const activeTasks = tracker.match(/^- \[ \] \*\*IN PROGRESS — QV-[A-Z]+-\d+:/gm) ?? [];
   assert.ok(activeTasks.length <= 1);
   if (activeTasks.length === 0) {
-    assert.match(tracker, /No unblocked implementation task remains\./);
+    assert.match(tracker, /No unblocked implementation task remains\.|^- \[ \] \*\*NEXT — QV-[A-Z]+-\d+:/m,
+      "A closed batch must identify queued work or explicitly state that none remains");
   }
   const activeSection = tracker.split(/## Active batch\r?\n/)[1]?.split(/\r?\n## /)[0];
   assert.ok(activeSection, "Active batch must be explicitly present");
