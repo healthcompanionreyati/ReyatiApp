@@ -32,7 +32,7 @@ This file is the persistent source of truth for implementation work. Every batch
 
 ## Active batch
 
-- [ ] **IN PROGRESS — QV-STG-01: protected staging release and role acceptance** — protected deployment, three synthetic roles and the hosted booking lifecycle are complete. Full HTTP role acceptance and mobile/visual acceptance remain open; production is unchanged.
+- [ ] **IN PROGRESS — QV-STG-01: protected staging release and role acceptance** — protected deployment, three synthetic roles, the hosted booking lifecycle and 22/22 HTTP role checks are complete. Storage round-trip execution and mobile/visual acceptance remain open; production is unchanged.
 
 **Latest batch — 2026-08-29 (supersedes the historical setup snapshots below):** [protected staging](https://qivaya-staging-preview.vercel.app) is READY at `c141a61`, deployment `dpl_DyprYSZPvXLJrnpz5d6uLmbH3L74`. No GitHub push or production deployment. [Evidence and remaining checks](evidence/staging-release-acceptance-2026-08-29.md).
 
@@ -44,9 +44,9 @@ This file is the persistent source of truth for implementation work. Every batch
 - [x] Patient denied provider/admin; provider denied admin in the UI; admin totals and audit records render from staging data.
 - [x] Sign-in verification headings restored and Clerk forms excluded from the application's unsaved-change warning.
 - [x] Desktop containment spot checks and dark-theme audit rendering; no claim of complete visual acceptance.
-- [ ] Full 22-check HTTP role matrix: attempted, **10/22**, with **0/3 roles passing**. Server-created Clerk test tokens lack `azp`; APIs correctly return 401. The runner now stops on missing origin binding and revokes its own temporary sessions. Do not disable `authorizedParties` or count HTML shells as role acceptance.
+- [x] Full 22-check HTTP role matrix: **22/22, all 3 roles passing** at 2026-08-28 23:00 UTC (2026-08-29 local). The official Clerk Frontend API exchanges 60-second single-use tickets for origin-bound sessions; exact `azp`, issuer, subject and expiry checks remain enforced. All three temporary sessions revoked. Patient/provider forbidden APIs return actual 403 responses. [Machine evidence](evidence/staging-role-http-origin-bound-2026-08-29.json) supersedes the earlier 10/22 attempt, which remains retained as historical evidence.
 - [ ] Complete mobile, keyboard/assistive-technology and visual acceptance.
-- [ ] R2 object round-trip and document-specific acceptance; credential configuration alone is not that evidence.
+- [ ] R2 object round-trip and document-specific acceptance; credential configuration alone is not that evidence. An explicit opt-in Preview-build probe is implemented with exact target checks, unique synthetic keys, conditional writes, byte/metadata verification and ownership-checked cleanup. Hosted execution pending.
 
 Vercel's CLI created an existing **staging-project automation bypass credential** for protected HTTP checks. Public protection remains enabled; its value was handled only in memory/encrypted transfer and is not in source. Earlier statements below that no automation credential exists describe the pre-deployment inspection only.
 

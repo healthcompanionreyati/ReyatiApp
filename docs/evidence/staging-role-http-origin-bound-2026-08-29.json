@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 2,
+  "baseUrl": "https://qivaya-staging-preview.vercel.app",
+  "checkedAt": "2026-08-28T23:00:08.616Z",
+  "durationMs": 33672,
+  "mode": "read_only",
+  "scope": "http_contracts_and_role_isolation",
+  "visualAcceptanceVerified": false,
+  "passed": true,
+  "summary": {
+    "roles": 3,
+    "rolesPassed": 3,
+    "checks": 22,
+    "checksPassed": 22
+  },
+  "roles": [
+    {
+      "role": "patient",
+      "configured": true,
+      "passed": true,
+      "checks": [
+        {
+          "name": "patient-home",
+          "path": "/",
+          "status": 200,
+          "ok": true,
+          "reason": "ready",
+          "durationMs": 2189
+        },
+        {
+          "name": "patient-appointments",
+          "path": "/appointments",
+          "status": 200,
+          "ok": true,
+          "reason": "ready",
+          "durationMs": 1382
+        },
+        {
+          "name": "patient-wallet",
+          "path": "/wallet",
+          "status": 200,
+          "ok": true,
+          "reason": "ready",
+          "durationMs": 1895
+        },
+        {
+          "name": "patient-documents",
+          "path": "/document-capture",
+          "status": 200,
+          "ok": true,
+          "reason": "ready",
+          "durationMs": 545
+        },
+        {
+          "name": "patient-identity",
+          "path": "/api/me",
+          "status": 200,
+          "ok": true,
+          "reason": "ready",
+          "durationMs": 2521
+        },
+        {
+          "name": "patient-records",
+          "path": "/api/patient/records",
+          "status": 200,
+          "ok": true,
+          "reason": "ready",
+          "durationMs": 2066
+        },
+        {
+          "name": "patient-document-drafts",
+          "path": "/api/document-capture",
+          "status": 200,
+          "ok": true,
+          "reason": "ready",
+          "durationMs": 1544
+        },
+        {
+          "name": "patient-cannot-read-provider",
+          "path": "/api/provider/appointments",
+          "status": 403,
+          "ok": true,
+          "reason": "ready",
+          "durationMs": 1249
+        },
+        {
+          "name": "patient-cannot-read-admin",
+          "path": "/api/admin/overview",
+          "status": 403,
+          "ok": true,
+          "reason": "ready",
+          "durationMs": 1802
+        }
+      ]
+    },
+    {
+      "role": "provider",
+      "configured": true,
+      "passed": true,
+      "checks": [
+        {
+          "name": "provider-home",
+          "path": "/provider",
+          "status": 200,
+          "ok": true,
+          "reason": "ready",
+          "durationMs": 1185
+        },
+        {
+          "name": "provider-patients",
+          "path": "/provider/patients",
+          "status": 200,
+          "ok": true,
+          "reason": "ready",
+          "durationMs": 622
+        },
+        {
+          "name": "provider-services",
+          "path": "/provider/services",
+          "status": 200,
+          "ok": true,
+          "reason": "ready",
+          "durationMs": 605
+        },
+        {
+          "name": "provider-setup",
+          "path": "/api/provider/setup",
+          "status": 200,
+          "ok": true,
+          "reason": "ready",
+          "durationMs": 1355
+        },
+        {
+          "name": "provider-appointments",
+          "path": "/api/provider/appointments",
+          "status": 200,
+          "ok": true,
+          "reason": "ready",
+          "durationMs": 1807
+        },
+        {
+          "name": "provider-patient-directory",
+          "path": "/api/provider/patients",
+          "status": 200,
+          "ok": true,
+          "reason": "ready",
+          "durationMs": 2735
+        },
+        {
+          "name": "provider-cannot-read-admin",
+          "path": "/api/admin/overview",
+          "status": 403,
+          "ok": true,
+          "reason": "ready",
+          "durationMs": 1882
+        }
+      ]
+    },
+    {
+      "role": "admin",
+      "configured": true,
+      "passed": true,
+      "checks": [
+        {
+          "name": "admin-home",
+          "path": "/admin",
+          "status": 200,
+          "ok": true,
+          "reason": "ready",
+          "durationMs": 1415
+        },
+        {
+          "name": "admin-organizations",
+          "path": "/admin/organizations",
+          "status": 200,
+          "ok": true,
+          "reason": "ready",
+          "durationMs": 865
+        },
+        {
+          "name": "admin-audit",
+          "path": "/admin/audit",
+          "status": 200,
+          "ok": true,
+          "reason": "ready",
+          "durationMs": 895
+        },
+        {
+          "name": "admin-overview",
+          "path": "/api/admin/overview",
+          "status": 200,
+          "ok": true,
+          "reason": "ready",
+          "durationMs": 1936
+        },
+        {
+          "name": "admin-organization-data",
+          "path": "/api/admin/organizations",
+          "status": 200,
+          "ok": true,
+          "reason": "ready",
+          "durationMs": 1984
+        },
+        {
+          "name": "admin-audit-data",
+          "path": "/api/admin/audit",
+          "status": 200,
+          "ok": true,
+          "reason": "ready",
+          "durationMs": 1193
+        }
+      ]
+    }
+  ],
+  "environment": "staging",
+  "authenticationTransport": "clerk_frontend_origin_bound_bearer",
+  "sessionCleanup": {
+    "created": 3,
+    "revoked": 3,
+    "complete": true
+  }
+}

@@ -5,7 +5,8 @@ import { verifyAuthenticatedJourneys, roleJourneys } from "./verify-authenticate
 import { readVerificationBody } from "./verification-contracts.mjs";
 
 // Operator-only: supply credentials in memory from approved secret tooling.
-// Uses Clerk's documented development-session flow, never browser cookies.
+// Exchanges single-use tickets through Clerk's documented Frontend API so azp
+// is issued by Clerk for the approved origin. Never reads browser state.
 export async function verifyStagingRoleAcceptance({ clerkTestKey, automationBypass, fetchImpl = fetch }) {
   const inventory = JSON.parse(readFileSync(new URL("../config/staging-resources.json", import.meta.url), "utf8"));
   validateStagingFixtureTarget(inventory);
@@ -16,10 +17,13 @@ export async function verifyStagingRoleAcceptance({ clerkTestKey, automationBypa
   }
   const issuer = "https://" + Buffer.from(inventory.clerk.publishableKey.slice(8), "base64").toString().replace(/\$$/, "");
   const created = [];
+  const clients = [];
+  const tickets = [];
   let result;
   let failure = false;
   let failureReason = "staging_session_setup_failed";
   let revoked = 0;
+  let cleanupCertain = true;
   async function clerk(path, body) {
     const response = await fetchImpl("https://api.clerk.com/v1" + path, {
       method: body === undefined ? "GET" : "POST", redirect: "error",
@@ -28,6 +32,18 @@ export async function verifyStagingRoleAcceptance({ clerkTestKey, automationBypa
       signal: AbortSignal.timeout(15000),
     });
     if (!response.ok) throw new Error("Development identity operation failed.");
+    return JSON.parse(await readVerificationBody(response));
+  }
+  async function frontend(path, client, body) {
+    const url = new URL(issuer + "/v1" + path);
+    if (client) url.searchParams.set("__dev_session", client.token);
+    const response = await fetchImpl(url, {
+      method: body === undefined ? "GET" : "POST", redirect: "error",
+      headers: { Origin: inventory.vercel.origin, "Content-Type": "application/x-www-form-urlencoded" },
+      ...(body === undefined ? {} : { body: new URLSearchParams(body).toString() }),
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!response.ok) throw new Error("Development frontend operation failed.");
     return JSON.parse(await readVerificationBody(response));
   }
   try {
@@ -45,21 +61,42 @@ export async function verifyStagingRoleAcceptance({ clerkTestKey, automationBypa
     }
     const sessions = {};
     for (const role of roles) {
-      const session = await clerk("/sessions", { user_id: byRole[role].id });
-      if (!/^sess_[A-Za-z0-9]+$/.test(session.id ?? "")) throw new Error("Unexpected development session.");
-      created.push(session.id);
-      if (session.user_id !== byRole[role].id || session.status !== "active") throw new Error("Unexpected development session owner.");
-      sessions[role] = session.id;
+      const dev = await frontend("/dev_browser", null, {});
+      if (dev.instance_id !== inventory.clerk.instanceId || (dev.client_id != null && !/^client_[A-Za-z0-9]+$/.test(dev.client_id)) ||
+          typeof dev.token !== "string" || !dev.token) throw new Error("Unexpected development client.");
+      const client = { token: dev.token, id: dev.client_id, role, userId: byRole[role].id, attempted: false, resolved: false };
+      clients.push(client);
+      const ticket = await clerk("/sign_in_tokens", { user_id: byRole[role].id, expires_in_seconds: 60 });
+      if (!/^[A-Za-z0-9_]+$/.test(ticket.id ?? "") || typeof ticket.token !== "string" || !ticket.token) {
+        cleanupCertain = false;
+        throw new Error("Unexpected sign-in ticket.");
+      }
+      const pending = { id: ticket.id, consumed: false };
+      tickets.push(pending);
+      client.attempted = true;
+      const signIn = await frontend("/client/sign_ins", client, { strategy: "ticket", ticket: ticket.token });
+      const id = signIn.response?.created_session_id;
+      const session = signIn.client?.sessions?.find(s => s.id === id);
+      if (!/^client_[A-Za-z0-9]+$/.test(signIn.client?.id ?? "") || (client.id && signIn.client.id !== client.id) || signIn.response?.status !== "complete" ||
+          !/^sess_[A-Za-z0-9]+$/.test(id ?? "") || session?.user?.id !== client.userId || session.status !== "active") {
+        throw new Error("Unexpected development session owner.");
+      }
+      pending.consumed = true;
+      client.id = signIn.client.id;
+      client.resolved = true;
+      created.push(id);
+      sessions[role] = { id, client };
     }
     async function sessionToken(role) {
-      const token = await clerk(`/sessions/${sessions[role]}/tokens`, { expires_in_seconds: 60 });
+      const token = await frontend(`/client/sessions/${sessions[role].id}/tokens`, sessions[role].client, {});
       const claims = JSON.parse(Buffer.from(token.jwt.split(".")[1], "base64url").toString());
-      if (claims.iss !== issuer || claims.sub !== byRole[role].id || claims.sid !== sessions[role] ||
-          !Number.isFinite(claims.exp) || !Number.isFinite(claims.iat) || claims.exp - claims.iat > 65) {
+      const now = Math.floor(Date.now() / 1000);
+      if (claims.iss !== issuer || claims.sub !== byRole[role].id || claims.sid !== sessions[role].id ||
+          !Number.isFinite(claims.exp) || !Number.isFinite(claims.iat) || claims.exp - claims.iat > 65 ||
+          claims.exp <= now || claims.iat > now + 5 || claims.exp <= claims.iat) {
         throw new Error("Unexpected test-token binding.");
       }
-      // Backend-created tokens may omit azp. Never relax the application's
-      // exact-origin middleware to make an operator test pass.
+      // Never relax the application's exact-origin middleware to make a test pass.
       if (claims.azp !== inventory.vercel.origin) {
         failureReason = "staging_test_session_origin_unavailable";
         throw new Error("Origin-bound development sessions are required.");
@@ -87,16 +124,34 @@ export async function verifyStagingRoleAcceptance({ clerkTestKey, automationBypa
   } catch {
     failure = true;
   } finally {
+    // A sign-in response can be lost after the vendor creates the session.
+    // Recover only sessions belonging to this invocation's fresh API client.
+    for (const client of clients.filter(c => c.attempted && !c.resolved)) {
+      try {
+        const recovered = await frontend("/client", client);
+        const value = recovered.response ?? recovered;
+        if (!/^client_[A-Za-z0-9]+$/.test(value.id ?? "") || (client.id && value.id !== client.id) || !Array.isArray(value.sessions)) throw new Error("Unexpected client.");
+        for (const session of value.sessions) {
+          if (session.user?.id !== client.userId || !/^sess_[A-Za-z0-9]+$/.test(session.id ?? "")) {
+            throw new Error("Unexpected session owner.");
+          }
+          if (!created.includes(session.id)) created.push(session.id);
+        }
+      } catch { cleanupCertain = false; }
+    }
     // Only sessions created by this invocation are revoked; never existing browser sessions.
     for (const id of created) {
       try { await clerk(`/sessions/${id}/revoke`, {}); revoked++; } catch { /* Report incomplete cleanup without leaking vendor payloads. */ }
     }
+    for (const ticket of tickets.filter(t => !t.consumed)) {
+      try { await clerk(`/sign_in_tokens/${ticket.id}/revoke`, {}); } catch { cleanupCertain = false; }
+    }
   }
   return {
     ...(result ?? { passed: false, summary: { roles: 3, rolesPassed: 0, checks: 0, checksPassed: 0 } }),
-    environment: "staging", authenticationTransport: "clerk_development_bearer",
-    passed: !failure && Boolean(result?.passed) && created.length === 3 && revoked === created.length,
-    sessionCleanup: { created: created.length, revoked, complete: revoked === created.length },
+    environment: "staging", authenticationTransport: "clerk_frontend_origin_bound_bearer",
+    passed: !failure && cleanupCertain && Boolean(result?.passed) && created.length === 3 && revoked === created.length,
+    sessionCleanup: { created: created.length, revoked, complete: cleanupCertain && revoked === created.length },
     ...(failure ? { reason: failureReason } : {}),
   };
 }
