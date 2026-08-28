@@ -60,3 +60,5 @@ Vercel connector still reports `qivaya-staging` has no deployment or domains. Pr
 Vercel's signed-in staging settings show no environment variables and System Environment Variables enabled. Reviewed the existing Clerk product's Connect Project form and selected only `qivaya-staging`; no connection was submitted. Its additional permissions (Read Deployments/Projects; Read & Write Deployment Checks/Project Protection Bypass/Domains) require user approval. Default Production/Preview labels refer to this separate staging project. Secret entries remained masked throughout the review.
 
 See [staging runbook](../runbooks/isolated-staging.md) and [task tracker](../PROJECT_TASK_TRACKER.md).
+
+Subsequent approved connection: [QV-STG-07 evidence](staging-clerk-connection-2026-08-28.md) records the now-completed native Clerk connection and 17 non-secret staging configuration variables. The no-connection/no-variable statements above describe the gateway batch's earlier verification point, not current staging configuration.
