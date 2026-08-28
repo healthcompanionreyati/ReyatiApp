@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { getStagingAuthState } from "../lib/staging-auth";
 
 export type ChatGPTUser = {
   userId: string;
@@ -20,6 +21,9 @@ const SIGN_OUT_PATH = "/signout-with-chatgpt";
 const CALLBACK_PATH = "/callback";
 
 export async function getChatGPTUser(): Promise<ChatGPTUser | null> {
+  // Defense in depth for routes outside the proxy matcher: an incomplete
+  // staging setup must never accept legacy authenticated-header identities.
+  if (getStagingAuthState(process.env).kind === "blocked") return null;
   if (clerkConfigured()) {
     const { auth, currentUser } = await import("@clerk/nextjs/server");
     const { userId } = await auth();
@@ -84,7 +88,8 @@ export function chatGPTSignOutPath(returnTo = "/"): string {
 }
 
 function clerkConfigured() {
-  return Boolean(process.env.CLERK_SECRET_KEY && process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
+  return getStagingAuthState(process.env).kind !== "not-staging" ||
+    Boolean(process.env.CLERK_SECRET_KEY && process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
 }
 
 function safeRelativeReturnPath(value: string): string {

@@ -6,6 +6,7 @@ import { disabledStagingFlags, verifyStagingConfiguration } from "../scripts/ver
 function fixture() {
   const inventory = {
     environment: "staging", productionProjectId: "prj_production",
+    productionDatabaseId: "22222222-2222-4222-8222-222222222222",
     vercel: { projectId: "prj_staging", teamId: "team_fixture", origin: "https://qivaya-staging.vercel.app" },
     cloudflare: { accountId: "a".repeat(32), databaseId: "11111111-1111-4111-8111-111111111111", bucketName: "qivaya-staging-documents", bucketCreated: true },
     clerk: { instanceId: "ins_fixture", publishableKey: "pk_test_fixture" },
@@ -59,6 +60,7 @@ test("missing resource records, wrong scope and binding mismatches are rejected"
   const changes = [
     i => { i.environment = "production"; }, i => { i.vercel.projectId = i.productionProjectId; },
     i => { i.cloudflare.databaseId = null; }, i => { i.cloudflare.bucketCreated = false; },
+    i => { i.cloudflare.databaseId = i.productionDatabaseId; }, i => { i.productionDatabaseId = null; },
     i => { i.cloudflare.bucketName = "production-documents"; }, i => { i.clerk.instanceId = null; },
     i => { i.clerk.publishableKey = "pk_test_other"; },
   ];
@@ -67,4 +69,10 @@ test("missing resource records, wrong scope and binding mismatches are rejected"
     assert.equal(verifyStagingConfiguration(env, inventory).passed, false);
   }
   assert.equal(verifyStagingConfiguration({}, null).passed, false);
+  const { env, inventory } = fixture();
+  inventory.cloudflare.databaseId = inventory.productionDatabaseId;
+  env.CLOUDFLARE_D1_DATABASE_ID = inventory.productionDatabaseId;
+  assert.ok(verifyStagingConfiguration(env, inventory).issues.includes(
+    "database: must be separate from recorded production database",
+  ), "matching inventory/env must not allow the known production database");
 });

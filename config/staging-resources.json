@@ -3,8 +3,9 @@
   "vercel": {
     "teamId": "team_RQGKSQ4cp7FJekIyzWgg6l5Z",
     "projectId": "prj_l9gKn23TQwn13JaezT4h7QzBh1u5",
-    "projectName": "project-rpftf",
+    "projectName": "qivaya-staging",
     "intendedName": "qivaya-staging",
+    "modelTrainingDataSharing": false,
     "origin": null
   },
   "cloudflare": {
@@ -18,5 +19,6 @@
     "instanceId": null,
     "publishableKey": null
   },
-  "productionProjectId": "prj_KsHN5o4Txsp9A9naf078Xk1CqHQh"
+  "productionProjectId": "prj_KsHN5o4Txsp9A9naf078Xk1CqHQh",
+  "productionDatabaseId": "e07e50a2-6b11-4ff9-bc7d-617fb80f3f6c"
 }

@@ -45,6 +45,9 @@ export function verifyStagingConfiguration(env, inventory) {
   if (!/^[a-f0-9-]{36}$/i.test(inventory?.cloudflare?.databaseId ?? "")) {
     issues.push("database: newly created staging database required");
   }
+  if (!inventory?.productionDatabaseId || inventory.cloudflare?.databaseId === inventory.productionDatabaseId) {
+    issues.push("database: must be separate from recorded production database");
+  }
   requireMatch("CLOUDFLARE_R2_BUCKET", inventory?.cloudflare?.bucketName);
   if (inventory?.cloudflare?.bucketCreated !== true || inventory?.cloudflare?.bucketName !== "qivaya-staging-documents") {
     issues.push("storage: dedicated staging bucket not recorded");

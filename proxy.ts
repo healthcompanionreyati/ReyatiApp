@@ -1,5 +1,8 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
 import { NextResponse, type NextRequest } from "next/server";
+import { getStagingAuthState } from "./lib/staging-auth";
+
+const stagingAuth = getStagingAuthState(process.env);
 
 const clerkEnabled = Boolean(
   process.env.CLERK_SECRET_KEY && process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,
@@ -32,13 +35,22 @@ const withClerk = clerkMiddleware(
     // Do not trust the request Host header in production. Clerk validates the
     // session token's `azp` claim against only Qivaya's canonical origins.
     authorizedParties:
-      process.env.VERCEL_ENV === "production"
+      stagingAuth.kind === "ready"
+        ? [stagingAuth.origin]
+        : process.env.VERCEL_ENV === "production"
         ? productionAuthorizedParties
         : developmentAuthorizedParties(request),
   }),
 );
 
-export default clerkEnabled
+export default stagingAuth.kind === "blocked"
+  ? function stagingUnavailableProxy() {
+      return NextResponse.json(
+        { error: "Staging authentication is not configured." },
+        { status: 503, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } },
+      );
+    }
+  : clerkEnabled
   ? withClerk
   : function sitesCompatibilityProxy() {
       return NextResponse.next();
