@@ -45,7 +45,7 @@ Final staging aggregate read: three users; one organization/provider/membership/
 - Dark audit body computed `rgb(7, 25, 30)` with text `rgb(237, 247, 248)`; theme toggle worked.
 - These are DOM/geometry and interaction checks, **not screenshot approval**, comprehensive contrast testing, mobile testing or screen-reader acceptance.
 
-## HTTP matrix: intentionally not marked passed
+## Initial HTTP matrix attempt (superseded below)
 
 [Machine-readable attempt](staging-role-http-2026-08-29.json): 22 checks attempted; 10 HTML checks passed, all 12 API/negative-role checks received 401, and **no role passed**. Normal signed-in UI workflows above work independently.
 
@@ -59,4 +59,17 @@ Official references: [Clerk test-session flow](https://clerk.com/docs/guides/dev
 
 The consolidated local gate passed **71/71 tests**: authentication-form boundaries, staging fixture/setup/configuration, scheduling lifecycle, task tracker, the HTTP verifier and the new operator-session guards. `git diff --check` passed. The local/hosted application builds already passed for the deployed application changes; the final operator/evidence-only changes did not trigger another deployment. No whole-suite rerun was performed after each browser action. Local tests are not a substitute for the failed hosted matrix above.
 
-Remaining: compatible origin-bound HTTP test sessions; full 22/22 matrix; mobile/keyboard/visual acceptance; R2 object round-trip/document-specific acceptance; health/release semantics for minimal staging. Production activation prerequisites remain separately blocked in the tracker.
+Remaining at that checkpoint: compatible origin-bound HTTP test sessions; full 22/22 matrix; mobile/keyboard/visual acceptance; R2 object round-trip/document-specific acceptance; health/release semantics for minimal staging. Production activation prerequisites remain separately blocked in the tracker.
+
+## Follow-up batch: origin-bound role matrix and live R2 — 2026-08-29
+
+The operator transport now uses Clerk's documented development Frontend API instead of direct Backend API session-token generation. One fresh API client per synthetic role exchanges a single-use 60-second sign-in ticket with the exact staging Origin. Clerk issues the origin-bound JWT; no claims are fabricated. The runner checks issuer, subject, session, `azp` and current short expiry before requests and revokes only its own sessions afterward. No application authentication code or security settings changed.
+
+- **Hosted HTTP: 22/22 checks, 3/3 roles passed**, 2026-08-28 23:00 UTC (Aug 29 local). Patient→provider, patient→admin and provider→admin requests returned actual **403**; permitted APIs returned the required private/no-store data contracts. Three test sessions created, three revoked. A separate bounded transport diagnostic session was also revoked.
+- **Hosted R2: passed** at 23:02:40 UTC. The Preview build used the existing restricted sensitive credentials, without downloading them. It wrote one synthetic text object under `staging-verification/`, checked metadata/content integrity, deleted only that probe-owned key and confirmed final absence. No user document, database row, bucket policy, public access, scanner, email or payment workflow was changed.
+- **Source batch:** `afd6ed6`; isolated Preview deployment `dpl_7PUZVsg4jVTNh2njR4smpxQKetnG`. The probe is a one-deployment build-time opt-in, never an application endpoint or a persistent switch.
+- **Local grouped gate:** 82/82 checks passed across staging boundaries/configuration/setup, role transport, storage ownership/cleanup, scheduling and tracker tests. The fresh API client can initially have a null `client_id`; the runner binds the actual client returned by the completed exchange. The focused final transport/storage/tracker regression set passed 21/21 after that compatibility fix.
+
+Evidence: [HTTP result](staging-role-http-origin-bound-2026-08-29.json), [hosted R2 result](staging-storage-round-trip-2026-08-29.json). These supersede only the earlier HTTP/storage gaps, not the still-open visual or application document-lifecycle checks. Production remains unchanged, with no GitHub push.
+
+Still open: mobile/keyboard/assistive-technology/light/dark/RTL visual acceptance; document upload/scan/lifecycle acceptance; minimal-staging health/release reporting. A successful storage adapter probe is not a scanner or upload-workflow pass.

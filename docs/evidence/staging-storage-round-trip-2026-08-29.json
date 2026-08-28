@@ -1,0 +1,13 @@
+{
+  "scope": "staging_r2_object_round_trip",
+  "checkedAt": "2026-08-28T23:02:40.757Z",
+  "bucket": "qivaya-staging-documents",
+  "key": "staging-verification/0a3668c7-2203-4f6a-8736-0a3abd67ec86.txt",
+  "passed": true,
+  "checks": { "absentBefore": true, "put": true, "metadata": true, "bytes": true },
+  "cleanup": { "attempted": true, "complete": true },
+  "documentLifecycleVerified": false,
+  "evidenceSource": "Vercel hosted Preview build log",
+  "deploymentId": "dpl_7PUZVsg4jVTNh2njR4smpxQKetnG",
+  "sourceCommit": "afd6ed6aa1fb9b713c2cd42cbc209fda084c54ac"
+}

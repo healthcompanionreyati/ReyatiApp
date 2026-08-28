@@ -289,6 +289,14 @@ export default function AccessibilitySync() {
 
       const main = document.querySelector<HTMLElement>("main");
       if (main && !main.id) main.id = "main-content";
+      // Most workspaces include navigation inside <main>. Land on the page
+      // heading, not back before that navigation, and make native anchor focus work.
+      const skipTarget = main?.querySelector<HTMLElement>("h1") ?? main;
+      if (skipLink && skipTarget) {
+        if (!skipTarget.id) skipTarget.id = "qivaya-page-content";
+        if (!skipTarget.hasAttribute("tabindex")) skipTarget.tabIndex = -1;
+        skipLink.hash = skipTarget.id;
+      }
 
       document.querySelectorAll<HTMLElement>("nav").forEach((nav) => {
         if (!nav.getAttribute("aria-label")) nav.setAttribute("aria-label", arabic ? "التنقل الرئيسي" : "Primary navigation");
