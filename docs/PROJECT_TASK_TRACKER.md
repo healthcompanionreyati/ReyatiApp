@@ -32,9 +32,9 @@ This file is the persistent source of truth for implementation work. Every batch
 
 ## Active batch
 
-Closed — no active implementation batch while Vercel operator authorization is pending.
+Closed — no active implementation batch. Vercel operator authorization is restored; protected staging deployment is queued below.
 
-- [ ] **BLOCKED — QV-STG-01: protected hosted staging deployment** — staging Standard Protection is confirmed enabled. Vercel CLI 59.9.1 reported successful sign-in, but subsequent `whoami` checks still return `Not authorized` and `teams ls` lists only `e3qatechs-projects`, not the recorded Reyati App team. A correct-account authorization is required before any upload. After authorization, establish the exact protected preview origin, prepare/deploy the isolated source, then verify runtime and synthetic role workflows. Reuse the completed gateway, migrations and credentials; do not repeat Cloudflare OAuth or provisioning unnecessarily.
+**Authorization restored — 2026-08-29:** a separate local Vercel CLI profile completed official authorization. `whoami` now confirms `healthcompanionreyati-9603`, and `project inspect qivaya-staging --scope reyati-app` confirms the exact staging project `prj_l9gKn23TQwn13JaezT4h7QzBh1u5`, owned by Reyati App. The original CLI profile and production project linkage were preserved. No application upload, deployment or cloud configuration change was made. Use the dedicated profile documented in the runbook for all subsequent staging CLI commands; do not reuse the conflicting default profile.
 
 **Staging access check — 2026-08-29:** the signed-in dashboard confirms Require Log In / Standard Protection, no automation bypass secret and no configured protection exception. The Domains screen shows `project-rpftf.vercel.app` with **No Deployment**, assigned to Production within staging; this is not the approved protected preview origin and was not added to the runtime allowlist. No domain, protection, credential or production linkage was changed. [Next deployment steps](runbooks/isolated-staging.md#deployment-access-check--2026-08-29).
 
@@ -131,7 +131,7 @@ Closed — no active implementation batch while Vercel operator authorization is
 
 ## Next unblocked implementation queue
 
-QV-STG-01 awaits the operator approval identified above. Preserve production linkage and do not push GitHub `main` to deploy staging. [Runbook and exact sequence](runbooks/isolated-staging.md).
+- [ ] **NEXT — QV-STG-01: protected hosted staging deployment** — Standard Protection and correct-account CLI access are verified. Establish the exact protected preview origin, prepare/deploy the isolated source, then verify runtime and synthetic role workflows. Reuse completed gateway, migrations and credentials. Preserve production linkage and do not push GitHub `main` to deploy staging. [Runbook and exact sequence](runbooks/isolated-staging.md).
 - [ ] **NEXT — QV-STG-09: staging credential rotation** — rotate the bucket-restricted R2 credential before **2026-09-27** if staging remains in use; replace both staging Vercel scopes, validate, then retire the old credential. This is a tracked deadline, not an automatically scheduled action.
 
 External activation and final acceptance tasks below remain blocked independently. Completed configuration is not unrestricted clinical-launch approval.
