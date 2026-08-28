@@ -14,6 +14,7 @@
     "start:vercel": "next start",
     "test": "npm run build && node --test",
     "test:privileged": "node tests/privileged-workflows.mjs",
+    "test:scheduling": "node --test tests/scheduling-lifecycle.test.mjs tests/provider-schedule-state.test.mjs tests/appointment-booking-journey.test.mjs",
     "test:email-delivery": "node scripts/smoke-email-delivery.mjs",
     "test:document-maintenance": "node scripts/smoke-document-maintenance.mjs",
     "test:document-scanner": "node --test tests/document-scanner-opswat.test.mjs tests/document-scan-polling.test.mjs tests/document-upload.test.mjs tests/document-scanning.test.mjs",

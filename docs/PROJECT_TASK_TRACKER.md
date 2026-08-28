@@ -21,7 +21,7 @@ This file is the persistent source of truth for implementation work. Every batch
 | Source / deployment identity | Current `main` is locally verified; check `/api/health` for the deployed SHA. A branch commit is not a deployment. |
 | Application pages | 334 |
 | API routes | 339 |
-| Automated test files | 156 |
+| Automated test files | 157 |
 | Expand-only migrations | 114 |
 | Hosting | Vercel production |
 | Database | Cloudflare D1 |
@@ -32,9 +32,11 @@ This file is the persistent source of truth for implementation work. Every batch
 
 ## Active batch
 
-**Closed — provider acceptance and schedule recovery.** The approved synthetic provider application is pending and unpublished. Live UI checks confirmed patient/admin restrictions; the misleading empty schedule on denied access is corrected locally. Thirteen focused regression tests, typecheck, targeted lint, and the Vercel production build passed. The correction is committed with this tracker update, not pushed or deployed. QV-QA-02 remains blocked independently.
+**Closed — isolated scheduling lifecycle rehearsal.** The reusable local batch passes 38/38 checks, including 18 new database-backed scenarios using the actual scheduling services and all 114 migrations. The harness, tests, command and evidence are committed together; no application source or production state changed. This does not activate the production test profile or complete QV-QA-02's hosted-session acceptance.
 
 ## Completed implementation batches
+
+- [x] **DONE — QV-QA-05: isolated scheduling lifecycle rehearsal** — disposable SQLite/D1-shaped fixture runs actual scheduling services with synthetic identities and all migrations. Covers availability, publication gates, booking, lifecycle, slot release, duplicate/competing requests and role/tenant boundaries. `npm run test:scheduling` passes 38/38 checks. [Evidence](evidence/scheduling-rehearsal-2026-08-28.md); [runbook](runbooks/scheduling-rehearsal.md). No live credentials, delivery, database writes or deployment.
 
 - [x] **DONE — QV-PRO-06: provider schedule recovery states** — denied/unavailable schedules no longer show false zero counts or empty success; setup recovery is linked directly; stale patient rows and drawers clear when access is lost; appointment action errors remain distinct from read failures. Thirteen focused handler/render regressions, typecheck, targeted lint, and the Vercel build passed. [Setup and recovery evidence](evidence/provider-setup-2026-08-28.md). Local implementation only; no verification bypass or deployment.
 
@@ -116,6 +118,7 @@ No unblocked implementation task remains. External activation and final acceptan
   - **Recipient registration and acceptance confirmed:** the selected test identity signed in successfully and, after explicit approval, accepted the Practitioner invitation on 2026-08-28. The production UI confirmed “Organization invitation accepted.” Team & permissions remains organization-owner/admin-only, as expected for this role. Provider profile setup and full role-isolation evidence remain outstanding; this acceptance did not grant platform-admin access, verify a provider, or publish services.
   - **Synthetic provider application submitted:** after explicit approval, submitted reference `SYN-QV-TEST-001` for the selected Practitioner in Qivaya Pilot Medical Centre, specialty “Synthetic test only - not clinical care,” English, zero experience, gender unspecified, and a biography explicitly prohibiting real clinical use/publication. The production UI confirmed “Provider profile submitted for verification,” status `pending`, and zero services. No licence was verified, profile published, or patient booking enabled. Full authenticated journey verification remains blocked on an approved verification/test-environment arrangement; this pending application is not a completed provider acceptance pass.
   - **Restriction checks recorded:** signed-in provider schedule/patients and platform overview displayed their expected access restrictions. No full HTTP status, mutation workflow, or three-role verification pass is claimed. [Setup and recovery evidence](evidence/provider-setup-2026-08-28.md). Continue positive workflow testing only with an isolated synthetic staging environment or a legitimately verified production provider under an approved test plan.
+  - **Local positive scheduling evidence complete:** QV-QA-05 now exercises the actual provider/booking services with isolated fixtures. This removes the need to activate the pending production test profile for local lifecycle checks; real hosted sessions and final browser acceptance remain outstanding.
 - [ ] **BLOCKED — QV-PILOT-01: real-patient controlled pilot** — requires named clinical, privacy, security, incident, verification, and pilot-operations owners plus agreements and approval evidence.
 - [ ] **BLOCKED — QV-PAY-01: live checkout, refunds, and settlement** — requires approved commercial model, Stripe mode/credentials, finance owners, and controlled acceptance evidence.
 - [ ] **BLOCKED — QV-DOC-03: production malware-scanner activation** — requires approved private-processing contract, credentials, PDF assurance, security review, and named quarantine ownership.
@@ -135,6 +138,7 @@ No unblocked implementation task remains. External activation and final acceptan
 
 | Date | Batch | Result | Release |
 | --- | --- | --- | --- |
+| 2026-08-28 | Isolated scheduling rehearsal | 18 database-backed lifecycle scenarios plus existing UI/source contracts; 38/38 checks passed | Local only; no runtime or production changes |
 | 2026-08-28 | Provider test setup and schedule recovery | Approved pending synthetic profile created; UI restrictions confirmed; schedule failure/empty-state correction and 13 focused regressions validated | Local only; not deployed |
 | 2026-08-25 | Core responsive layouts | Patient wallet, provider discovery/console, and audit geometry stabilized | `f9fb9a8` |
 | 2026-08-25 | Admin/account UI stability | Admin, operations, organizations, account profile, dark theme, and document-family regression contracts | `420dc55` |
