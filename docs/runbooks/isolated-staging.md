@@ -80,6 +80,15 @@ The preflight validates inventory/env agreement, forbidden credentials and disab
 - Compatibility date is pinned to `2026-05-22`, the latest supported by the installed Wrangler 4.92.0 local runtime. The initial current-date setting could not start that runtime; both config and generated types were aligned before the passing tests. Upgrade tooling and revalidate together before advancing the date.
 - No migrations run through the app adapter. Initial 114 migrations were applied using the staging Worker config's migration directory (`../../drizzle`) after remote identity/empty-state verification. Future changes must use this explicit config and preserve the applied ledger; never rerun an unqualified command against the production config.
 
+## Deployment access check — 2026-08-29
+
+- Confirmed in the staging dashboard: Vercel Authentication **Require Log In** is enabled with **Standard Protection**. There is no automation bypass secret or configured protection exception; OPTIONS bypass is disabled. No protection settings were changed.
+- The Domains screen exposes the initial project alias `project-rpftf.vercel.app`, assigned to Production and marked **No Deployment**. The connector's empty domains response was not a complete representation of this dashboard state. This alias has not been recorded as the staging origin or added to `REYATI_APP_URL`.
+- Use a **Preview** deployment and verify its protected URL. Standard Protection on Hobby does not protect the production domain; do not use the initial alias as evidence of private access. [Vercel protection documentation](https://vercel.com/docs/deployment-protection).
+- Pinned Vercel CLI **59.9.1** is available through `npx`; `whoami` returned **Not authorized**. An official device sign-in was started for user approval. No cookies, browser session tokens or broad API tokens were extracted. Temporary authorization codes/URLs are deliberately not recorded here.
+- After approval, confirm `whoami` resolves to `healthcompanionreyati-9603` and the recorded team before linking a separate staging checkout. If the pending login has expired, start one fresh official login only. Do not restart the already completed Cloudflare authorization.
+- The production `.vercel/project.json` remains linked to `prj_KsHN5o4Txsp9A9naf078Xk1CqHQh`; no application upload, Git push, deployment, identity creation or database mutation occurred during this check. Hosted runtime and role acceptance remain pending.
+
 ## Source and deployment sequence
 
 1. Work from the completed local source, not the older GitHub `main`. Use a separate checkout/linkage for staging, retaining the production checkout's `.vercel/project.json` and `.openai/hosting.json`. Do not push `main` just to publish staging; that triggers the production Git integration.

@@ -32,7 +32,11 @@ This file is the persistent source of truth for implementation work. Every batch
 
 ## Active batch
 
-Closed — no active implementation batch. QV-STG-08 created the approved bucket-restricted R2 credentials and stored those plus the existing gateway secret as staging-only Vercel Secrets. The next queued work is the protected staging origin, configuration validation and application deployment; credential approval is no longer a blocker.
+Closed — no active implementation batch while Vercel operator authorization is pending.
+
+- [ ] **BLOCKED — QV-STG-01: protected hosted staging deployment** — staging Standard Protection is confirmed enabled. Vercel CLI 59.9.1 reports `Not authorized`; the official sign-in approval is prepared for the existing deployment account. After authorization, establish the exact protected preview origin, prepare/deploy the isolated source, then verify runtime and synthetic role workflows. Reuse the completed gateway, migrations and credentials; do not repeat Cloudflare OAuth or provisioning unnecessarily.
+
+**Staging access check — 2026-08-29:** the signed-in dashboard confirms Require Log In / Standard Protection, no automation bypass secret and no configured protection exception. The Domains screen shows `project-rpftf.vercel.app` with **No Deployment**, assigned to Production within staging; this is not the approved protected preview origin and was not added to the runtime allowlist. No domain, protection, credential or production linkage was changed. [Next deployment steps](runbooks/isolated-staging.md#deployment-access-check--2026-08-29).
 
 **Release handoff checked 2026-08-28:** Vercel production remains at the previously inspected `dbcd2f2`; no source was pushed or application deployed. The separate Vercel project is `qivaya-staging`, with model-training data sharing disabled and no deployments/domains. It now has 17 Config variables and five logical Secret keys: two native Clerk keys plus the gateway and two bucket-restricted R2 credentials, all scoped to Production/Preview inside staging only. Vercel displays the three newly added keys as separate Production/Preview entries. The dedicated staging D1 gateway is deployed with its actual staging-only binding verified; all 114 migrations are applied and identity/care tables remain empty. Runtime credential validation, synthetic identities and application deployment remain pending. Do not substitute the investor persona overlay or pending synthetic production provider for hosted role-isolation evidence. No production vendor, role, database or deployment was changed.
 
@@ -127,7 +131,7 @@ Closed — no active implementation batch. QV-STG-08 created the approved bucket
 
 ## Next unblocked implementation queue
 
-- [ ] **NEXT — QV-STG-01: isolated hosted acceptance environment** — staging resource creation, gateway/migrations, Clerk connection and credential configuration are complete. Confirm a staging-only Vercel origin and deployment protection, verify runtime configuration/test credentials, provision the synthetic role fixtures and deploy only the separate staging application. Preserve production linkage and do not push GitHub `main` to deploy staging. [Runbook and exact sequence](runbooks/isolated-staging.md).
+QV-STG-01 awaits the operator approval identified above. Preserve production linkage and do not push GitHub `main` to deploy staging. [Runbook and exact sequence](runbooks/isolated-staging.md).
 - [ ] **NEXT — QV-STG-09: staging credential rotation** — rotate the bucket-restricted R2 credential before **2026-09-27** if staging remains in use; replace both staging Vercel scopes, validate, then retire the old credential. This is a tracked deadline, not an automatically scheduled action.
 
 External activation and final acceptance tasks below remain blocked independently. Completed configuration is not unrestricted clinical-launch approval.
