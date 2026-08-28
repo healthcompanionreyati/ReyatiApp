@@ -6,7 +6,7 @@
     "projectName": "qivaya-staging",
     "intendedName": "qivaya-staging",
     "modelTrainingDataSharing": false,
-    "origin": null
+    "origin": "https://qivaya-staging-preview.vercel.app"
   },
   "cloudflare": {
     "accountId": "ba40f172881fb7ac13d851cb9e838810",

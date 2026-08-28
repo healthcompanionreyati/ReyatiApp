@@ -1,0 +1,9 @@
+.openai/
+.agents/
+.codex-package/
+.codex_tmp/
+.env*
+outputs/
+work/
+dist/
+.wrangler/

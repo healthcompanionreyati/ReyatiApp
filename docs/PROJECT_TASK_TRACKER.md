@@ -32,7 +32,7 @@ This file is the persistent source of truth for implementation work. Every batch
 
 ## Active batch
 
-Closed — no active implementation batch. Vercel operator authorization is restored; protected staging deployment is queued below.
+- [ ] **IN PROGRESS — QV-STG-01: protected staging release and role acceptance** — establish a protected preview origin, deploy isolated source, configure synthetic patient/provider/admin workflows, and run grouped runtime/journey/layout checks. Correct-account authorization is restored; production remains unchanged.
 
 **Authorization restored — 2026-08-29:** a separate local Vercel CLI profile completed official authorization. `whoami` now confirms `healthcompanionreyati-9603`, and `project inspect qivaya-staging --scope reyati-app` confirms the exact staging project `prj_l9gKn23TQwn13JaezT4h7QzBh1u5`, owned by Reyati App. The original CLI profile and production project linkage were preserved. No application upload, deployment or cloud configuration change was made. Use the dedicated profile documented in the runbook for all subsequent staging CLI commands; do not reuse the conflicting default profile.
 
@@ -131,7 +131,7 @@ Closed — no active implementation batch. Vercel operator authorization is rest
 
 ## Next unblocked implementation queue
 
-- [ ] **NEXT — QV-STG-01: protected hosted staging deployment** — Standard Protection and correct-account CLI access are verified. Establish the exact protected preview origin, prepare/deploy the isolated source, then verify runtime and synthetic role workflows. Reuse completed gateway, migrations and credentials. Preserve production linkage and do not push GitHub `main` to deploy staging. [Runbook and exact sequence](runbooks/isolated-staging.md).
+QV-STG-01 is the active batch above. Preserve production linkage and reuse the completed infrastructure. [Runbook and exact sequence](runbooks/isolated-staging.md).
 - [ ] **NEXT — QV-STG-09: staging credential rotation** — rotate the bucket-restricted R2 credential before **2026-09-27** if staging remains in use; replace both staging Vercel scopes, validate, then retire the old credential. This is a tracked deadline, not an automatically scheduled action.
 
 External activation and final acceptance tasks below remain blocked independently. Completed configuration is not unrestricted clinical-launch approval.
