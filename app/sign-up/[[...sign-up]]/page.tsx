@@ -20,7 +20,7 @@ export default function SignUpPage() {
       fallbackRedirectUrl="/auth"
       appearance={{
         variables: { colorPrimary: "#007a8f", colorBackground: "#ffffff", borderRadius: "0.9rem", fontFamily: "Manrope, Arial, sans-serif" },
-        elements: { rootBox: "clerk-qivaya-root", header: "clerk-native-heading", headerTitle: "clerk-native-heading", headerSubtitle: "clerk-native-heading", cardBox: "clerk-card-box", card: "clerk-card", formButtonPrimary: "clerk-primary-button" },
+        elements: { rootBox: "clerk-qivaya-root", cardBox: "clerk-card-box", card: "clerk-card", formButtonPrimary: "clerk-primary-button" },
       }}
     />
   </main>;

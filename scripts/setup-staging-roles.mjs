@@ -9,7 +9,13 @@ export async function setupStagingRoles({ token, apply = false, fetchImpl = fetc
   if (!/^[a-f0-9]{64}$/.test(token ?? "")) throw new Error("Staging gateway credential unavailable.");
   const protection = await fetchImpl(inventory.vercel.origin, { redirect: "manual", signal: AbortSignal.timeout(15000) });
   const protectionBody = await protection.text();
-  if (protection.status !== 401 || !protection.headers.has("x-vercel-id") || !/Authentication Required/i.test(protectionBody)) {
+  let ssoRedirect = false;
+  try {
+    const location = new URL(protection.headers.get("location"));
+    ssoRedirect = protection.status === 302 && location.origin === "https://vercel.com" && location.pathname === "/sso-api";
+  } catch { /* A missing or malformed redirect is not access protection. */ }
+  const authenticationPage = protection.status === 401 && /Authentication Required/i.test(protectionBody);
+  if (!protection.headers.has("x-vercel-id") || (!authenticationPage && !ssoRedirect)) {
     throw new Error("Staging must return the Vercel authentication boundary to an unsigned request before fixture setup.");
   }
   async function query(payload) {

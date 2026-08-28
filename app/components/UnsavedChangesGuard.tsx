@@ -9,7 +9,11 @@ export default function UnsavedChangesGuard() {
   const [pendingHref, setPendingHref] = useState("");
 
   useEffect(() => {
-    const isMeaningfulForm = (form: HTMLFormElement) => Boolean(form.querySelector("textarea, input[required], select[required]"));
+    // Clerk owns its multi-step authentication and profile forms. An app-wide
+    // dirty marker must not interrupt successful sign-in or verification redirects.
+    const isMeaningfulForm = (form: HTMLFormElement) =>
+      !form.closest(".cl-rootBox, [data-clerk-component]") &&
+      Boolean(form.querySelector("textarea, input[required], select[required]"));
     const markDirty = (event: Event) => {
       const control = event.target;
       if (!(control instanceof HTMLInputElement || control instanceof HTMLSelectElement || control instanceof HTMLTextAreaElement)) return;
