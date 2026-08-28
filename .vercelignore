@@ -7,3 +7,5 @@ outputs/
 work/
 dist/
 .wrangler/
+vite.config.ts
+drizzle/meta/*_snapshot.json
