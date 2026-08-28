@@ -1,0 +1,22 @@
+{
+  "environment": "staging",
+  "vercel": {
+    "teamId": "team_RQGKSQ4cp7FJekIyzWgg6l5Z",
+    "projectId": "prj_l9gKn23TQwn13JaezT4h7QzBh1u5",
+    "projectName": "project-rpftf",
+    "intendedName": "qivaya-staging",
+    "origin": null
+  },
+  "cloudflare": {
+    "accountId": "ba40f172881fb7ac13d851cb9e838810",
+    "databaseName": "qivaya-staging",
+    "databaseId": null,
+    "bucketName": "qivaya-staging-documents",
+    "bucketCreated": false
+  },
+  "clerk": {
+    "instanceId": null,
+    "publishableKey": null
+  },
+  "productionProjectId": "prj_KsHN5o4Txsp9A9naf078Xk1CqHQh"
+}

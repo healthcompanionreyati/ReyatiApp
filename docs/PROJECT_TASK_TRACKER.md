@@ -21,7 +21,7 @@ This file is the persistent source of truth for implementation work. Every batch
 | Source / deployment identity | Local implementation through `7f88be4` is verified. Vercel inspection on 2026-08-28 reports production deployment `dpl_BRebB2Vpt7LMvpqe7pGkAmPbrfRW` READY at `dbcd2f2`. A branch commit is not a deployment. |
 | Application pages | 334 |
 | API routes | 339 |
-| Automated test files | 157 |
+| Automated test files | 158 |
 | Expand-only migrations | 114 |
 | Hosting | Vercel production |
 | Database | Cloudflare D1 |
@@ -32,9 +32,9 @@ This file is the persistent source of truth for implementation work. Every batch
 
 ## Active batch
 
-**Closed — no active implementation batch.** The isolated scheduling lifecycle rehearsal passes 38/38 checks, including 18 new database-backed scenarios using the actual scheduling services and all 114 migrations. The harness, tests, command and evidence are committed together; no application source or production state changed. This does not activate the production test profile or complete QV-QA-02's hosted-session acceptance.
+**Closed — no active implementation batch; hosted staging setup is blocked on sign-in.** The user approved a separate environment for patient/provider/admin acceptance. An empty Vercel project and a configuration-only preflight are prepared. Database, storage, test identity setup, origin handling, deployment and hosted acceptance remain pending; see [the staging runbook](runbooks/isolated-staging.md). The prior local scheduling rehearsal remains complete at 38/38 checks.
 
-**Release handoff checked 2026-08-28:** all local implementation work is complete through `7f88be4`. Vercel still reports production at `dbcd2f2`; the local changes have not been pushed or deployed. The connected Vercel team lists only the production `reyati-app` project, and no approved three-role session variables are configured in this execution environment. A separately isolated hosted test environment has not been established by this check. Do not substitute the investor persona overlay or the pending synthetic production provider for hosted role-isolation evidence. Next required input is an approved isolated staging arrangement (separate test identity/data/storage), or a legitimately verified provider and approved production test plan. No new vendor, role, database or deployment was activated during this handoff.
+**Release handoff checked 2026-08-28:** the previous local implementation is complete through `7f88be4`. Vercel still reports production at `dbcd2f2`; local changes have not been pushed or deployed. The team now also contains the empty staging shell `project-rpftf`; its database, storage, identity service and deployment are not yet configured. No approved three-role session variables are configured in this execution environment. Do not substitute the investor persona overlay or the pending synthetic production provider for hosted role-isolation evidence. No production vendor, role, database or deployment was changed.
 
 ## Completed implementation batches
 
@@ -111,9 +111,11 @@ This file is the persistent source of truth for implementation work. Every batch
 
 ## Next unblocked implementation queue
 
-No unblocked implementation task remains. External activation and final acceptance tasks below remain blocked independently; this does not mean the product is approved for an unrestricted clinical launch.
+No unblocked implementation task remains. The approved staging setup is awaiting Cloudflare sign-in and resource configuration before its remaining source/deployment work. External activation and final acceptance tasks below remain blocked independently; this does not mean the product is approved for an unrestricted clinical launch.
 
 ## Blocked external activation work
+
+- [ ] **BLOCKED — QV-STG-01: isolated hosted acceptance environment** — empty Vercel project `prj_l9gKn23TQwn13JaezT4h7QzBh1u5` created under the existing team; current generated name `project-rpftf`, intended name `qivaya-staging`. No repository, credentials or deployments connected. Cloudflare dashboard and CLI require fresh sign-in; creation of dedicated D1/R2 resources and Clerk development instance remains pending. Local inventory and configuration-only preflight are prepared. Hosted source origin handling, synthetic role provisioning, deployment and acceptance are not complete. [Runbook and exact sequence](runbooks/isolated-staging.md).
 
 - [ ] **BLOCKED — QV-QA-02: complete authenticated journey evidence** — the privacy-safe patient/provider/admin verifier and runbook are implemented. Prior page checks with the current account are not a complete role-isolation pass. Last observed provider schedule/patient APIs returned `403` because the account lacked organization membership and a verified provider profile. Completion requires three approved least-privilege short-lived test sessions, including a verified organization-scoped provider with no platform-admin role, followed by the 22-check verifier and signed-in interaction/visual acceptance. Do not bypass verification or publish fictional clinicians as real care.
   - **2026-08-28 setup progress:** confirmed the existing pilot organization owner's access and, after explicit approval, created one seven-day Practitioner invitation for the selected separate test identity. The UI shows pending acceptance, expiry 2026-09-04, and five existing active members unchanged. The secure link is displayed in the browser only; no token is stored in this tracker. No automatic email delivery was performed. Recipient sign-in/acceptance, provider profile setup, and role-isolation verification remain outstanding; no provider was newly verified or published.
@@ -140,6 +142,7 @@ No unblocked implementation task remains. External activation and final acceptan
 
 | Date | Batch | Result | Release |
 | --- | --- | --- | --- |
+| 2026-08-28 | Isolated staging preparation | Empty separate Vercel project, resource inventory, configuration-only preflight and runbook; 8/8 focused checks and targeted lint passed. Cloudflare sign-in and resource provisioning still required. | No deployment; production unchanged |
 | 2026-08-28 | Isolated scheduling rehearsal | 18 database-backed lifecycle scenarios plus existing UI/source contracts; 38/38 checks passed | Local only; no runtime or production changes |
 | 2026-08-28 | Provider test setup and schedule recovery | Approved pending synthetic profile created; UI restrictions confirmed; schedule failure/empty-state correction and 13 focused regressions validated | Local only; not deployed |
 | 2026-08-25 | Core responsive layouts | Patient wallet, provider discovery/console, and audit geometry stabilized | `f9fb9a8` |
