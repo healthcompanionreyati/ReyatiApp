@@ -22,6 +22,14 @@ Purpose: complete QV-QA-02 with real Clerk patient/provider/admin sessions and s
 
 Production `reyati-app` (`prj_KsHN5o4Txsp9A9naf078Xk1CqHQh`) and `www.qivaya.com` are not deployment targets for this batch.
 
+## Credential provisioning review — 2026-08-28
+
+- Clerk: the existing Vercel integration offers a separate Authentication product on its current Hobby plan. The final confirmation form is prepared with resource name `qivaya-staging`, an empty production-domain field, and all paid add-ons unchecked. **Create has not been submitted**; action-time confirmation is pending. The existing `clerk-camel-village` product connected to production was not changed. After creation, verify that only the new development instance and test keys are connected to the staging project; the form alone does not prove that mapping.
+- R2: the account-token form supports Object Read & Write with “Apply to specific buckets only.” Use only `qivaya-staging-documents`, not all buckets or bucket administration. The review form was cancelled; no token was created or transferred.
+- D1: the inspected account-token policy editor offers Entire Account, domain scopes, Flagship app scopes and R2 bucket scopes, **but no individual D1 database scope**. A new D1 Edit token for this shared account would not be isolated from production D1. The form was cancelled without selecting permissions or creating a token. Do not call a differently named token “staging-only” or store an account-wide D1 token in staging under the current isolation requirement.
+- Database isolation needs a decision before credential provisioning: either use a separate Cloudflare account for staging D1, or add an authenticated staging-only Worker gateway with a binding exclusively to the existing staging database. The latter preserves the created database but requires a reviewed adapter/gateway implementation and deployment. Cloudflare documents the [authenticated Worker + D1 binding pattern](https://developers.cloudflare.com/d1/tutorials/build-an-api-to-access-d1/); this is a proposed solution, not an implemented control. Neither option has been selected or provisioned.
+- No keys were revealed, copied or stored. No migration, deployment, production resource change or plan change occurred in this credential review. The environment contract below describes the original direct-D1 connection; it must be revised if the Worker gateway is selected.
+
 ## Environment contract
 
 Supply values through approved encrypted configuration, not chat or shell history. The inventory contains only resource IDs and the public Clerk publishable key, never secret keys.
