@@ -1,0 +1,32 @@
+{
+  "date": "2026-08-29",
+  "timezone": "Asia/Riyadh",
+  "scope": "limited_desktop_native_skip_link",
+  "origin": "https://qivaya-staging-preview.vercel.app",
+  "deployment": "dpl_8jT6vRoMoFZQ1AUbShY4YoSLCQPW",
+  "sourceSha": "9ec83325b9db9df2a4dcbcfb8ef62c0b1fadfca2",
+  "viewportWidth": 1280,
+  "documentWidth": 1265,
+  "language": "en",
+  "direction": "ltr",
+  "headingTabIndex": -1,
+  "scrollMarginBlockStartPx": 112,
+  "nativeClick": {
+    "focusedTag": "H1",
+    "focusedId": "qivaya-page-content",
+    "hash": "#qivaya-page-content",
+    "headingTopPx": 112.390625,
+    "stickyHeaderBottomPx": 76,
+    "focusAndClearancePassed": true
+  },
+  "automatedEnter": {
+    "focusedTag": "A",
+    "hash": "",
+    "activated": false,
+    "keyboardAcceptance": "not_verified"
+  },
+  "mobileVerified": false,
+  "screenReaderVerified": false,
+  "completeVisualAcceptance": false,
+  "productionChanged": false
+}

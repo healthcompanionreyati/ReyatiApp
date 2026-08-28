@@ -139,3 +139,17 @@ The `.vercelignore` excludes `.env*`, Sites deployment metadata, the Sites-only 
 `build:vercel` also invokes `scripts/verify-staging-storage.mjs`, which makes **no cloud calls by default**. For a single approved storage-verification deployment, pass `--build-env QIVAYA_STAGING_STORAGE_PROBE=true` to the staging Preview deployment. Do not persist this switch or enable it in production. The script requires `VERCEL_ENV=preview`, the complete isolated staging configuration, all eight side-effect switches disabled and the exact private staging bucket. Normal and production builds remain no-ops for this script.
 
 The probe uses existing Vercel-sensitive R2 values in the build process; it never downloads or prints them. It targets one random `staging-verification/<UUID>.txt`, verifies absence, conditionally writes synthetic text, checks metadata and downloaded bytes, then deletes only the matching probe-owned object and verifies absence again. It never lists objects, changes bucket settings, touches document records or scans patient files. Network calls have deadlines and SDK retries are disabled. Failed/incomplete cleanup fails the deployment; inspect the exact reported probe key rather than rerunning or broadening deletion. A successful object round-trip is **not** scanner/upload/lifecycle acceptance.
+
+**Executed successfully on 2026-08-29:** the hosted Preview build passed every check and removed its single synthetic object. [Evidence](../evidence/staging-storage-round-trip-2026-08-29.json). Subsequent keyboard-fix deployments keep the probe disabled; do not repeat cloud writes merely to continue visual work.
+
+## Next acceptance batch (do not repeat completed provisioning)
+
+Use the existing synthetic accounts and protected preview. Prioritize `/`, `/providers`, `/appointments`, `/wallet`, `/document-capture`, `/provider/services`, `/provider/patients`, `/admin`, `/admin/organizations` and `/admin/audit` as one cross-role batch.
+
+- [ ] At narrow phone, tablet and desktop sizes, verify no page-level horizontal overflow, collapsed content, clipped navigation, overlapping actions or obscured dialog controls. Record actual viewport sizes; desktop containment is not mobile evidence.
+- [ ] Check light/dark and English/Arabic RTL on the same critical surfaces, including readable status/error/empty states. Retain representative visual evidence, not just DOM counts.
+- [ ] Verify skip-link keyboard activation, focus visibility/order, dialog focus containment and restoration, Escape, form errors, zoom/reflow and screen-reader names. The skip-link fix alone does not finish accessibility acceptance.
+- [ ] Keep API acceptance, visual acceptance and document lifecycle results separate. The existing 22/22 role matrix and R2 round-trip already passed; rerun only when relevant code or infrastructure changes.
+- [ ] Record actual defects and fix them as a complete shared-layout/interaction batch before another release. Do not add more empty modules or seed production data to conceal an empty state.
+
+Document upload/scanner acceptance requires its own staging-only signing and scan configuration plan. Keep scanner/cleanup/delivery/payment switches unchanged during visual work.
