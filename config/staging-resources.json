@@ -11,9 +11,12 @@
   "cloudflare": {
     "accountId": "ba40f172881fb7ac13d851cb9e838810",
     "databaseName": "qivaya-staging",
-    "databaseId": null,
+    "databaseId": "75a0aa27-1c29-4e33-a481-7e42ae953675",
     "bucketName": "qivaya-staging-documents",
-    "bucketCreated": false
+    "bucketCreated": true,
+    "bucketPublicAccess": false,
+    "bucketStorageClass": "Standard",
+    "bucketLocation": "EEUR"
   },
   "clerk": {
     "instanceId": null,
