@@ -116,6 +116,8 @@ body :where(h1, h2, h3, h4, p, li, dt, dd, td, th, label, a, button, small) {
 }
 .skip-link:focus,
 .skip-link:focus-visible { transform: translateY(0); }
+/* Keep the native skip-link destination below the shared sticky navigation. */
+body :is(h1, main)[tabindex="-1"] { scroll-margin-block-start: 7rem; }
 body.has-open-dialog { overflow: hidden; }
 
 .confirm-action-layer{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:18px;background:rgba(8,42,67,.66);backdrop-filter:blur(4px)}

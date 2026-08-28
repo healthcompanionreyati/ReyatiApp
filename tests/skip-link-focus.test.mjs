@@ -36,3 +36,7 @@ test("heading-free routes use the actual main ID with native anchor focus", () =
 test("missing main or skip link is safe during route transitions", () => {
   vm.runInNewContext(code, { document: { querySelector: () => null }, skipLink: null });
 });
+test("focused skip destinations clear the sticky navigation in either direction", () => {
+  const css = readFileSync(new URL("../app/quality.css", import.meta.url), "utf8");
+  assert.match(css, /body :is\(h1, main\)\[tabindex="-1"\] \{ scroll-margin-block-start: 7rem; \}/);
+});
