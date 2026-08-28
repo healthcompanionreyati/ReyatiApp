@@ -32,7 +32,23 @@ This file is the persistent source of truth for implementation work. Every batch
 
 ## Active batch
 
-- [ ] **IN PROGRESS — QV-STG-01: protected staging release and role acceptance** — establish a protected preview origin, deploy isolated source, configure synthetic patient/provider/admin workflows, and run grouped runtime/journey/layout checks. Correct-account authorization is restored; production remains unchanged.
+- [ ] **IN PROGRESS — QV-STG-01: protected staging release and role acceptance** — protected deployment, three synthetic roles and the hosted booking lifecycle are complete. Full HTTP role acceptance and mobile/visual acceptance remain open; production is unchanged.
+
+**Latest batch — 2026-08-29 (supersedes the historical setup snapshots below):** [protected staging](https://qivaya-staging-preview.vercel.app) is READY at `c141a61`, deployment `dpl_DyprYSZPvXLJrnpz5d6uLmbH3L74`. No GitHub push or production deployment. [Evidence and remaining checks](evidence/staging-release-acceptance-2026-08-29.md).
+
+- [x] Correct Vercel account and separate staging checkout/linkage.
+- [x] Exact protected Preview origin, configuration guard and hosted build.
+- [x] Live D1 connection and three real Clerk development identities, linked through the application.
+- [x] Atomic synthetic fixture: one clinic/facility, one practitioner, zero-fee service, seven availability windows, separate platform admin; patient has no staff role.
+- [x] Patient booking → provider confirmation → patient cancellation → same-slot rebooking through the hosted UI.
+- [x] Patient denied provider/admin; provider denied admin in the UI; admin totals and audit records render from staging data.
+- [x] Sign-in verification headings restored and Clerk forms excluded from the application's unsaved-change warning.
+- [x] Desktop containment spot checks and dark-theme audit rendering; no claim of complete visual acceptance.
+- [ ] Full 22-check HTTP role matrix: attempted, **10/22**, with **0/3 roles passing**. Server-created Clerk test tokens lack `azp`; APIs correctly return 401. The runner now stops on missing origin binding and revokes its own temporary sessions. Do not disable `authorizedParties` or count HTML shells as role acceptance.
+- [ ] Complete mobile, keyboard/assistive-technology and visual acceptance.
+- [ ] R2 object round-trip and document-specific acceptance; credential configuration alone is not that evidence.
+
+Vercel's CLI created an existing **staging-project automation bypass credential** for protected HTTP checks. Public protection remains enabled; its value was handled only in memory/encrypted transfer and is not in source. Earlier statements below that no automation credential exists describe the pre-deployment inspection only.
 
 **Authorization restored — 2026-08-29:** a separate local Vercel CLI profile completed official authorization. `whoami` now confirms `healthcompanionreyati-9603`, and `project inspect qivaya-staging --scope reyati-app` confirms the exact staging project `prj_l9gKn23TQwn13JaezT4h7QzBh1u5`, owned by Reyati App. The original CLI profile and production project linkage were preserved. No application upload, deployment or cloud configuration change was made. Use the dedicated profile documented in the runbook for all subsequent staging CLI commands; do not reuse the conflicting default profile.
 
@@ -132,6 +148,7 @@ This file is the persistent source of truth for implementation work. Every batch
 ## Next unblocked implementation queue
 
 QV-STG-01 is the active batch above. Preserve production linkage and reuse the completed infrastructure. [Runbook and exact sequence](runbooks/isolated-staging.md).
+- Next within QV-STG-01: obtain a supported **origin-bound** short-lived test-session transport, rerun the existing matrix, then complete mobile/visual acceptance. Do not recreate the database, roles, OAuth grants or staging deployment merely to resume.
 - [ ] **NEXT — QV-STG-09: staging credential rotation** — rotate the bucket-restricted R2 credential before **2026-09-27** if staging remains in use; replace both staging Vercel scopes, validate, then retire the old credential. This is a tracked deadline, not an automatically scheduled action.
 
 External activation and final acceptance tasks below remain blocked independently. Completed configuration is not unrestricted clinical-launch approval.
@@ -139,6 +156,7 @@ External activation and final acceptance tasks below remain blocked independentl
 ## Blocked external activation work
 
 - [ ] **BLOCKED — QV-QA-02: complete authenticated journey evidence** — the privacy-safe patient/provider/admin verifier and runbook are implemented. Prior page checks with the current account are not a complete role-isolation pass. Last observed provider schedule/patient APIs returned `403` because the account lacked organization membership and a verified provider profile. Completion requires three approved least-privilege short-lived test sessions, including a verified organization-scoped provider with no platform-admin role, followed by the 22-check verifier and signed-in interaction/visual acceptance. Do not bypass verification or publish fictional clinicians as real care.
+  - **2026-08-29 isolated staging progress:** all three synthetic identities and least-privilege roles are now set up; the live patient/provider scheduling cycle passed. The first HTTP matrix is retained as a failure (10/22, 0/3 roles): development Backend API tokens omit the exact-origin claim required by middleware. Browser sessions work; the production provider remains pending and untouched. The remaining prerequisite is a compatible origin-bound test-session transport, not another production role grant. See the active batch and latest evidence above.
   - **2026-08-28 setup progress:** confirmed the existing pilot organization owner's access and, after explicit approval, created one seven-day Practitioner invitation for the selected separate test identity. The UI shows pending acceptance, expiry 2026-09-04, and five existing active members unchanged. The secure link is displayed in the browser only; no token is stored in this tracker. No automatic email delivery was performed. Recipient sign-in/acceptance, provider profile setup, and role-isolation verification remain outstanding; no provider was newly verified or published.
   - **Recipient registration and acceptance confirmed:** the selected test identity signed in successfully and, after explicit approval, accepted the Practitioner invitation on 2026-08-28. The production UI confirmed “Organization invitation accepted.” Team & permissions remains organization-owner/admin-only, as expected for this role. Provider profile setup and full role-isolation evidence remain outstanding; this acceptance did not grant platform-admin access, verify a provider, or publish services.
   - **Synthetic provider application submitted:** after explicit approval, submitted reference `SYN-QV-TEST-001` for the selected Practitioner in Qivaya Pilot Medical Centre, specialty “Synthetic test only - not clinical care,” English, zero experience, gender unspecified, and a biography explicitly prohibiting real clinical use/publication. The production UI confirmed “Provider profile submitted for verification,” status `pending`, and zero services. No licence was verified, profile published, or patient booking enabled. Full authenticated journey verification remains blocked on an approved verification/test-environment arrangement; this pending application is not a completed provider acceptance pass.
@@ -189,6 +207,7 @@ External activation and final acceptance tasks below remain blocked independentl
 | 2026-08-27 | Active-branch completion | Hardened both verifiers and release evidence; fixed rehearsal initial loading and lint blockers; 1,125 tests, lint/typecheck, both builds, and both worker typechecks passed. External activations remain blocked. | Local `main`; not pushed or deployed |
 | 2026-08-28 | Isolated staging gateway and Clerk resource | Created separate Hobby Clerk product; implemented the bound D1 gateway, typed adapter and fail-closed runtime configuration; 40 focused checks, typechecks, lint, Worker packaging and Vercel build passed. Dashboard/CLI authorization and deployment remain blocked. | Local `main`; not pushed or deployed |
 | 2026-08-28 | Staging identity verification | Confirmed Clerk development mode and public key; 23 configuration/auth/tracker checks passed. Prepared Cloudflare operator consent; no secret transfer or deployment. | Local `main`; not pushed or deployed |
+| 2026-08-29 | Protected staging release and scheduling acceptance | Deployed isolated Preview, applied three synthetic roles and one zero-fee service, passed hosted booking/confirmation/cancellation/rebooking and UI role restrictions, fixed authentication handoff, and passed 71 grouped local tests. HTTP matrix remains failed on originless test tokens; mobile/document acceptance remains open. | Staging `c141a61`; production unchanged |
 
 ## Required update sequence
 

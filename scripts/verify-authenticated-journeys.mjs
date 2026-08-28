@@ -169,4 +169,5 @@ async function main() {
   if (!result.passed) process.exitCode = 1;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) await main();
+// Embedded operator runtimes supply explicit options and may not expose a CLI process.
+if (typeof process !== "undefined" && process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) await main();
