@@ -18,7 +18,7 @@
     "bucketStorageClass": "Standard",
     "bucketLocation": "EEUR",
     "gatewayName": "qivaya-staging-d1",
-    "gatewayOrigin": null
+    "gatewayOrigin": "https://qivaya-staging-d1.healthcompanionreyati.workers.dev"
   },
   "clerk": {
     "resourceId": "ir_BdDc2VndaxsyG1Uk",
