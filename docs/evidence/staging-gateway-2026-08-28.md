@@ -52,3 +52,9 @@ The initial current-date Worker setting exceeded the installed runtime's support
 The gateway is a scoped database capability, not a SQL firewall: possession of its secret permits SQL operations on staging. Authorization remains in application services. No production data was copied, role changed, provider verified, source pushed, deployment promoted, key exposed or paid add-on activated. Production `www.qivaya.com`, production project linkage and existing authentication were left unchanged.
 
 See the [isolated staging runbook](../runbooks/isolated-staging.md) and [task tracker](../PROJECT_TASK_TRACKER.md).
+
+## Follow-up: Clerk dashboard verification
+
+After the user's sign-in confirmation, the dashboard listed both apps in the Reyati App organization. Selected `qivaya-staging`, switched to **development**, and verified the instance `ins_3IYRI7bmyV7od1wyo0sf3K8Hn6C` and visible public `pk_test_` key at its API keys page. Its Frontend API URL is `https://safe-pipefish-8973.clerk.accounts.dev`; both displayed key entries were marked Never used. The public key and instance ID are now recorded in the inventory. Secret keys remained masked; no users, authentication settings, permissions, production resources or environment variables were changed.
+
+The official Wrangler login flow is prepared for the expected Cloudflare account with User Read, Background Access, Account Read, Workers Scripts Write and D1 Write permissions. These operator permissions are account-wide and require user consent; they will not be stored in the staging app. Authorization, gateway deployment, matching Clerk secret transfer and all hosted acceptance remain pending. This follow-up only changes resource metadata and documentation, not application behavior.

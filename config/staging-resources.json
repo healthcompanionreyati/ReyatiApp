@@ -25,8 +25,8 @@
     "resourceName": "qivaya-staging",
     "applicationId": "app_3IYRIA2NvFv7X6IYiQpleZGWJUn",
     "plan": "Hobby",
-    "instanceId": null,
-    "publishableKey": null
+    "instanceId": "ins_3IYRI7bmyV7od1wyo0sf3K8Hn6C",
+    "publishableKey": "pk_test_c2FmZS1waXBlZmlzaC04OTczLmNsZXJrLmFjY291bnRzLmRldiQ"
   },
   "productionProjectId": "prj_KsHN5o4Txsp9A9naf078Xk1CqHQh",
   "productionDatabaseId": "e07e50a2-6b11-4ff9-bc7d-617fb80f3f6c"
