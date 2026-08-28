@@ -18,7 +18,7 @@ This file is the persistent source of truth for implementation work. Every batch
 | --- | --- |
 | Production | [www.qivaya.com](https://www.qivaya.com) |
 | Git branch | `main` |
-| Source / deployment identity | Current `main` is locally verified; check `/api/health` for the deployed SHA. A branch commit is not a deployment. |
+| Source / deployment identity | Local implementation through `7f88be4` is verified. Vercel inspection on 2026-08-28 reports production deployment `dpl_BRebB2Vpt7LMvpqe7pGkAmPbrfRW` READY at `dbcd2f2`. A branch commit is not a deployment. |
 | Application pages | 334 |
 | API routes | 339 |
 | Automated test files | 157 |
@@ -32,7 +32,9 @@ This file is the persistent source of truth for implementation work. Every batch
 
 ## Active batch
 
-**Closed — isolated scheduling lifecycle rehearsal.** The reusable local batch passes 38/38 checks, including 18 new database-backed scenarios using the actual scheduling services and all 114 migrations. The harness, tests, command and evidence are committed together; no application source or production state changed. This does not activate the production test profile or complete QV-QA-02's hosted-session acceptance.
+**Closed — no active implementation batch.** The isolated scheduling lifecycle rehearsal passes 38/38 checks, including 18 new database-backed scenarios using the actual scheduling services and all 114 migrations. The harness, tests, command and evidence are committed together; no application source or production state changed. This does not activate the production test profile or complete QV-QA-02's hosted-session acceptance.
+
+**Release handoff checked 2026-08-28:** all local implementation work is complete through `7f88be4`. Vercel still reports production at `dbcd2f2`; the local changes have not been pushed or deployed. The connected Vercel team lists only the production `reyati-app` project, and no approved three-role session variables are configured in this execution environment. A separately isolated hosted test environment has not been established by this check. Do not substitute the investor persona overlay or the pending synthetic production provider for hosted role-isolation evidence. Next required input is an approved isolated staging arrangement (separate test identity/data/storage), or a legitimately verified provider and approved production test plan. No new vendor, role, database or deployment was activated during this handoff.
 
 ## Completed implementation batches
 
