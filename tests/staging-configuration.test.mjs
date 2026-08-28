@@ -8,7 +8,7 @@ function fixture() {
     environment: "staging", productionProjectId: "prj_production",
     productionDatabaseId: "22222222-2222-4222-8222-222222222222",
     vercel: { projectId: "prj_staging", teamId: "team_fixture", origin: "https://qivaya-staging.vercel.app" },
-    cloudflare: { accountId: "a".repeat(32), databaseId: "11111111-1111-4111-8111-111111111111", bucketName: "qivaya-staging-documents", bucketCreated: true },
+    cloudflare: { accountId: "a".repeat(32), databaseId: "11111111-1111-4111-8111-111111111111", bucketName: "qivaya-staging-documents", bucketCreated: true, gatewayOrigin: "https://qivaya-staging-d1.fixture.workers.dev" },
     clerk: { instanceId: "ins_fixture", publishableKey: "pk_test_fixture" },
   };
   const env = {
@@ -17,7 +17,8 @@ function fixture() {
     CLOUDFLARE_D1_DATABASE_ID: inventory.cloudflare.databaseId,
     CLOUDFLARE_R2_BUCKET: inventory.cloudflare.bucketName,
     CLOUDFLARE_R2_ENDPOINT: `https://${inventory.cloudflare.accountId}.r2.cloudflarestorage.com`,
-    CLOUDFLARE_D1_API_TOKEN: "fixture", CLOUDFLARE_R2_ACCESS_KEY_ID: "fixture", CLOUDFLARE_R2_SECRET_ACCESS_KEY: "fixture",
+    QIVAYA_STAGING_D1_URL: inventory.cloudflare.gatewayOrigin, QIVAYA_STAGING_D1_TOKEN: "a".repeat(64),
+    CLOUDFLARE_R2_ACCESS_KEY_ID: "fixture", CLOUDFLARE_R2_SECRET_ACCESS_KEY: "fixture",
     CLERK_SECRET_KEY: "sk_test_fixture", NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: "pk_test_fixture",
     QIVAYA_STRIPE_MODE: "test", ...Object.fromEntries(disabledStagingFlags.map(key => [key, "false"])),
   };
@@ -44,6 +45,7 @@ test("production project, origins, live credentials and outbound switches are re
     ["VERCEL_PROJECT_ID", "prj_production"], ["CLERK_SECRET_KEY", "sk_live_do_not_print"],
     ["NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY", "pk_live_fixture"], ["STRIPE_SECRET_KEY", "secret_do_not_print"],
     ["RESEND_API_KEY", "secret_do_not_print"], ["PLATFORM_BOOTSTRAP_EMAIL", "owner@example.invalid"],
+    ["CLOUDFLARE_D1_API_TOKEN", "account_token_do_not_print"], ["CLOUDFLARE_API_TOKEN", "account_token_do_not_print"],
     ...disabledStagingFlags.map(key => [key, "true"]),
   ]) {
     const { env, inventory } = fixture(); env[key] = value;

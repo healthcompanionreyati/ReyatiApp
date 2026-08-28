@@ -16,9 +16,15 @@
     "bucketCreated": true,
     "bucketPublicAccess": false,
     "bucketStorageClass": "Standard",
-    "bucketLocation": "EEUR"
+    "bucketLocation": "EEUR",
+    "gatewayName": "qivaya-staging-d1",
+    "gatewayOrigin": null
   },
   "clerk": {
+    "resourceId": "ir_BdDc2VndaxsyG1Uk",
+    "resourceName": "qivaya-staging",
+    "applicationId": "app_3IYRIA2NvFv7X6IYiQpleZGWJUn",
+    "plan": "Hobby",
     "instanceId": null,
     "publishableKey": null
   },

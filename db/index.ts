@@ -1,5 +1,8 @@
 import { drizzle } from "drizzle-orm/d1";
 import { D1RestDatabase } from "./d1-rest";
+import { StagingGatewayDatabase } from "./staging-gateway";
+import { getStagingDatabaseState } from "@/lib/staging-gateway-config.mjs";
+import stagingResources from "../config/staging-resources.json";
 import { getRuntimeEnv } from "@/lib/runtime-env";
 import * as coreSchema from "./schema";
 import * as digitalQueueSchema from "./digital-queue-schema";
@@ -63,6 +66,11 @@ const schema = { ...coreSchema, ...digitalQueueSchema, ...homeCareSchema, ...lab
 
 export async function getDb() {
   const env = await getRuntimeEnv();
+  const staging = getStagingDatabaseState(env, stagingResources);
+  if (staging.kind === "blocked") throw new Error("Staging database configuration is unavailable.");
+  if (staging.kind === "ready") {
+    return drizzle(new StagingGatewayDatabase(staging.origin, env.QIVAYA_STAGING_D1_TOKEN!, staging.databaseId), { schema });
+  }
   if (env.DB) return drizzle(env.DB, { schema });
   const accountId = env.CLOUDFLARE_ACCOUNT_ID?.trim();
   const databaseId = env.CLOUDFLARE_D1_DATABASE_ID?.trim();

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
+import { getStagingDatabaseState } from "../lib/staging-gateway-config.mjs";
 
 export const disabledStagingFlags = [
   "QIVAYA_OUTBOUND_EMAIL_DELIVERY", "QIVAYA_COMMUNICATIONS_WEBHOOKS",
@@ -54,8 +55,11 @@ export function verifyStagingConfiguration(env, inventory) {
   }
   requireMatch("CLOUDFLARE_R2_ENDPOINT", inventory?.cloudflare?.accountId
     ? `https://${inventory.cloudflare.accountId}.r2.cloudflarestorage.com` : null);
-  for (const key of ["CLOUDFLARE_D1_API_TOKEN", "CLOUDFLARE_R2_ACCESS_KEY_ID", "CLOUDFLARE_R2_SECRET_ACCESS_KEY"]) {
+  for (const key of ["CLOUDFLARE_R2_ACCESS_KEY_ID", "CLOUDFLARE_R2_SECRET_ACCESS_KEY"]) {
     if (!env[key]?.trim()) issues.push(`${key}: missing`);
+  }
+  if (!inventory?.vercel || !inventory?.cloudflare || getStagingDatabaseState(env, inventory).kind !== "ready") {
+    issues.push("database gateway: incomplete, mismatched, or account credential present");
   }
   if (!inventory?.clerk?.instanceId?.startsWith("ins_")) issues.push("auth: development instance not recorded");
   requireMatch("NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY", inventory?.clerk?.publishableKey);

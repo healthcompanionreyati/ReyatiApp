@@ -4,8 +4,43 @@
  * loading them into the browser tsconfig replaces several incompatible DOM
  * globals.
  */
+// SQL-only D1 contract, aligned with the separately generated Worker types.
+// Keep DOM/Worker globals out of the Next.js type environment.
+interface D1Meta {
+  duration: number;
+  size_after: number;
+  rows_read: number;
+  rows_written: number;
+  last_row_id: number;
+  changed_db: boolean;
+  changes: number;
+}
+type D1Result<T = unknown> = {
+  success: true;
+  results: T[];
+  meta: D1Meta & Record<string, unknown>;
+  error?: never;
+};
+interface D1PreparedStatement {
+  bind(...values: unknown[]): D1PreparedStatement;
+  first<T = unknown>(column: string): Promise<T | null>;
+  first<T = Record<string, unknown>>(): Promise<T | null>;
+  run<T = Record<string, unknown>>(): Promise<D1Result<T>>;
+  all<T = Record<string, unknown>>(): Promise<D1Result<T>>;
+  raw<T = unknown[]>(options: { columnNames: true }): Promise<[string[], ...T[]]>;
+  raw<T = unknown[]>(options?: { columnNames?: false }): Promise<T[]>;
+}
+interface D1DatabaseSession {
+  prepare(query: string): D1PreparedStatement;
+  batch<T = unknown>(statements: D1PreparedStatement[]): Promise<D1Result<T>[]>;
+  getBookmark(): string | null;
+}
 interface D1Database {
-  readonly __d1DatabaseBrand?: never;
+  prepare(query: string): D1PreparedStatement;
+  batch<T = unknown>(statements: D1PreparedStatement[]): Promise<D1Result<T>[]>;
+  exec(query: string): Promise<{ count: number; duration: number }>;
+  withSession(constraintOrBookmark?: string): D1DatabaseSession;
+  dump(): Promise<ArrayBuffer>;
 }
 
 interface Fetcher {

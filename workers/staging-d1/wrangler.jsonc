@@ -1,0 +1,27 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "qivaya-staging-d1",
+  "main": "index.ts",
+  "account_id": "ba40f172881fb7ac13d851cb9e838810",
+  "compatibility_date": "2026-05-22",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "QIVAYA_ENVIRONMENT": "staging",
+    "STAGING_DATABASE_ID": "75a0aa27-1c29-4e33-a481-7e42ae953675"
+  },
+  "secrets": { "required": ["QIVAYA_STAGING_D1_TOKEN"] },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "qivaya-staging",
+    "database_id": "75a0aa27-1c29-4e33-a481-7e42ae953675",
+    "migrations_dir": "../../drizzle"
+  }],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": { "enabled": true, "invocation_logs": false },
+    "traces": { "enabled": false }
+  }
+}
