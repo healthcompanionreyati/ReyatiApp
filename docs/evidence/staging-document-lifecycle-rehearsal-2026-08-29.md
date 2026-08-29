@@ -12,6 +12,8 @@ The protected staging document workspace was also inspected while signed in as t
 - vault read-only and upload control disabled;
 - no patient documents or access grants present.
 
+The exact source commit `55f801c` was deployed only to the isolated Vercel Preview project. Deployment `dpl_3v86cfKYBhdbbxAwv57hC62jMEdw` reached **Ready**, and the protected canonical alias `https://qivaya-staging-preview.vercel.app` was assigned to that Preview. A post-alias signed-in read confirmed the same fail-closed document posture. Production and GitHub main were not changed.
+
 ## Accepted application behavior
 
 - Upload completion records an owner-bound session, computed checksum, private object, document row, processing event, and durable scan job without returning an object key or checksum.
@@ -31,4 +33,3 @@ The protected staging document workspace was also inspected while signed in as t
 - No production resource, configuration, deployment, identity, or patient record was changed.
 
 The external scanner activation item therefore remains blocked. This evidence closes the safe application-lifecycle rehearsal portion only and does not turn the separate hosted/vendor acceptance checkbox into a pass.
-
