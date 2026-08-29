@@ -4,7 +4,7 @@ import { useReyatiLocale } from "@/app/components/useReyatiLocale";
 import PatientHeader from "@/app/components/PatientHeader";
 import { reyatiDate, reyatiNumber } from "@/lib/reyati-i18n";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 type Service = {
   id: string;
@@ -56,6 +56,7 @@ export default function ProviderDiscovery() {
   const [loading, setLoading] = useState(true);
   const [catalogError, setCatalogError] = useState(false);
   const [query, setQuery] = useState("");
+  const resultsHeading = useRef<HTMLHeadingElement>(null);
   const [specialty, setSpecialty] = useState("All");
   const [gender, setGender] = useState("Any");
   const [sort, setSort] = useState("Recommended");
@@ -94,6 +95,7 @@ export default function ProviderDiscovery() {
       }
     } catch (error) {
       if (error instanceof DOMException && error.name === "AbortError") return;
+      setProviders([]);
       setCatalogError(true);
     } finally {
       if (!signal?.aborted) setLoading(false);
@@ -140,7 +142,7 @@ export default function ProviderDiscovery() {
     .filter((provider) => gender === "Any" || provider.gender === gender)
     .filter((provider) => {
       const text = `${provider.name} ${provider.specialty} ${provider.services.map((service) => `${service.facilityName ?? ""} ${service.area ?? ""}`).join(" ")}`;
-      return text.toLowerCase().includes(query.toLowerCase());
+      return text.toLowerCase().includes(query.trim().toLowerCase());
     })
     .sort((a, b) => {
       if (sort === "Price") return Math.min(...a.services.map((service) => service.feeQar)) - Math.min(...b.services.map((service) => service.feeQar));
@@ -148,9 +150,12 @@ export default function ProviderDiscovery() {
     }), [providers, specialty, gender, query, sort]);
 
   const activeService = selected?.services.find((service) => service.id === serviceId) ?? null;
+  const hasFilters = Boolean(query.trim()) || specialty !== "All" || gender !== "Any";
+  const clearFilters = () => { setSpecialty("All"); setGender("Any"); setQuery(""); };
+  const countLabel = (count: number) => loading ? "…" : catalogError ? "—" : `${count}`;
   const discoveryStats = [
-    { label: ar ? "موثّقون" : "Verified", value: `${providers.length}` },
-    { label: ar ? "خيارات مباشرة" : "Live options", value: `${filtered.length}` },
+    { label: ar ? "موثّقون" : "Verified", value: countLabel(providers.length) },
+    { label: ar ? "خيارات مباشرة" : "Live options", value: countLabel(filtered.length) },
     { label: ar ? "شفافية" : "Transparency", value: ar ? "سعر + توفر" : "Price + availability" },
   ];
 
@@ -214,7 +219,10 @@ export default function ProviderDiscovery() {
         <p>{ar ? "بحث موثوق وشفاف" : "TRUSTED, TRANSPARENT DISCOVERY"}</p>
         <h1>{ar ? "اعثر على الرعاية المناسبة لك" : "Find care that fits you"}</h1>
         <span>{ar ? "قارن مقدمي الرعاية الموثّقين والأسعار والتوفر الفعلي بثقة." : "Compare verified providers, transparent prices, and real availability with confidence."}</span>
-        <label><i>⌕</i><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={ar ? "الطبيب أو التخصص أو المنشأة" : "Doctor, specialty, or facility"} aria-label={ar ? "البحث عن الرعاية" : "Search care"} /><b>⌖ {ar ? "الدوحة" : "Doha"}</b><button type="button">{ar ? "بحث" : "Search"}</button></label>
+        <form className="provider-care-search" role="search" aria-label={ar ? "البحث عن الرعاية" : "Search care"} onSubmit={(event) => { event.preventDefault(); resultsHeading.current?.focus({ preventScroll: true }); resultsHeading.current?.scrollIntoView({ block: "start" }); }}>
+          <label><i aria-hidden="true">⌕</i><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={ar ? "الطبيب أو التخصص أو المنشأة" : "Doctor, specialty, or facility"} aria-label={ar ? "البحث عن الرعاية" : "Search care"} /><b>⌖ {ar ? "الدوحة" : "Doha"}</b></label>
+          <button type="submit">{ar ? "بحث" : "Search"}</button>
+        </form>
         <div className="provider-search-stats">{discoveryStats.map((item) => <article key={item.label}><small>{item.label}</small><b>{item.value}</b></article>)}</div>
       </div>
     </section>
@@ -228,18 +236,18 @@ export default function ProviderDiscovery() {
         <select value={gender} onChange={(event) => setGender(event.target.value)} aria-label={ar ? "الجنس" : "Gender"}>
           <option value="Any">{ar ? "أي جنس" : "Any gender"}</option><option value="Female">{ar ? "طبيبة" : "Female"}</option><option value="Male">{ar ? "طبيب" : "Male"}</option>
         </select>
-        <button className="clear" onClick={() => { setSpecialty("All"); setGender("Any"); setQuery(""); }}>{ar ? "مسح الفلاتر" : "Clear filters"}</button>
+        <button className="clear" type="button" onClick={clearFilters}>{ar ? "مسح الفلاتر" : "Clear filters"}</button>
       </div>
       <div className="results-head">
-        <div><h2>{loading ? (ar ? "جارٍ تحميل مقدمي الرعاية" : "Loading verified providers") : `${filtered.length} ${ar ? "مقدمي رعاية موثّقين" : "verified providers"}`}</h2><p>{ar ? "يتم التحقق من الترخيص والانتماء قبل النشر." : "Licence and affiliation are checked before publication."}</p></div>
+        <div><h2 ref={resultsHeading} id="provider-search-results" tabIndex={-1} aria-live="polite">{loading ? (ar ? "جارٍ تحميل مقدمي الرعاية" : "Loading verified providers") : catalogError ? (ar ? "مقدمو الرعاية غير متاحين حاليًا" : "Provider directory unavailable") : `${filtered.length} ${ar ? "مقدمي رعاية موثّقين" : filtered.length === 1 ? "verified provider" : "verified providers"}`}</h2><p>{ar ? "يتم التحقق من الترخيص والانتماء قبل النشر." : "Licence and affiliation are checked before publication."}</p></div>
         <label>{ar ? "ترتيب" : "Sort"}<select value={sort} onChange={(event) => setSort(event.target.value)}><option value="Recommended">{ar ? "موصى به" : "Recommended"}</option><option value="Price">{ar ? "السعر" : "Price"}</option></select></label>
       </div>
 
       <div className="provider-results">
         <section className="provider-list" aria-live="polite">
           {catalogError && <article className="catalog-state error"><span>!</span><div><h2>{ar ? "تعذر تحميل مقدمي الرعاية" : "We couldn’t load providers"}</h2><p>{ar ? "حاول مرة أخرى لاسترداد أحدث الملفات المنشورة." : "Try again to retrieve the latest published profiles."}</p><button type="button" onClick={() => void loadCatalog()}>{ar ? "حاول مرة أخرى" : "Try again"}</button></div></article>}
-          {!loading && !catalogError && filtered.length === 0 && <article className="catalog-state"><span>✓</span><div><h2>{ar ? "لا يوجد مقدمو رعاية منشورون بعد" : "No providers are published yet"}</h2><p>{ar ? "ستظهر الملفات هنا بعد إكمال التحقق ونشر جدول المواعيد من المنشأة." : "Profiles will appear here after an organization completes verification and publishes real availability."}</p><a href="/provider/services">{ar ? "إعداد خدمات مقدم الرعاية" : "Set up provider services"} →</a></div></article>}
-          {filtered.map((provider) => {
+          {!loading && !catalogError && filtered.length === 0 && <article className="catalog-state"><span aria-hidden="true">⌕</span><div><h2>{hasFilters ? (ar ? "لا توجد نتائج تطابق بحثك" : "No providers match your search") : (ar ? "لا يوجد مقدمو رعاية منشورون بعد" : "No providers are published yet")}</h2><p>{hasFilters ? (ar ? "جرّب اسمًا أو تخصصًا آخر أو امسح الفلاتر." : "Try another name or specialty, or clear your filters.") : (ar ? "ستظهر الملفات هنا بعد إكمال التحقق ونشر جدول المواعيد من المنشأة." : "Profiles will appear here after an organization completes verification and publishes real availability.")}</p>{hasFilters ? <button type="button" onClick={clearFilters}>{ar ? "عرض كل مقدمي الرعاية" : "Show all providers"}</button> : <a href="/support">{ar ? "احصل على الدعم" : "Get support"} →</a>}</div></article>}
+          {!loading && !catalogError && filtered.map((provider) => {
             const service = provider.services[0];
             return <article className="provider-result" key={provider.id}>
               <div className={`provider-photo ${colorFor(provider.id)}`}>{initials(provider.name)}<span>✓</span></div>

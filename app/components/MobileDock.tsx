@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useReyatiLocale } from "./useReyatiLocale";
 
 type DockItem = { href: string; icon: string; label: string; exact?: boolean; aliases?: string[] };
@@ -52,20 +52,20 @@ function active(path: string, item: DockItem) {
 export default function MobileDock() {
   const [locale] = useReyatiLocale();
   const ar = locale === "ar";
-  const [path, setPath] = useState("");
-  useEffect(() => {
-    const updatePath = () => setPath(window.location.pathname);
-    queueMicrotask(updatePath);
-  }, []);
+  const path = usePathname() ?? "";
+  const matchesRoute = (base: string) => path === base || path.startsWith(`${base}/`);
+  // Authentication callbacks and Clerk's nested verification screens must not
+  // inherit patient navigation or obscure their controls with a bottom dock.
+  if (!path || ["/auth", "/sign-in", "/sign-up", "/signin", "/signin-with-chatgpt", "/signout", "/demo"].some(matchesRoute)) return null;
 
   let items: DockItem[] | null = null;
   let label = ar ? "تنقل المريض" : "Patient navigation";
   const providerRoute = path === "/provider" || path.startsWith("/provider/");
-  if (path && !providerRoute && !path.startsWith("/admin") && !path.startsWith("/partner") && !path.startsWith("/auth") && !path.startsWith("/signin") && !path.startsWith("/demo")) items = patientItems;
+  if (!providerRoute && !matchesRoute("/admin") && !matchesRoute("/partner")) items = patientItems;
   if (providerRoute) { items = providerItems; label = ar ? "تنقل مقدم الرعاية" : "Provider navigation"; }
-  if (path.startsWith("/admin")) { items = adminItems; label = ar ? "تنقل الإدارة" : "Administration navigation"; }
-  if (path.startsWith("/partner")) { items = partnerItems; label = ar ? "تنقل الشريك" : "Partner navigation"; }
-  if (!items || path === "/auth") return null;
+  if (matchesRoute("/admin")) { items = adminItems; label = ar ? "تنقل الإدارة" : "Administration navigation"; }
+  if (matchesRoute("/partner")) { items = partnerItems; label = ar ? "تنقل الشريك" : "Partner navigation"; }
+  if (!items) return null;
 
   return <nav className="mobile-dock" aria-label={label}>
     {items.map(item => <a className={active(path, item) ? "active" : ""} href={item.href} key={item.href} aria-current={active(path, item) ? "page" : undefined}>
