@@ -50,6 +50,8 @@ export default function ThemeController() {
     className="qivaya-theme-toggle"
     type="button"
     onClick={toggle}
+    aria-pressed={theme === "dark"}
+    data-theme-state={theme ?? "loading"}
     aria-label={theme === "dark" ? "Use light theme" : "Use dark theme"}
     title={theme === "dark" ? "Use light theme" : "Use dark theme"}
   >

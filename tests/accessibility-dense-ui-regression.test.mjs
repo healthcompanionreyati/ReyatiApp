@@ -286,3 +286,22 @@ test("all routed workspaces share the final responsive and theme contract", () =
   assert.match(css, /main\.recovery-shell/);
   assert.match(css, /grid-template-columns: minmax\(0, 1fr\) !important/);
 });
+
+test("tablet navigation, keyboard skip links, theme state, and Arabic validation remain explicit", () => {
+  const sync = read("app/components/AccessibilitySync.tsx");
+  const theme = read("app/components/ThemeController.tsx");
+  const css = read("app/universal-ui-completion.css");
+
+  assert.match(css, /@media \(max-width: 940px\)/);
+  assert.match(css, /body:has\(> \.mobile-dock\)/);
+  assert.match(css, /\.mobile-dock \{[\s\S]*?display: grid !important;[\s\S]*?grid-template-columns: repeat\(5, minmax\(0, 1fr\)\)/);
+  assert.match(css, /\.qivaya-theme-toggle \{[\s\S]*?inset-block-end: calc\(86px \+ env\(safe-area-inset-bottom\)\) !important/);
+  assert.match(css, /data-route="\/admin\/audit"/);
+  assert.match(css, /@media \(forced-colors: active\)/);
+  assert.match(sync, /handleSkipLinkKeydown/);
+  assert.match(sync, /event\.key !== "Enter"/);
+  assert.match(sync, /focusSkipDestination\(target\)/);
+  assert.match(sync, /هذا الحقل مطلوب/);
+  assert.match(theme, /aria-pressed=\{theme === "dark"\}/);
+  assert.match(theme, /data-theme-state=\{theme \?\? "loading"\}/);
+});

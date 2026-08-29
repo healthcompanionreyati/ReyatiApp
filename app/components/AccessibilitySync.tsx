@@ -228,16 +228,16 @@ export default function AccessibilitySync() {
       else delete document.body.dataset.denseRouteGroup;
     };
 
-    const validationMessage = (control: FormControl) => {
+    const validationMessage = (control: FormControl, arabic: boolean) => {
       const validity = control.validity;
-      if (validity.valueMissing) return "This field is required.";
-      if (validity.typeMismatch && control instanceof HTMLInputElement && control.type === "email") return "Enter a valid email address.";
-      if (validity.tooShort && (control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement)) return `Enter at least ${control.minLength} characters.`;
-      if (validity.tooLong && (control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement)) return `Use no more than ${control.maxLength} characters.`;
-      if (validity.rangeUnderflow && control instanceof HTMLInputElement) return `Enter ${control.min} or more.`;
-      if (validity.rangeOverflow && control instanceof HTMLInputElement) return `Enter ${control.max} or less.`;
-      if (validity.patternMismatch) return control.title || "Use the requested format.";
-      return control.validationMessage || "Check this field and try again.";
+      if (validity.valueMissing) return arabic ? "هذا الحقل مطلوب." : "This field is required.";
+      if (validity.typeMismatch && control instanceof HTMLInputElement && control.type === "email") return arabic ? "أدخل عنوان بريد إلكتروني صالحاً." : "Enter a valid email address.";
+      if (validity.tooShort && (control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement)) return arabic ? `أدخل ${control.minLength} أحرف على الأقل.` : `Enter at least ${control.minLength} characters.`;
+      if (validity.tooLong && (control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement)) return arabic ? `استخدم ${control.maxLength} حرفاً كحد أقصى.` : `Use no more than ${control.maxLength} characters.`;
+      if (validity.rangeUnderflow && control instanceof HTMLInputElement) return arabic ? `أدخل قيمة لا تقل عن ${control.min}.` : `Enter ${control.min} or more.`;
+      if (validity.rangeOverflow && control instanceof HTMLInputElement) return arabic ? `أدخل قيمة لا تزيد عن ${control.max}.` : `Enter ${control.max} or less.`;
+      if (validity.patternMismatch) return control.title || (arabic ? "استخدم التنسيق المطلوب." : "Use the requested format.");
+      return control.validationMessage || (arabic ? "تحقق من هذا الحقل وحاول مرة أخرى." : "Check this field and try again.");
     };
 
     const clearFieldError = (control: FormControl) => {
@@ -265,7 +265,7 @@ export default function AccessibilitySync() {
         if (label?.contains(control)) label.append(message);
         else control.insertAdjacentElement("afterend", message);
       }
-      message.textContent = validationMessage(control);
+      message.textContent = validationMessage(control, document.documentElement.dir === "rtl");
       control.dataset.validationError = errorId;
       control.setAttribute("aria-invalid", "true");
       const describedBy = new Set((control.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(Boolean));
@@ -431,6 +431,30 @@ export default function AccessibilitySync() {
       }
     };
 
+    const focusSkipDestination = (link: HTMLAnchorElement) => {
+      const targetId = decodeURIComponent(link.hash.slice(1));
+      const target = targetId ? document.getElementById(targetId) : null;
+      if (!target) return;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "start", behavior: "auto" });
+      window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}${link.hash}`);
+    };
+
+    const handleSkipLinkClick = (event: MouseEvent) => {
+      const target = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a.skip-link") : null;
+      if (!target) return;
+      event.preventDefault();
+      focusSkipDestination(target);
+    };
+
+    const handleSkipLinkKeydown = (event: KeyboardEvent) => {
+      if (event.key !== "Enter") return;
+      const target = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a.skip-link") : null;
+      if (!target) return;
+      event.preventDefault();
+      focusSkipDestination(target);
+    };
+
     const handleInvalid = (event: Event) => {
       const control = event.target;
       if (!(control instanceof HTMLInputElement || control instanceof HTMLSelectElement || control instanceof HTMLTextAreaElement)) return;
@@ -450,6 +474,8 @@ export default function AccessibilitySync() {
     };
 
     document.addEventListener("keydown", handleDialogKeys);
+    document.addEventListener("click", handleSkipLinkClick);
+    document.addEventListener("keydown", handleSkipLinkKeydown);
     document.addEventListener("invalid", handleInvalid, true);
     document.addEventListener("input", handleFieldInput);
     document.addEventListener("change", handleFieldInput);
@@ -467,6 +493,8 @@ export default function AccessibilitySync() {
       observer?.disconnect();
       if (syncFrame !== null) window.cancelAnimationFrame(syncFrame);
       document.removeEventListener("keydown", handleDialogKeys);
+      document.removeEventListener("click", handleSkipLinkClick);
+      document.removeEventListener("keydown", handleSkipLinkKeydown);
       document.removeEventListener("invalid", handleInvalid, true);
       document.removeEventListener("input", handleFieldInput);
       document.removeEventListener("change", handleFieldInput);

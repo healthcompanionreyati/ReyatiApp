@@ -74,7 +74,15 @@ body[data-ui-release="complete"] > main :where(button, a, input, select, textare
 }
 
 body[data-ui-release="complete"] > main :where(button, [role="button"], a[class*="button"], a[class*="primary"], a[class*="secondary"]) {
-  min-height: 40px;
+  min-height: 44px;
+}
+
+body[data-ui-release="complete"] > main :where(p, li, dd, label, input, select, textarea) {
+  line-height: 1.5;
+}
+
+body[data-ui-release="complete"] > main :where(small, [class*="meta"], [class*="muted"]) {
+  line-height: 1.45;
 }
 
 body[data-ui-release="complete"] > main :where(
@@ -201,6 +209,49 @@ body[data-ui-release="complete"][data-workspace-kind="auth"] > main.recovery-she
   }
 }
 
+/* Patient navigation disappears at the tablet breakpoint. Keep the shared
+   role dock available through the same range so 821–940px never becomes a
+   navigation dead zone for patient, provider, partner, or admin workspaces. */
+@media (max-width: 940px) {
+  body:has(> .mobile-dock) {
+    padding-block-end: calc(86px + env(safe-area-inset-bottom));
+  }
+
+  body[data-ui-release="complete"] .mobile-dock {
+    position: fixed;
+    inset-inline: 10px;
+    inset-block-end: max(8px, env(safe-area-inset-bottom));
+    z-index: 100;
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: auto;
+    max-width: 560px;
+    min-height: 66px;
+    margin-inline: auto;
+    padding: 6px;
+    border: 1px solid var(--qv-border);
+    border-radius: 20px;
+  }
+
+  body[data-ui-release="complete"] .mobile-dock a {
+    min-width: 0;
+    min-height: 54px;
+    padding: 5px 3px;
+  }
+
+  body[data-ui-release="complete"] .mobile-dock a b {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  body[data-ui-release="complete"] .qivaya-theme-toggle {
+    inset-inline-end: 14px !important;
+    inset-block-end: calc(86px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
 @media (max-width: 900px) {
   body[data-ui-release="complete"][data-workspace-kind="admin"] > main,
   body[data-ui-release="complete"][data-workspace-kind="provider"] > main,
@@ -296,6 +347,21 @@ body[data-ui-release="complete"][data-workspace-kind="auth"] > main.recovery-she
   }
 }
 
+/* Dense audit data must remain legible without changing the information
+   density or forcing its detail panel back into the viewport. */
+body[data-ui-release="complete"][data-route="/admin/audit"] .audit-banner p,
+body[data-ui-release="complete"][data-route="/admin/audit"] .audit-live-filters label,
+body[data-ui-release="complete"][data-route="/admin/audit"] .audit-metrics p,
+body[data-ui-release="complete"][data-route="/admin/audit"] .event-table > header,
+body[data-ui-release="complete"][data-route="/admin/audit"] .event-table :where(time, span, code, small, b, i, em) {
+  font-size: max(11px, .6875rem) !important;
+  line-height: 1.4 !important;
+}
+
+body[data-ui-release="complete"][data-route="/admin/audit"] .event-table > button {
+  min-height: 58px;
+}
+
 /* Explicit navigation/search contracts: avoid squeezing a grouped directory
    into the generic horizontal sidebar strip or nesting mobile bottom gutters. */
 body[data-ui-release="complete"] .admin-navigation {
@@ -383,5 +449,15 @@ body[data-ui-release="complete"] > main[dir="rtl"] {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  body[data-ui-release="complete"] > main :where(button, a, input, select, textarea):focus-visible {
+    outline: 3px solid Highlight !important;
+  }
+
+  body[data-ui-release="complete"] :where(.mobile-dock, .qivaya-theme-toggle, [role="dialog"]) {
+    border: 1px solid CanvasText !important;
   }
 }
