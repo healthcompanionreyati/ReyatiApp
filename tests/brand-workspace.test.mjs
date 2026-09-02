@@ -123,3 +123,16 @@ test("notification controller keeps ownership API and aborts obsolete filter rea
   assert.match(page, /nextCursor: filter === "unread" \? null/);
   assert.doesNotMatch(page, /clerk_test|example\.com|Layout sample|test-only/);
 });
+
+test("care filters and provider cards own their hydrated layout without legacy route selectors", () => {
+  const page = read("app/providers/page.tsx");
+  assert.doesNotMatch(page, /className="filter-row"|className="provider-result"|className="provider-name"/);
+  assert.match(page, /className=\{ui\.filters\}/);
+  assert.match(page, /className=\{ui\.providerCard\}/);
+  assert.match(page, /<label>\{ar \? "التخصص" : "Specialty"\}<select/);
+  assert.match(page, /<label>\{ar \? "الجنس" : "Gender"\}<select/);
+  assert.match(page, /reyatiNumber\(service\.feeQar, lang\)/);
+  assert.match(page, /onClick=\{\(\) => openProvider\(provider\)\}/);
+  assert.match(read("app/ui/care.module.css"), /@container \(max-width: 44rem\)/);
+  assert.match(read("app/ui/workspace.module.css"), /\.pageHeading > div \{ margin: 0; padding: 0/);
+});

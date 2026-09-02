@@ -226,15 +226,15 @@ export default function ProviderDiscovery() {
     </section>
 
     <section className="providers-workspace">
-      <div className="filter-row">
-        <select value={specialty} onChange={(event) => setSpecialty(event.target.value)} aria-label={ar ? "التخصص" : "Specialty"}>
+      <div className={ui.filters}>
+        <label>{ar ? "التخصص" : "Specialty"}<select value={specialty} onChange={(event) => setSpecialty(event.target.value)}>
           <option value="All">{ar ? "كل التخصصات" : "All specialties"}</option>
           {[...new Set(providers.map((provider) => provider.specialty))].map((item) => <option key={item}>{item}</option>)}
-        </select>
-        <select value={gender} onChange={(event) => setGender(event.target.value)} aria-label={ar ? "الجنس" : "Gender"}>
+        </select></label>
+        <label>{ar ? "الجنس" : "Gender"}<select value={gender} onChange={(event) => setGender(event.target.value)}>
           <option value="Any">{ar ? "أي جنس" : "Any gender"}</option><option value="Female">{ar ? "طبيبة" : "Female"}</option><option value="Male">{ar ? "طبيب" : "Male"}</option>
-        </select>
-        <button className="clear" type="button" onClick={clearFilters}>{ar ? "مسح الفلاتر" : "Clear filters"}</button>
+        </select></label>
+        <Action variant="quiet" onClick={clearFilters}>{ar ? "مسح الفلاتر" : "Clear filters"}</Action>
       </div>
       <div className="results-head">
         <div><h2 ref={resultsHeading} id="provider-search-results" tabIndex={-1} aria-live="polite">{loading ? (ar ? "جارٍ تحميل مقدمي الرعاية" : "Loading verified providers") : catalogError ? (ar ? "مقدمو الرعاية غير متاحين حاليًا" : "Provider directory unavailable") : `${filtered.length} ${ar ? "مقدمي رعاية موثّقين" : filtered.length === 1 ? "verified provider" : "verified providers"}`}</h2><p>{ar ? "يتم التحقق من الترخيص والانتماء قبل النشر." : "Licence and affiliation are checked before publication."}</p></div>
@@ -242,15 +242,15 @@ export default function ProviderDiscovery() {
       </div>
 
       <div className="provider-results">
-        <section className="provider-list" aria-live="polite">
+        <section className={ui.providerList} aria-live="polite">
           {catalogError && <article className="catalog-state error"><span>!</span><div><h2>{ar ? "تعذر تحميل مقدمي الرعاية" : "We couldn’t load providers"}</h2><p>{ar ? "حاول مرة أخرى لاسترداد أحدث الملفات المنشورة." : "Try again to retrieve the latest published profiles."}</p><button type="button" onClick={() => void loadCatalog()}>{ar ? "حاول مرة أخرى" : "Try again"}</button></div></article>}
           {!loading && !catalogError && filtered.length === 0 && <article className="catalog-state"><span aria-hidden="true">⌕</span><div><h2>{hasFilters ? (ar ? "لا توجد نتائج تطابق بحثك" : "No providers match your search") : (ar ? "لا يوجد مقدمو رعاية منشورون بعد" : "No providers are published yet")}</h2><p>{hasFilters ? (ar ? "جرّب اسمًا أو تخصصًا آخر أو امسح الفلاتر." : "Try another name or specialty, or clear your filters.") : (ar ? "ستظهر الملفات هنا بعد إكمال التحقق ونشر جدول المواعيد من المنشأة." : "Profiles will appear here after an organization completes verification and publishes real availability.")}</p>{hasFilters ? <button type="button" onClick={clearFilters}>{ar ? "عرض كل مقدمي الرعاية" : "Show all providers"}</button> : <a href="/support">{ar ? "احصل على الدعم" : "Get support"} →</a>}</div></article>}
           {!loading && !catalogError && filtered.map((provider) => {
             const service = provider.services[0];
-            return <article className="provider-result" key={provider.id}>
-              <div className={`provider-photo ${colorFor(provider.id)}`}>{initials(provider.name)}<span>✓</span></div>
-              <div className="provider-info"><p>✓ {ar ? "مقدم رعاية موثّق" : "Verified provider"}</p><button className="provider-name" onClick={() => openProvider(provider)}>{provider.name}</button><h3>{provider.specialty}</h3><span>⌖ {service.facilityName ?? (ar ? "زيارة فيديو" : "Video consultation")}{service.area ? ` · ${service.area}` : ""}</span><div className="provider-tags">{provider.languages.map((language) => <i key={language}>{language}</i>)}{service.mode === "in_person" && <i>♿ {ar ? "تحقق من إمكانية الوصول" : "Accessibility details"}</i>}</div></div>
-              <aside><div><small>{ar ? "نوع الزيارة" : "Visit type"}</small><b>{service.mode === "video" ? (ar ? "فيديو" : "Video") : (ar ? "في العيادة" : "In person")}</b></div><div><strong>{reyatiNumber(service.feeQar, lang)} {ar ? "ر.ق" : "QAR"}</strong><small>{ar ? "السعر المنشور" : "published price"}</small></div><button onClick={() => openProvider(provider)}>{ar ? "عرض الملف والمواعيد" : "View profile & times"}</button></aside>
+            return <article className={ui.providerCard} key={provider.id}>
+              <div className={ui.avatar} aria-hidden="true">{initials(provider.name)}</div>
+              <div className={ui.providerInfo}><p className={ui.verified}><Icon name="check" />{ar ? "مقدم رعاية موثّق" : "Verified provider"}</p><h3><button type="button" className={ui.providerName} onClick={() => openProvider(provider)}>{provider.name}</button></h3><p>{provider.specialty}</p><p className={ui.facility}><Icon name="building" /><span>{service.facilityName ?? (ar ? "زيارة فيديو" : "Video consultation")}{service.area ? ` · ${service.area}` : ""}</span></p><div className={ui.tags}>{provider.languages.map((language) => <span key={language}>{language}</span>)}{service.mode === "in_person" && <span>{ar ? "تحقق من إمكانية الوصول" : "Accessibility details"}</span>}</div></div>
+              <aside className={ui.providerDetails}><div><small>{ar ? "نوع الزيارة" : "Visit type"}</small><b>{service.mode === "video" ? (ar ? "فيديو" : "Video") : (ar ? "في العيادة" : "In person")}</b></div><div><strong>{reyatiNumber(service.feeQar, lang)} {ar ? "ر.ق" : "QAR"}</strong><small>{ar ? "السعر المنشور" : "published price"}</small></div><Action variant="primary" onClick={() => openProvider(provider)}>{ar ? "عرض الملف والمواعيد" : "View profile & times"}</Action></aside>
             </article>;
           })}
         </section>

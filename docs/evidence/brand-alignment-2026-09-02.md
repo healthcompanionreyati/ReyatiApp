@@ -26,7 +26,7 @@ No API authorization, credentials, production configuration, database schema, pr
 - TypeScript and targeted ESLint passed.
 - Local actual-component SSR visual preview: Notifications at 1440×1000 and 390×844; mobile Arabic/dark populated layout sample; Home, Find care and Health records at 1079×900. This preview uses the actual components and stylesheet cascade but does not execute authenticated API workflows, so it is layout evidence only.
 
-Hosted build and live staging acceptance are pending. No production release is authorized by these results.
+First hosted build: READY, `dd81580`, `dpl_3E37aAmEttPwrJTpkSGehpsFLZgJ`; Next compile, TypeScript and 373-page generation passed. Live inbox filtering/disclosure, 320px header, 1440px inbox and 768px Arabic/dark layout passed the focused checks. Live Home at 1079px showed the real empty state and readable quick actions. The hydrated care page exposed remaining legacy interference in filter/card layout; filters/cards were then moved to scoped component styles and shared heading child geometry was made explicit. Final staging publication/acceptance of that correction is pending. No production release is authorized by these results.
 
 ## Still open
 
