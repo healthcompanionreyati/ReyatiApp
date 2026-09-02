@@ -9,7 +9,9 @@ function files(dir) { return fs.readdirSync(dir, { withFileTypes: true }).flatMa
 const sheets = files('app').map(file => ({ file, css: postcss.parse(fs.readFileSync(file, 'utf8')) }));
 const palette = new Map();
 for (const { css } of sheets) css.walkDecls(decl => {
-  if (decl.prop.startsWith('--') && !decl.prop.startsWith('--qv-') && /#|rgba?\(|\bwhite\b|\bblack\b/.test(decl.value)) palette.set(decl.prop, decl.value);
+  // The initial (light) definition establishes a surface's role; later dark
+  // overrides must not reclassify an ordinary card as an inverse surface.
+  if (decl.prop.startsWith('--') && !decl.prop.startsWith('--qv-') && !palette.has(decl.prop) && /#|rgba?\(|\bwhite\b|\bblack\b/.test(decl.value)) palette.set(decl.prop, decl.value);
 });
 function resolvePalette(value) {
   let changed = false;

@@ -104,3 +104,16 @@ test("sidebar offsets exist only inside the desktop media range", () => {
   });
   assert.equal(offsets, 1);
 });
+
+test("role palette aliases cannot leave a fixed light card in a dark workspace", () => {
+  for (const file of ["app/admin-experience.css", "app/core-experience.css", "app/components/document-production-operations-workspace.module.css"]) {
+    const ast = postcss.parse(read(file));
+    ast.walkDecls(decl => {
+      if (!["background", "background-color", "color"].includes(decl.prop)) return;
+      assert.doesNotMatch(decl.value, /var\(--(?:admin|ui|ops)-(?:card|surface|surface-soft|ink|muted)\)/, `${file}: unmigrated paint role`);
+    });
+  }
+  const ast = postcss.parse(read("app/components/document-production-operations-workspace.module.css"));
+  const panel = ast.nodes.flatMap(node => node.nodes || []).find(node => node.selector === ".panelHeader");
+  assert.equal(panel.nodes.find(node => node.prop === "background").value, "var(--qv-surface)");
+});
