@@ -49,6 +49,9 @@ body[data-global-ui] dialog.qv-modal-layer::backdrop { background: var(--qv-over
 body[data-global-ui] dialog.qv-modal-layer > :is(aside, section, form, .modal) { position: relative; inset: auto; width: min(42rem, 100%); max-width: 100%; height: auto; max-height: calc(100dvh - var(--qv-space-8)); margin: auto; padding: var(--qv-space-6); overflow: auto; border: 1px solid var(--qv-border); border-radius: var(--qv-radius-lg); box-shadow: var(--qv-shadow-lg); background: var(--qv-surface); color: var(--qv-text); --qv-local-text: var(--qv-text); --qv-local-muted: var(--qv-text-soft); }
 body[data-global-ui] dialog.qv-modal-layer :is(.drawer-close, .drawer-x, .modal-close) { position: absolute; inset-inline-end: var(--qv-space-3); inset-block-start: var(--qv-space-3); width: var(--qv-control); height: var(--qv-control); min-height: var(--qv-control); background: var(--qv-surface-soft); color: var(--qv-text); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-sm); font-size: var(--qv-font-lg); z-index: 1; }
 body[data-global-ui] dialog.qv-modal-layer :is(h1, h2):first-of-type { padding-inline-end: var(--qv-control); }
+body[data-global-ui] dialog.qv-modal-layer > :has(> :is(.drawer-close, .drawer-x, .modal-close)) { padding-block-start: calc(var(--qv-control) + var(--qv-space-4)); }
+body[data-global-ui] dialog.qv-modal-layer .event-detail-head { min-width: 0; }
+body[data-global-ui] dialog.qv-modal-layer .event-detail-head p { overflow-wrap: anywhere; }
 body[data-global-ui]:has(dialog[open]) { overflow: hidden; }
 body[data-global-ui] dialog.qv-modal-layer dl > div { display: grid; grid-template-columns: minmax(6rem, .4fr) minmax(0, 1fr); gap: var(--qv-space-3); }
 body[data-global-ui] dialog.qv-modal-layer dl :is(dt, dd) { min-width: 0; margin: 0; }
