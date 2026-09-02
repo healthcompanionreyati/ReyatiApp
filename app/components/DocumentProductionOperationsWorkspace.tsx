@@ -219,7 +219,7 @@ export default function DocumentProductionOperationsWorkspace({ stage }: { stage
       </aside>
 
       <section className={styles.workspace}>
-        <header className={styles.topbar}>
+        <header className={styles.topbar} data-ui-toolbar>
           <div className={styles.breadcrumbs}>
             <Link href="/admin">{ar ? "العمليات" : "Operations"}</Link>
             <span aria-hidden="true">/</span>
@@ -233,7 +233,7 @@ export default function DocumentProductionOperationsWorkspace({ stage }: { stage
               {postureClear ? (ar ? "الوضع واضح" : "Posture clear") : (ar ? "يتطلب الانتباه" : "Attention required")}
             </span>
             <button type="button" onClick={() => void load()} disabled={loading}>{loading ? (ar ? "جارٍ التحديث" : "Refreshing") : (ar ? "تحديث" : "Refresh")}</button>
-            <button type="button" onClick={() => setLang(ar ? "en" : "ar")} aria-label={ar ? "Switch to English" : "التبديل إلى العربية"}>{ar ? "EN" : "العربية"}</button>
+            <button type="button" data-ui-locale onClick={() => setLang(ar ? "en" : "ar")} aria-label={ar ? "Switch to English" : "التبديل إلى العربية"}>{ar ? "EN" : "العربية"}</button>
           </div>
         </header>
 

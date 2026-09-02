@@ -36,6 +36,11 @@ body[data-global-ui]:has([data-ui-role]) > main > :is(.provider-main, .patient-p
 body[data-global-ui] main :is(.provider-workspace, .patient-provider-workspace, .services-workspace, .admin-workspace, .audit-workspace, .orgops-content, .ops-health-workspace) { width: 100%; max-width: var(--qv-content); margin-inline: auto; padding: var(--qv-space-8) var(--qv-page-gutter); }
 body[data-global-ui] .qivaya-theme-toggle { position: static; inset: auto; min-width: 0; height: var(--qv-control); min-height: var(--qv-control); display: inline-flex; align-items: center; gap: var(--qv-space-2); padding: var(--qv-space-2) var(--qv-space-3); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-sm); color: var(--qv-text); background: var(--qv-surface); box-shadow: none; z-index: auto; }
 body[data-global-ui] .qivaya-theme-toggle :is(b, span) { width: auto; height: auto; margin: 0; background: transparent; color: inherit; }
+/* Workspace toolbars carry context/actions, not a second application header. */
+body[data-global-ui] main [data-ui-toolbar] { position: relative; inset: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--qv-space-4); width: 100%; height: auto; min-height: 0; padding: var(--qv-space-4) var(--qv-page-gutter); z-index: auto; }
+body[data-global-ui] main [data-ui-toolbar] > div { display: flex; flex-wrap: wrap; align-items: center; min-width: 0; gap: var(--qv-space-3); }
+body[data-global-ui] main [data-ui-toolbar] button { display: inline-flex; align-items: center; justify-content: center; }
+body[data-global-ui] main [data-ui-locale] { display: none; }
 
 /* Native dialogs use the browser top layer, above all header/dock stacking. */
 body[data-global-ui] dialog.qv-modal-layer { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: var(--qv-space-4); border: 0; background: transparent; color: var(--qv-text); overflow: auto; overscroll-behavior: contain; }
