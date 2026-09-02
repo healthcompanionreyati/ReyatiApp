@@ -1,5 +1,7 @@
 # Patient, provider and admin UI review — 2026-09-02
 
+This is the preserved **pre-repair** review. The subsequent implementation and measured repair evidence are recorded in [QV-UX-03](global-ui-repair-2026-09-02.md); the checklist at the end distinguishes completed implementation from remaining broad acceptance.
+
 ## Outcome: visual acceptance failed
 
 The protected staging application has reproducible navigation, contrast, responsive-data and interaction defects. Passing build, API, role-isolation or CSS-contract tests did not establish visual usability. Do not treat the earlier implementation-completion entries as visual sign-off.
@@ -136,17 +138,17 @@ The user's follow-up home screenshot (`codex-clipboard-ec7ec257-1ff6-4ddb-ab42-9
 
 The confirmed tablet-height and trust-text conflicts demonstrate this directly. Other theme/spacing issues need component-level cleanup rather than assuming every symptom has exactly the same selector cause.
 
-## Next repair batch — QV-UX-03 (not started)
+## Repair follow-up — QV-UX-03
 
-Work as one coherent batch, then perform one grouped verification pass. Do not create more modules or change infrastructure to resolve these defects.
+The fixes were implemented as one coherent shared-UI batch. No new product modules, production changes or infrastructure reconfiguration were used to resolve these defects. See the linked repair evidence for candidate/deployment identity and the actual observation limits.
 
-- [ ] Fix the shared dock dimensions and establish a consistent responsive header/sidebar/mobile-menu shell for each role.
-- [ ] Consolidate foreground/background tokens and remove conflicting global rules for the reviewed components; fix light and dark contrast together.
-- [ ] Unify dialog/sheet layers, focus behavior and background interactivity; repair provider request details.
-- [ ] Preserve essential data in mobile patient/service/audit views; fix availability labels and control sizing.
-- [ ] Simplify greeting, hero, summary and repeated-title layouts so tasks remain prominent.
-- [ ] Repair the home Quick Access nested grid and content-height alignment; verify intermediate widths rather than only desktop/tablet/mobile presets (UI-11).
-- [ ] Run one grouped browser verification over the 33-case matrix, targeted breakpoint checks, both themes, keyboard paths and selected RTL screens. Retain screenshots and actual measured results. Run the relevant build/regressions once for the batch.
-- [ ] Keep visual acceptance pending until repaired behavior is observed. Physical-device and human screen-reader sign-off remain separate.
+- [x] Shared dock dimensions and consistent responsive header/sidebar/full mobile menu for each role.
+- [x] Semantic foreground/background tokens, isolated legacy cascade, and paired light/dark surfaces for the reviewed components.
+- [x] Native modal layering, focus entry/return and background inertness; provider request details appear immediately.
+- [x] Labeled mobile patient/service/audit data and visibly labeled day/start/end availability controls.
+- [x] Email-safe greeting, compact console headings and a single document-capture title/summary hierarchy.
+- [x] Container-responsive Quick Access and independent neighboring-panel height; 14 intermediate widths checked in English/light and Arabic/dark (28 samples).
+- [x] Core eleven-route/three-width layout matrix revisited, with selected screenshots, light/dark, keyboard and RTL interactions. The relevant regression batch passes 58/58; configured hosted builds include TypeScript and 373 generated pages. This is not an exhaustive 33-case interaction/state audit.
+- [ ] Full application/state visual acceptance, physical devices, real on-screen keyboards, zoom and human screen-reader sign-off remain separate. Retained tool screenshots and measured geometry establish only the reviewed scope.
 
 No production publication or full-application visual sign-off is authorized or implied by this review.

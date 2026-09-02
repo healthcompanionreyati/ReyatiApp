@@ -26,7 +26,19 @@ First candidate `64c7c5b`, deployment `dpl_DP1JMp87VbF4MTjTovEgp3oG4EvR`, passed
 
 Observed improvements: readable quick-access cards at 768/1079px, 72px tablet dock, readable provider trust panel, light/dark patient pages, desktop provider/admin geometry, labeled availability editor, and native patient/provider/audit dialogs with Escape/focus return. All activity uses the existing three synthetic Clerk development identities; no bookings, availability, organization records or permissions are changed. Normal read/sign-in audit events are recorded. UI language/theme controls are exercised; locale changes also record communication-preference audit events for these synthetic accounts and are restored to English.
 
-The visual pass found further shared issues before handoff: a desktop sidebar offset persisted on small role consoles; legacy palette aliases left a light card inside a dark audit dialog; mobile console headers inherited a column-axis flex basis; mobile audit fields were still hidden by legacy declarations; and admin metric captions inherited nested columns. Repairs address these ownership conflicts rather than concealing text. Compact registry-owned dock labels retain full accessible names. The document-operations template now uses the shared wrapping toolbar. A final smallest-viewport/metric/dialog-clearance recheck is pending below; physical-device and human screen-reader acceptance remain separate.
+The visual pass found further shared issues before handoff: a desktop sidebar offset persisted on small role consoles; legacy palette aliases left a light card inside a dark audit dialog; mobile console headers inherited a column-axis flex basis; mobile audit fields were still hidden by legacy declarations; and admin metric captions inherited nested columns. Repairs address these ownership conflicts rather than concealing text. Compact registry-owned dock labels retain full accessible names. The document-operations template now uses the shared wrapping toolbar. Final targeted rechecks passed as recorded below; physical-device and human screen-reader acceptance remain separate.
+
+### Final staged release
+
+- Source: `3fb9ef759deb36153e64f0f7b65fb5f4fa8bde8d` (includes the final mobile-modal clearance correction).
+- Deployment: `dpl_CaJ4xbDZoD9ZXZ7Fhp7J8GTBcQEY`, **READY**, Preview target; immutable URL `https://qivaya-staging-r86mpjx7a-reyati-app.vercel.app`.
+- Only `https://qivaya-staging-preview.vercel.app` was assigned. Project remains `prj_l9gKn23TQwn13JaezT4h7QzBh1u5`; production was not promoted or reconfigured and no GitHub push occurred.
+- Hosted configuration gate passed, Next compiled successfully, TypeScript passed and all 373 generated pages completed. The final grouped UI/accessibility/scheduling/booking run passed 58/58; targeted final lint and `git diff --check` passed. This turn did not rerun the entire historical 1,270-test suite.
+- Final admin metric recheck at 320/390/768/1440px found no character-width heading/paragraph containers and no page overflow. Main x=0 at mobile/tablet and x=272 on desktop.
+- At 320px in RTL, the 305px available page/header both begin at x=0, all inspected header controls remain inside it, and dock text stays within its 58px slots. The duplicate document-toolbar locale control is hidden while Refresh remains visible and the toolbar content fits its own height.
+- Final mobile audit dialog uses 60px top clearance; the event identifier starts 4px below the 44px close control's bottom, removing the observed overlap. Escape closes the native dialog and returns focus to the event action.
+- The inspected error-level browser log was empty. Existing Clerk development warnings are expected for this synthetic staging environment, not production authentication evidence.
+- The local dev server was stopped. The browser was restored to English/light discovery at 1079×912px; the remaining signed-in identity is the existing synthetic admin used for the final read-only checks.
 
 ## Browser observations and measured scope
 
