@@ -92,3 +92,15 @@ test("mobile information has explicit labels and availability fields are not ico
   assert.match(read("app/provider/services/page.tsx"), /Remove window/);
   assert.match(read("app/ui/system.css"), /content: attr\(data-cell-label\)/);
 });
+
+test("sidebar offsets exist only inside the desktop media range", () => {
+  const ast = postcss.parse(read("app/ui/system.css"));
+  let offsets = 0;
+  ast.walkDecls("margin-inline-start", decl => {
+    if (!decl.value.includes("--qv-sidebar-width")) return;
+    assert.equal(decl.parent.parent.type, "atrule");
+    assert.equal(decl.parent.parent.params, "(min-width: 58.751rem)");
+    offsets++;
+  });
+  assert.equal(offsets, 1);
+});

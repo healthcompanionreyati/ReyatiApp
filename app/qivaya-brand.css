@@ -29,10 +29,12 @@
   --ui-cyan: var(--qivaya-cyan-accessible);
 }
 
-html { background: var(--qivaya-porcelain); }
+html { background: var(--qv-surface); --qv-local-muted: var(--qv-text-soft); --qv-local-text: var(--qv-text); }
 body {
-  background: var(--qivaya-porcelain);
-  color: var(--qivaya-ink);
+  background: var(--qv-surface);
+  --qv-local-muted: var(--qv-text-soft);
+  --qv-local-text: var(--qv-text);
+  color: var(--qv-local-text, var(--qv-text));
   font-family: Manrope, "Segoe UI", Arial, sans-serif;
   text-rendering: optimizeLegibility;
 }
@@ -47,7 +49,7 @@ button, input, select, textarea { font-family: inherit; }
 .arabic h1, .arabic h2, .arabic h3,
 [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 { font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif; letter-spacing: 0; }
 :focus-visible { outline: 3px solid color-mix(in srgb, var(--qivaya-cyan) 68%, white); outline-offset: 3px; }
-::selection { background: var(--qv-surface); --qv-local-muted: var(--qv-text-soft); --qv-local-text: var(--qv-text); color: var(--qivaya-ink); }
+::selection { background: var(--qv-surface); --qv-local-muted: var(--qv-text-soft); --qv-local-text: var(--qv-text); color: var(--qv-local-text, var(--qv-text)); }
 
 .app-header.patient-app-header {
   width: min(1440px, 100%);
@@ -80,7 +82,9 @@ button, input, select, textarea { font-family: inherit; }
 .app-header .app-primary-nav a { color: var(--qv-local-text, var(--qv-text)); }
 .app-header .app-primary-nav a.active,
 .app-header .app-primary-nav a[aria-current="page"] {
-  background: var(--qivaya-ink);
+  background: var(--qv-inverse-surface);
+  --qv-local-muted: var(--qv-inverse-muted);
+  --qv-local-text: var(--qv-inverse-text);
   color: var(--qv-local-text, var(--qv-text));
   box-shadow: var(--qv-shadow-sm);
 }
@@ -92,15 +96,19 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 .app-header .app-avatar {
-  background: var(--qivaya-amber);
-  color: var(--qivaya-ink);
+  background: var(--qv-surface);
+  --qv-local-muted: var(--qv-text-soft);
+  --qv-local-text: var(--qv-text);
+  color: var(--qv-local-text, var(--qv-text));
 }
 
 .live-admin-sidebar,
 .provider-sidebar,
 .provider-side,
 .virtual-provider-nav {
-  background-color: var(--qivaya-ink);
+  background-color: var(--qv-inverse-surface);
+  --qv-local-muted: var(--qv-inverse-muted);
+  --qv-local-text: var(--qv-inverse-text);
   background-image: linear-gradient(rgba(19, 59, 69, .96), rgba(19, 59, 69, .98)), url("/brand/qivaya-pattern-dark.png");
   background-size: auto, 480px auto;
 }
@@ -117,11 +125,13 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 .admin-navigation .admin-verification-link.active {
-  background: var(--qivaya-cyan);
-  color: var(--qivaya-ink);
+  background: var(--qv-surface);
+  --qv-local-muted: var(--qv-text-soft);
+  --qv-local-text: var(--qv-text);
+  color: var(--qv-local-text, var(--qv-text));
 }
 
-.admin-nav-search:focus-within { border-color: var(--qivaya-cyan); }
+.admin-nav-search:focus-within { border-color: var(--qv-border); }
 .primary, .search-button, button[type="submit"] { border-radius: 10px; }
 
 @media (max-width: 1040px) {
@@ -142,10 +152,12 @@ button, input, select, textarea { font-family: inherit; }
   isolation: isolate;
   overflow: hidden;
   background:
-    radial-gradient(circle at 12% 16%, rgba(0, 158, 184, .16), transparent 28rem),
-    radial-gradient(circle at 92% 88%, rgba(255, 176, 59, .13), transparent 22rem),
-    var(--qivaya-porcelain);
-  color: var(--qivaya-ink);
+    var(--qv-surface);
+  --qv-local-muted:
+    var(--qv-text-soft);
+  --qv-local-text:
+    var(--qv-text);
+  color: var(--qv-local-text, var(--qv-text));
 }
 
 .clerk-auth-shell::before {
@@ -160,13 +172,15 @@ button, input, select, textarea { font-family: inherit; }
 
 .clerk-auth-brand { color: var(--qv-local-text, var(--qv-text)); }
 .clerk-auth-brand img { width: clamp(178px, 16vw, 220px); max-height: 64px; object-fit: contain; }
-.clerk-auth-intro > span { color: var(--qivaya-cyan-accessible); }
-.clerk-auth-intro h1 { color: var(--qivaya-ink); }
+.clerk-auth-intro > span { color: var(--qv-local-text, var(--qv-text)); }
+.clerk-auth-intro h1 { color: var(--qv-local-text, var(--qv-text)); }
 .clerk-auth-intro p { color: var(--qv-local-text, var(--qv-text)); }
 .clerk-qivaya-root { grid-area: card; width: 100%; min-width: 0; }
 .clerk-card { border-color: var(--qv-border); box-shadow: var(--qv-shadow-sm); }
 .clerk-primary-button {
-  background: linear-gradient(135deg, var(--qivaya-ink), var(--qivaya-cyan-accessible));
+  background: var(--qv-inverse-surface);
+  --qv-local-muted: var(--qv-inverse-muted);
+  --qv-local-text: var(--qv-inverse-text);
   box-shadow: var(--qv-shadow-sm);
 }
 .cl-formFieldInputShowPasswordButton { min-width: 36px; overflow: visible; }

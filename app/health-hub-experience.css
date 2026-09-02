@@ -6,7 +6,7 @@
   --hub-mint: #dff6f2;
   --hub-line: #d7e5ea;
   min-height: 100vh;
-  color: var(--hub-ink);
+  color: var(--qv-local-text, var(--qv-text));
   background:
     radial-gradient(circle at 88% 4%, rgb(20 171 193 / 10%), transparent 30rem),
     linear-gradient(180deg, #fff 0 10rem, #f4f8fa 32rem 100%);
@@ -28,9 +28,11 @@
   position: relative;
   overflow: hidden;
   padding: clamp(54px, 7vw, 92px) max(24px, calc((100vw - 1180px) / 2));
-  background: radial-gradient(circle at 82% 20%, rgb(112 216 223 / 34%), transparent 22rem), linear-gradient(122deg, var(--hub-navy), #075a70 68%, #07859a);
+  background: var(--qv-surface);
+  --qv-local-muted: var(--qv-text-soft);
+  --qv-local-text: var(--qv-text);
   color: var(--qv-local-text, var(--qv-text));
-}.health-hub-shell > section:first-of-type h1 { max-width: 18ch; margin: .55rem 0 .9rem; color: var(--qv-local-text, var(--qv-text)); font-size: clamp(2.3rem, 5vw, 4.7rem); line-height: 1; letter-spacing: -.055em; }.health-hub-shell > section:first-of-type p { max-width: 66ch; color: var(--qv-local-text, var(--qv-text)); font-size: clamp(1rem, 1.7vw, 1.18rem); }.health-hub-shell article { border-color: var(--hub-line); border-radius: 18px; background: var(--qv-surface); --qv-local-muted: var(--qv-text-soft); --qv-local-text: var(--qv-text); box-shadow: var(--qv-shadow-sm); }.health-hub-shell article:hover { border-color: var(--qv-border); box-shadow: var(--qv-shadow-sm); }.health-hub-shell :is(h2, h3, h4) { color: var(--hub-ink); letter-spacing: -.025em; }.health-hub-shell :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { min-height: 48px; padding: 11px 13px; border: 1px solid var(--qv-border); border-radius: 12px; background: var(--qv-surface); --qv-local-muted: var(--qv-text-soft); --qv-local-text: var(--qv-text); color: var(--hub-ink); font: inherit; }.health-hub-shell textarea { min-height: 112px; resize: vertical; }.health-hub-shell :is(input, select, textarea):focus { border-color: var(--hub-cyan); box-shadow: var(--qv-shadow-sm); }.health-hub-shell button:not([aria-label]) { min-height: 44px; border-radius: 11px; font-weight: 760; }.health-hub-shell > :is(div, section:not(:first-of-type)) {
+}.health-hub-shell > section:first-of-type h1 { max-width: 18ch; margin: .55rem 0 .9rem; color: var(--qv-local-text, var(--qv-text)); font-size: clamp(2.3rem, 5vw, 4.7rem); line-height: 1; letter-spacing: -.055em; }.health-hub-shell > section:first-of-type p { max-width: 66ch; color: var(--qv-local-text, var(--qv-text)); font-size: clamp(1rem, 1.7vw, 1.18rem); }.health-hub-shell article { border-color: var(--qv-border); border-radius: 18px; background: var(--qv-surface); --qv-local-muted: var(--qv-text-soft); --qv-local-text: var(--qv-text); box-shadow: var(--qv-shadow-sm); }.health-hub-shell article:hover { border-color: var(--qv-border); box-shadow: var(--qv-shadow-sm); }.health-hub-shell :is(h2, h3, h4) { color: var(--qv-local-text, var(--qv-text)); letter-spacing: -.025em; }.health-hub-shell :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { min-height: 48px; padding: 11px 13px; border: 1px solid var(--qv-border); border-radius: 12px; background: var(--qv-surface); --qv-local-muted: var(--qv-text-soft); --qv-local-text: var(--qv-text); color: var(--qv-local-text, var(--qv-text)); font: inherit; }.health-hub-shell textarea { min-height: 112px; resize: vertical; }.health-hub-shell :is(input, select, textarea):focus { border-color: var(--qv-border); box-shadow: var(--qv-shadow-sm); }.health-hub-shell button:not([aria-label]) { min-height: 44px; border-radius: 11px; font-weight: 760; }.health-hub-shell > :is(div, section:not(:first-of-type)) {
   width: min(1180px, calc(100% - 40px));
   margin-inline: auto;
 }.health-hub-shell > section:not(:first-of-type) { margin-top: 24px; }.health-hub-shell > section:nth-of-type(2),
@@ -49,7 +51,7 @@
 }.health-hub-shell form,
 .health-hub-shell > div > aside,
 .health-hub-shell > div > section {
-  border-color: var(--hub-line);
+  border-color: var(--qv-border);
   border-radius: 20px;
   background-color: var(--qv-surface);
   --qv-local-muted: var(--qv-text-soft);
@@ -60,7 +62,9 @@
   min-height: 48px;
   padding: 11px 18px;
   border: 1px solid transparent;
-  background: var(--hub-navy);
+  background: var(--qv-inverse-surface);
+  --qv-local-muted: var(--qv-inverse-muted);
+  --qv-local-text: var(--qv-inverse-text);
   color: var(--qv-local-text, var(--qv-text));
   cursor: pointer;
 }.health-hub-shell form button:hover:not(:disabled) { background: var(--qv-inverse-surface); --qv-local-muted: var(--qv-inverse-muted); --qv-local-text: var(--qv-inverse-text); box-shadow: var(--qv-shadow-sm); transform: translateY(-1px); }.health-hub-shell button:disabled { cursor: not-allowed; opacity: .55; }.health-hub-shell article :is(small, time) { color: var(--qv-local-text, var(--qv-text)); }.health-hub-shell article > span,

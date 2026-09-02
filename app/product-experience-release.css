@@ -188,17 +188,19 @@
   align-items: center;
   overflow: visible;
   border-radius: 0;
-  background: var(--px-hero);
-  color: var(--px-hero-text);
+  background: var(--qv-inverse-surface);
+  --qv-local-muted: var(--qv-inverse-muted);
+  --qv-local-text: var(--qv-inverse-text);
+  color: var(--qv-local-text, var(--qv-text));
   box-shadow: none;
 }.providers-shell .provider-search-hero > div {
   width: min(100%, var(--px-content));
   margin-inline: auto;
   min-width: 0;
 }.providers-shell .provider-search-hero :is(h1, h2, b, strong) {
-  color: var(--px-hero-text);
+  color: var(--qv-local-text, var(--qv-text));
 }.providers-shell .provider-search-hero :is(p, span, small, label) {
-  color: var(--px-hero-muted);
+  color: var(--qv-local-text, var(--qv-text));
 }.providers-shell .provider-search-hero h1 {
   max-width: 14ch;
   font-size: clamp(38px, 5vw, 66px);
@@ -239,10 +241,12 @@
   gap: 24px;
   overflow: hidden;
   border-radius: 28px;
-  background: var(--px-hero);
-  color: var(--px-hero-text);
+  background: var(--qv-inverse-surface);
+  --qv-local-muted: var(--qv-inverse-muted);
+  --qv-local-text: var(--qv-inverse-text);
+  color: var(--qv-local-text, var(--qv-text));
   box-shadow: var(--qv-shadow-md);
-}.appointments-shell .appointments-hero :is(h1, b) { color: var(--px-hero-text); }.appointments-shell .appointments-hero :is(p, span) { color: var(--px-hero-muted); }.appointments-shell .appointments-hero > div { max-width: var(--px-copy); min-width: 0; }.appointments-shell .appointments-hero > a { flex: 0 0 auto; }.appointments-shell .appointments-workspace {
+}.appointments-shell .appointments-hero :is(h1, b) { color: var(--qv-local-text, var(--qv-text)); }.appointments-shell .appointments-hero :is(p, span) { color: var(--qv-local-text, var(--qv-text)); }.appointments-shell .appointments-hero > div { max-width: var(--px-copy); min-width: 0; }.appointments-shell .appointments-hero > a { flex: 0 0 auto; }.appointments-shell .appointments-workspace {
   padding-block: clamp(30px, 5vw, 60px) 110px;
 }.appointments-shell :is(.appointment-card, .appointments-card, .appointments-panel, .appointment-dialog) {
   border-color: var(--qv-border);
@@ -278,12 +282,14 @@
   gap: 24px;
   overflow: hidden;
   border-radius: 28px;
-  background: var(--px-hero);
-  color: var(--px-hero-text);
+  background: var(--qv-inverse-surface);
+  --qv-local-muted: var(--qv-inverse-muted);
+  --qv-local-text: var(--qv-inverse-text);
+  color: var(--qv-local-text, var(--qv-text));
   box-shadow: var(--qv-shadow-md);
 }.wallet-shell .wallet-hero :is(h1, h2, b),
-.documents-shell .documents-hero :is(h1, h2, b) { color: var(--px-hero-text); }.wallet-shell .wallet-hero :is(p, span),
-.documents-shell .documents-hero :is(p, span) { color: var(--px-hero-muted); }.wallet-shell .wallet-hero > div:first-child,
+.documents-shell .documents-hero :is(h1, h2, b) { color: var(--qv-local-text, var(--qv-text)); }.wallet-shell .wallet-hero :is(p, span),
+.documents-shell .documents-hero :is(p, span) { color: var(--qv-local-text, var(--qv-text)); }.wallet-shell .wallet-hero > div:first-child,
 .documents-shell .documents-hero > div:first-child { max-width: var(--px-copy); min-width: 0; }.wallet-shell .wallet-hero-actions {
   flex: 0 0 auto;
   display: flex;
@@ -350,10 +356,12 @@
   justify-content: space-between;
   gap: 24px;
   border-radius: 28px;
-  background: var(--px-hero);
-  color: var(--px-hero-text);
+  background: var(--qv-inverse-surface);
+  --qv-local-muted: var(--qv-inverse-muted);
+  --qv-local-text: var(--qv-inverse-text);
+  color: var(--qv-local-text, var(--qv-text));
   box-shadow: var(--qv-shadow-md);
-}.family-shell .family-hero :is(h1, h2, b) { color: var(--px-hero-text); }.family-shell .family-hero :is(p, span) { color: var(--px-hero-muted); }.family-shell .family-hero > div { max-width: var(--px-copy); min-width: 0; }.family-shell .family-workspace { padding-block: 24px 110px; }.family-shell :is(.family-note, .family-tabs, .family-list article, .family-state) {
+}.family-shell .family-hero :is(h1, h2, b) { color: var(--qv-local-text, var(--qv-text)); }.family-shell .family-hero :is(p, span) { color: var(--qv-local-text, var(--qv-text)); }.family-shell .family-hero > div { max-width: var(--px-copy); min-width: 0; }.family-shell .family-workspace { padding-block: 24px 110px; }.family-shell :is(.family-note, .family-tabs, .family-list article, .family-state) {
   border-color: var(--qv-border);
   background: var(--qv-surface);
   color: var(--qv-text);
@@ -380,10 +388,12 @@
   justify-content: space-between;
   gap: 24px;
   border-radius: 28px;
-  background: var(--px-hero);
-  color: var(--px-hero-text);
+  background: var(--qv-inverse-surface);
+  --qv-local-muted: var(--qv-inverse-muted);
+  --qv-local-text: var(--qv-inverse-text);
+  color: var(--qv-local-text, var(--qv-text));
   box-shadow: var(--qv-shadow-md);
-}.notification-shell .notification-hero :is(h1, h2, b) { color: var(--px-hero-text); }.notification-shell .notification-hero :is(p, span) { color: var(--px-hero-muted); }.notification-shell .notification-hero > div { max-width: var(--px-copy); min-width: 0; }.notification-shell .notification-privacy {
+}.notification-shell .notification-hero :is(h1, h2, b) { color: var(--qv-local-text, var(--qv-text)); }.notification-shell .notification-hero :is(p, span) { color: var(--qv-local-text, var(--qv-text)); }.notification-shell .notification-hero > div { max-width: var(--px-copy); min-width: 0; }.notification-shell .notification-privacy {
   margin-block-start: 18px;
   border: 1px solid var(--qv-border);
   border-radius: 16px;
@@ -534,11 +544,13 @@
   inset-block-start: 0;
   min-height: 100dvh;
   padding: clamp(28px, 5vw, 72px);
-  background: var(--px-hero);
-  color: var(--px-hero-text);
+  background: var(--qv-inverse-surface);
+  --qv-local-muted: var(--qv-inverse-muted);
+  --qv-local-text: var(--qv-inverse-text);
+  color: var(--qv-local-text, var(--qv-text));
 }.auth-shell .auth-story-copy {
   width: min(100%, 620px);
-}.auth-shell .auth-story :is(h1, h2, b, strong) { color: var(--px-hero-text); }.auth-shell .auth-story :is(p, span, small) { color: var(--px-hero-muted); }.auth-shell .auth-stage {
+}.auth-shell .auth-story :is(h1, h2, b, strong) { color: var(--qv-local-text, var(--qv-text)); }.auth-shell .auth-story :is(p, span, small) { color: var(--qv-local-text, var(--qv-text)); }.auth-shell .auth-stage {
   min-width: 0;
   display: grid;
   grid-template-rows: auto 1fr auto;
@@ -610,15 +622,17 @@
   margin: 28px auto 0;
   padding: clamp(30px, 4vw, 50px);
   border-radius: 28px;
-  background: var(--px-hero);
-  color: var(--px-hero-text);
+  background: var(--qv-inverse-surface);
+  --qv-local-muted: var(--qv-inverse-muted);
+  --qv-local-text: var(--qv-inverse-text);
+  color: var(--qv-local-text, var(--qv-text));
   box-shadow: var(--qv-shadow-md);
 }.account-profile-experience > section:first-of-type :is(h1, h2, b, strong),
 .accessibility-settings-experience > section:first-of-type :is(h1, h2, b, strong) {
-  color: var(--px-hero-text);
+  color: var(--qv-local-text, var(--qv-text));
 }.account-profile-experience > section:first-of-type :is(p, span, small),
 .accessibility-settings-experience > section:first-of-type :is(p, span, small) {
-  color: var(--px-hero-muted);
+  color: var(--qv-local-text, var(--qv-text));
 }.account-profile-experience > div,
 .accessibility-settings-experience > div {
   width: min(calc(100% - (2 * var(--px-page))), var(--px-content));

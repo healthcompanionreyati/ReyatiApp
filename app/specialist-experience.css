@@ -7,10 +7,13 @@
   --specialist-line: #d8e5ea;
   --specialist-surface: #f4f8fa;
   min-height: 100vh;
-  color: var(--specialist-ink);
+  color: var(--qv-local-text, var(--qv-text));
   background:
-    radial-gradient(circle at 82% 4%, rgb(20 171 193 / 9%), transparent 30rem),
-    linear-gradient(180deg, #fff 0 10rem, var(--specialist-surface) 32rem 100%);
+    var(--qv-surface);
+  --qv-local-muted:
+    var(--qv-text-soft);
+  --qv-local-text:
+    var(--qv-text);
   font-family: var(--font-sans, Arial, sans-serif);
   font-size: 16px;
   line-height: 1.55;
@@ -33,7 +36,9 @@
 }.specialist-patient-shell :is(.virtual-hero, .message-hero, .referral-hero) {
   overflow: hidden;
   border-radius: 0 0 30px 30px;
-  background: linear-gradient(125deg, var(--specialist-navy), #075b71 65%, #087f92);
+  background: var(--qv-inverse-surface);
+  --qv-local-muted: var(--qv-inverse-muted);
+  --qv-local-text: var(--qv-inverse-text);
   color: var(--qv-local-text, var(--qv-text));
   box-shadow: var(--qv-shadow-sm);
 }.specialist-patient-shell :is(.virtual-hero, .message-hero, .referral-hero) h1 {
@@ -48,7 +53,7 @@
   margin-inline: auto;
   padding-block: 36px 72px;
 }.specialist-patient-shell :is(.virtual-panel, .message-panel, .referral-panel, .virtual-visit-list, .message-list, .referral-list) {
-  border: 1px solid var(--specialist-line);
+  border: 1px solid var(--qv-border);
   border-radius: 20px;
   background: var(--qv-surface);
   --qv-local-muted: var(--qv-text-soft);
@@ -74,13 +79,16 @@
   --qv-local-text: var(--qv-text);
   box-shadow: var(--qv-shadow-sm);
   backdrop-filter: blur(18px);
-}.clinical-module-experience > header img { width: auto; height: 34px; }.clinical-module-experience > header nav { display: flex; align-items: center; gap: clamp(12px, 2vw, 28px); }.clinical-module-experience > header a { color: var(--specialist-ink); font-weight: 700; text-decoration: none; }.clinical-module-experience > header a:hover { color: var(--qv-local-text, var(--qv-text)); }.clinical-module-experience > section:nth-of-type(1) {
+}.clinical-module-experience > header img { width: auto; height: 34px; }.clinical-module-experience > header nav { display: flex; align-items: center; gap: clamp(12px, 2vw, 28px); }.clinical-module-experience > header a { color: var(--qv-local-text, var(--qv-text)); font-weight: 700; text-decoration: none; }.clinical-module-experience > header a:hover { color: var(--qv-local-text, var(--qv-text)); }.clinical-module-experience > section:nth-of-type(1) {
   position: relative;
   overflow: hidden;
   padding: clamp(54px, 7vw, 92px) max(24px, calc((100vw - 1180px) / 2));
   background:
-    radial-gradient(circle at 84% 18%, rgb(112 216 223 / 34%), transparent 22rem),
-    linear-gradient(122deg, var(--specialist-navy), #075a70 68%, #07859a);
+    var(--qv-surface);
+  --qv-local-muted:
+    var(--qv-text-soft);
+  --qv-local-text:
+    var(--qv-text);
   color: var(--qv-local-text, var(--qv-text));
 }.clinical-module-experience > section:nth-of-type(1)::after {
   position: absolute;
@@ -116,13 +124,13 @@
 }[dir="rtl"].clinical-module-experience > section:nth-of-type(n + 2) > p:first-child { padding: 16px 52px 16px 18px; }.clinical-module-experience article,
 .clinical-module-experience > section:nth-of-type(n + 2) > div > aside,
 .clinical-module-experience > section:nth-of-type(n + 2) > div > section {
-  border-color: var(--specialist-line);
+  border-color: var(--qv-border);
   border-radius: 20px;
   background-color: var(--qv-surface);
   --qv-local-muted: var(--qv-text-soft);
   --qv-local-text: var(--qv-text);
   box-shadow: var(--qv-shadow-sm);
-}.clinical-module-experience article:hover { border-color: var(--qv-border); box-shadow: var(--qv-shadow-sm); }.clinical-module-experience :is(h2, h3, h4) { color: var(--specialist-ink); letter-spacing: -.025em; }.clinical-module-experience article > :is(h2, h3):first-of-type { font-size: clamp(1.25rem, 2vw, 1.65rem); }.clinical-module-experience :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+}.clinical-module-experience article:hover { border-color: var(--qv-border); box-shadow: var(--qv-shadow-sm); }.clinical-module-experience :is(h2, h3, h4) { color: var(--qv-local-text, var(--qv-text)); letter-spacing: -.025em; }.clinical-module-experience article > :is(h2, h3):first-of-type { font-size: clamp(1.25rem, 2vw, 1.65rem); }.clinical-module-experience :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
   width: 100%;
   min-height: 48px;
   padding: 11px 13px;
@@ -131,14 +139,16 @@
   background: var(--qv-surface);
   --qv-local-muted: var(--qv-text-soft);
   --qv-local-text: var(--qv-text);
-  color: var(--specialist-ink);
+  color: var(--qv-local-text, var(--qv-text));
   font: inherit;
-}.clinical-module-experience textarea { min-height: 112px; resize: vertical; }.clinical-module-experience :is(input, select, textarea):focus { border-color: var(--specialist-cyan); box-shadow: var(--qv-shadow-sm); }.clinical-module-experience label { color: var(--qv-local-text, var(--qv-text)); font-size: .9rem; font-weight: 720; }.clinical-module-experience button:not([aria-label]) {
+}.clinical-module-experience textarea { min-height: 112px; resize: vertical; }.clinical-module-experience :is(input, select, textarea):focus { border-color: var(--qv-border); box-shadow: var(--qv-shadow-sm); }.clinical-module-experience label { color: var(--qv-local-text, var(--qv-text)); font-size: .9rem; font-weight: 720; }.clinical-module-experience button:not([aria-label]) {
   min-height: 46px;
   padding: 11px 18px;
   border: 1px solid transparent;
   border-radius: 12px;
-  background: var(--specialist-navy);
+  background: var(--qv-inverse-surface);
+  --qv-local-muted: var(--qv-inverse-muted);
+  --qv-local-text: var(--qv-inverse-text);
   color: var(--qv-local-text, var(--qv-text));
   font: inherit;
   font-weight: 780;

@@ -11,7 +11,7 @@
   --exp-mint: #dff6f2;
   --exp-line: #d7e5ea;
   min-height: 100vh;
-  color: var(--exp-ink);
+  color: var(--qv-local-text, var(--qv-text));
   background:
     radial-gradient(circle at 90% 0%, rgba(20, 171, 193, .13), transparent 24rem),
     radial-gradient(circle at 0% 0%, rgba(7, 61, 86, .08), transparent 20rem),
@@ -564,7 +564,7 @@
   background: var(--qv-surface);
   --qv-local-muted: var(--qv-text-soft);
   --qv-local-text: var(--qv-text);
-  color: var(--exp-ink);
+  color: var(--qv-local-text, var(--qv-text));
 }.documents-shell .documents-dialog-actions,
 .payments-shell .payments-live-detail a,
 .payment-support-experience .primary,

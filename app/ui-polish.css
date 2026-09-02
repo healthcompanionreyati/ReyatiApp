@@ -1,8 +1,10 @@
 /* qv-token-migrated: legacy component surfaces use the shared theme contract. */@layer legacy {/* UI refinement layer: shared depth, tactile controls, and calmer product surfaces. */::selection { background: var(--qv-surface); --qv-local-muted: var(--qv-text-soft); --qv-local-text: var(--qv-text); color: var(--qv-local-text, var(--qv-text)); }body {
   background:
-    radial-gradient(circle at 8% 0%, rgba(8, 168, 216, 0.07), transparent 30rem),
-    radial-gradient(circle at 95% 18%, rgba(24, 191, 160, 0.06), transparent 28rem),
-    var(--cream);
+    var(--qv-surface);
+  --qv-local-muted:
+    var(--qv-text-soft);
+  --qv-local-text:
+    var(--qv-text);
 }:where(.provider-shell, .wallet-shell, .payments-shell, .family-shell, .support-shell, .appointments-shell,
   .partner-shell, .program-shell, .admin-shell, .verify-shell, .finance-shell, .cases-shell,
   .moderation-shell, .audit-shell, .services-shell, .insights-shell, .settings-shell, .patient-provider-shell) {
@@ -11,7 +13,7 @@
     #f4fafc;
 }:where(button, a, input, select, textarea) { transition: border-color 160ms var(--reyati-motion-ease), background-color 160ms var(--reyati-motion-ease), color 160ms var(--reyati-motion-ease), box-shadow 160ms var(--reyati-motion-ease), transform 160ms var(--reyati-motion-ease); }:where(button, a):active { transform: translateY(1px); }:where(button:disabled):active { transform: none; }:where(input, select, textarea) {
   accent-color: var(--cyan);
-}:where(input, select, textarea):hover { border-color: var(--qv-border); }:where(input, select, textarea):focus { border-color: var(--cyan); box-shadow: var(--qv-shadow-sm); outline: 0; }:where([class$="-card"], [class*="-card "]) {
+}:where(input, select, textarea):hover { border-color: var(--qv-border); }:where(input, select, textarea):focus { border-color: var(--qv-border); box-shadow: var(--qv-shadow-sm); outline: 0; }:where([class$="-card"], [class*="-card "]) {
   box-shadow: var(--qv-shadow-sm);
 }:where(.doctor-card, .document-card, .payment-panel, .metric-grid article, .payment-metrics article,
   .program-metrics article, .cases-metrics article, .patient-metrics article, .insight-metrics article) {
@@ -23,7 +25,9 @@
   position: absolute;
   inset: 0 auto 0 0;
   width: 3px;
-  background: linear-gradient(180deg, var(--cyan), var(--vital-teal));
+  background: var(--qv-surface);
+  --qv-local-muted: var(--qv-text-soft);
+  --qv-local-text: var(--qv-text);
   opacity: 0;
   transition: opacity 160ms var(--reyati-motion-ease);
 }:where(.doctor-card, .document-card, .payment-panel, .metric-grid article, .payment-metrics article,
@@ -67,8 +71,8 @@
   border-radius: 50%;
   inset: -120px 12% auto auto;
 }:where(.wallet-tabs, .payments-tabs, .account-tabs) button.active {
-  color: var(--teal);
-  border-color: var(--cyan);
+  color: var(--qv-local-text, var(--qv-text));
+  border-color: var(--qv-border);
 }@media (max-width: 720px) {
   :where([class$="-workspace"], [class*="-workspace "]) { padding-inline: 16px; }
   :where(.wallet-hero, .payments-hero) { border-radius: 0 0 26px 26px; }

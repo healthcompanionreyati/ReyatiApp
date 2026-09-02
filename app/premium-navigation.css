@@ -8,8 +8,10 @@
   height: 76px;
   min-height: 76px;
   padding-inline: clamp(22px, 4vw, 64px);
-  background: var(--chrome-surface);
-  border-bottom: 1px solid var(--chrome-border);
+  background: var(--qv-surface);
+  --qv-local-muted: var(--qv-text-soft);
+  --qv-local-text: var(--qv-text);
+  border-bottom: 1px solid var(--qv-border);
   box-shadow: var(--qv-shadow-sm);
   backdrop-filter: blur(24px) saturate(145%);
 }:where(body > main#main-content > header, .wallet-header, .providers-header, .family-header,
@@ -64,7 +66,7 @@
   display: grid;
   place-items: center;
   padding: 0;
-  border: 1px solid var(--chrome-border);
+  border: 1px solid var(--qv-border);
   border-radius: 50%;
   background: var(--qv-surface);
   --qv-local-muted: var(--qv-text-soft);
@@ -82,7 +84,7 @@
   min-height: 44px;
   padding: 4px 11px 4px 5px;
   gap: 9px;
-  border: 1px solid var(--chrome-border);
+  border: 1px solid var(--qv-border);
   border-radius: 999px;
   background: var(--qv-surface);
   --qv-local-muted: var(--qv-text-soft);
@@ -210,7 +212,7 @@
   background: var(--qv-surface);
   --qv-local-muted: var(--qv-text-soft);
   --qv-local-text: var(--qv-text);
-  border-bottom: 1px solid var(--chrome-border);
+  border-bottom: 1px solid var(--qv-border);
   box-shadow: none;
   backdrop-filter: blur(24px) saturate(140%);
 }:where(.provider-topbar, .services-top, .insights-top, .settings-top, .patient-provider-top,

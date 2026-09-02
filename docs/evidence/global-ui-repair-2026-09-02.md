@@ -22,4 +22,8 @@ User approved complete UI repair after the cross-role review, specifically share
 
 ## Hosted acceptance
 
-Pending deployment and observed desktop/tablet/mobile/light/dark verification. This document must not be used as visual sign-off until the results below are recorded. Physical device and human screen-reader acceptance remain separate.
+First candidate `64c7c5b`, deployment `dpl_DP1JMp87VbF4MTjTovEgp3oG4EvR`, passed the configured hosted Next build, TypeScript and all 373 generated pages. It was assigned to the protected staging alias for authenticated visual checks. The prior alias target `dpl_2vHKenuGEDtirmMRsVQCmNvDfPys` was recorded before assignment.
+
+Observed improvements: readable quick-access cards at 768/1079px, 72px tablet dock, readable provider trust panel, light/dark patient pages, desktop provider/admin geometry, labeled availability editor, and native patient/provider/audit dialogs with Escape/focus return. All activity uses the existing three synthetic Clerk development identities; no bookings, availability or organization state is changed (normal read-audit events are still recorded by the application).
+
+The visual pass found two further shared issues before sign-off: desktop sidebar offset specificity persisted on small role consoles, and legacy role-palette variables left a light card inside a dark audit dialog. These were corrected at their shared source. Final candidate verification is pending; physical-device and human screen-reader acceptance remain separate.

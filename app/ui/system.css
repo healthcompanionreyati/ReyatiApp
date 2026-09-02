@@ -1,7 +1,7 @@
 /* Shared UI owns these contracts. Legacy sheets live in @layer legacy;
    no specificity escalation or page-specific !important patches are needed. */
 html { background: var(--qv-bg); scroll-padding-block: calc(var(--qv-header-height) + var(--qv-space-4)); }
-body[data-global-ui] { margin: 0; min-width: 320px; background: var(--qv-bg); color: var(--qv-text); font-family: var(--qv-font-body); line-height: 1.55; }
+body[data-global-ui] { margin: 0; padding: 0; min-width: 320px; background: var(--qv-bg); color: var(--qv-text); font-family: var(--qv-font-body); font-size: var(--qv-font-md); line-height: 1.55; }
 body[data-global-ui] :where(button, input, select, textarea) { font-family: inherit; font-size: var(--qv-font-sm); }
 body[data-global-ui] :where(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid var(--qv-primary); outline-offset: 3px; }
 :where(body[data-global-ui] nav, body[data-global-ui] nav a) { height: auto; }
@@ -24,13 +24,15 @@ body[data-global-ui] .skip-link { z-index: var(--qv-z-notice); }
 /* One application chrome; legacy route headers/sidebar markup is retained for
    compatibility but never presented as a competing navigation system. */
 body[data-global-ui]:has([data-ui-role]) > main { display: block; width: auto; max-width: none; min-width: 0; min-height: calc(100dvh - var(--qv-header-height)); margin: 0; padding: 0; background: var(--qv-bg); color: var(--qv-text); --qv-local-text: var(--qv-text); --qv-local-muted: var(--qv-text-soft); }
-body[data-global-ui]:has([data-ui-role]:not([data-ui-role="patient"])) > main { margin-inline-start: var(--qv-sidebar-width); }
+@media (min-width: 58.751rem) {
+  body[data-global-ui]:has([data-ui-role]:not([data-ui-role="patient"])) > main { margin-inline-start: var(--qv-sidebar-width); }
+}
 body[data-global-ui]:has([data-ui-role]) > main > header,
 body[data-global-ui]:has([data-ui-role]) > main > aside:has(nav),
 body[data-global-ui]:has([data-ui-role]) > main > section > header:has(button.lang, .lang, a[href="/notifications"], button[aria-label*="language"]),
 body[data-global-ui]:has([data-ui-role]) > main :is(.provider-topbar, .services-top, .patient-provider-top, .audit-top, .admin-topbar, .orgops-main > header, .ops-health-top) { display: none; }
 body[data-global-ui]:has([data-ui-role]) > main > :is(section, div)[class$="-main"],
-body[data-global-ui]:has([data-ui-role]) > main > :is(.provider-main, .patient-provider-main, .services-main, .admin-main, .audit-main, .orgops-main, .ops-health-main) { width: 100%; max-width: none; min-width: 0; margin: 0; grid-column: auto; }
+body[data-global-ui]:has([data-ui-role]) > main > :is(.provider-main, .patient-provider-main, .services-main, .admin-main, .audit-main, .orgops-main, .ops-health-main) { width: 100%; max-width: none; min-width: 0; margin: 0; padding: 0; grid-column: auto; }
 body[data-global-ui] main :is(.provider-workspace, .patient-provider-workspace, .services-workspace, .admin-workspace, .audit-workspace, .orgops-content, .ops-health-workspace) { width: 100%; max-width: var(--qv-content); margin-inline: auto; padding: var(--qv-space-8) var(--qv-page-gutter); }
 body[data-global-ui] .qivaya-theme-toggle { position: static; inset: auto; min-width: 0; height: var(--qv-control); min-height: var(--qv-control); display: inline-flex; align-items: center; gap: var(--qv-space-2); padding: var(--qv-space-2) var(--qv-space-3); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-sm); color: var(--qv-text); background: var(--qv-surface); box-shadow: none; z-index: auto; }
 body[data-global-ui] .qivaya-theme-toggle :is(b, span) { width: auto; height: auto; margin: 0; background: transparent; color: inherit; }
@@ -43,6 +45,10 @@ body[data-global-ui] dialog.qv-modal-layer > :is(aside, section, form, .modal) {
 body[data-global-ui] dialog.qv-modal-layer :is(.drawer-close, .drawer-x, .modal-close) { position: absolute; inset-inline-end: var(--qv-space-3); inset-block-start: var(--qv-space-3); width: var(--qv-control); height: var(--qv-control); min-height: var(--qv-control); background: var(--qv-surface-soft); color: var(--qv-text); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-sm); font-size: var(--qv-font-lg); z-index: 1; }
 body[data-global-ui] dialog.qv-modal-layer :is(h1, h2):first-of-type { padding-inline-end: var(--qv-control); }
 body[data-global-ui]:has(dialog[open]) { overflow: hidden; }
+body[data-global-ui] dialog.qv-modal-layer dl > div { display: grid; grid-template-columns: minmax(6rem, .4fr) minmax(0, 1fr); gap: var(--qv-space-3); }
+body[data-global-ui] dialog.qv-modal-layer dl :is(dt, dd) { min-width: 0; margin: 0; }
+body[data-global-ui] dialog.qv-modal-layer dl dt { overflow-wrap: normal; }
+body[data-global-ui] dialog.qv-modal-layer dl dd { overflow-wrap: anywhere; }
 
 /* Patient home: container sizing, never character-sized columns. */
 .home-experience .home-hero-v2 { width: 100%; max-width: var(--qv-content); min-height: 0; margin: 0 auto; padding: var(--qv-space-8) var(--qv-page-gutter); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(16rem, .7fr); gap: var(--qv-space-6); background: var(--qv-bg); border: 0; }
@@ -83,9 +89,13 @@ body[data-global-ui]:has(dialog[open]) { overflow: hidden; }
 @container (min-width: 65rem) { .providers-shell .provider-results { grid-template-columns: minmax(0, 1fr) 19rem; } }
 
 /* Shared task density and mobile data: reflow information instead of hiding it. */
+body[data-global-ui] main :is(.orgops-title, .services-heading, .patient-workspace-heading, .admin-heading, .audit-heading) { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--qv-space-5); padding: var(--qv-space-6); margin-block-end: var(--qv-space-5); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-lg); background: var(--qv-surface); box-shadow: var(--qv-shadow-sm); --qv-local-text: var(--qv-text); --qv-local-muted: var(--qv-text-soft); }
+body[data-global-ui] main :is(.orgops-title, .services-heading, .patient-workspace-heading, .admin-heading, .audit-heading) > div { min-width: 0; flex: 1 1 20rem; }
 body[data-global-ui] main [data-ui-page-heading] { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(16rem, .6fr); gap: var(--qv-space-5); width: 100%; max-width: var(--qv-content); margin-inline: auto; padding: var(--qv-space-6) var(--qv-page-gutter); border: 0; background: var(--qv-bg); --qv-local-text: var(--qv-text); --qv-local-muted: var(--qv-text-soft); }
 body[data-global-ui] main [data-ui-summary] { display: block; min-height: 0; padding: var(--qv-space-5); background: var(--qv-surface); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-md); box-shadow: none; --qv-local-text: var(--qv-text); --qv-local-muted: var(--qv-text-soft); }
 body[data-global-ui] main [data-ui-summary]::after { content: none; }
+body[data-global-ui] main [data-ui-page-heading]::before,
+body[data-global-ui] main [data-ui-page-heading]::after { content: none; }
 body[data-global-ui] main :is(.metric-grid, .patient-metrics, .services-metrics, .audit-metrics, .admin-metrics, .live-admin-metrics, .ops-health-metrics) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--qv-space-3); }
 body[data-global-ui] main :is(.metric-grid, .patient-metrics, .services-metrics, .audit-metrics, .admin-metrics, .live-admin-metrics) article { min-height: 0; padding: var(--qv-space-4); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-md); background: var(--qv-surface); }
 body[data-global-ui] main :is(.provider-quick-launch) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
@@ -94,7 +104,7 @@ body[data-global-ui] main :is(.provider-quick-launch) { grid-template-columns: r
 .audit-shell .event-table { width: 100%; min-width: 0; }
 .audit-shell .event-table > :is(header, button) { display: grid; grid-template-columns: 1.1fr 1.3fr 1.4fr 1fr .7fr .6fr auto; gap: var(--qv-space-3); width: 100%; min-width: 0; padding: var(--qv-space-4); }
 .audit-shell .event-table > header { height: auto; position: static; background: var(--qv-surface-soft); }
-.audit-shell .event-table > button { background: var(--qv-surface); border-block-end: 1px solid var(--qv-border); }
+.audit-shell .event-table > button { background: var(--qv-surface); border-radius: 0; border-block-end: 1px solid var(--qv-border); }
 .audit-shell .event-table > button > * { min-width: 0; overflow-wrap: anywhere; }
 .audit-shell .event-table > button.selected { background: var(--qv-primary-soft); }
 .audit-shell .event-detail { position: static; width: 100%; margin: 0; }
