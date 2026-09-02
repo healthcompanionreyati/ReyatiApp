@@ -16,7 +16,7 @@ User approved complete UI repair after the cross-role review, specifically share
 
 - TypeScript: passed.
 - ESLint: passed.
-- Grouped UI/accessibility contracts and scheduling lifecycle/state/booking regressions: **55/55 passed**.
+- Grouped UI/accessibility contracts and scheduling lifecycle/state/booking regressions: **58/58 passed** in the final grouped run (55 in the initial run, with three new regression contracts added during the visual repair).
 - `git diff --check`: passed.
 - Local Next preview compiled and returned HTTP 200. This checkout has no local Clerk configuration, so signed-in visual checks require configured staging. Authentication was not bypassed.
 
@@ -24,6 +24,21 @@ User approved complete UI repair after the cross-role review, specifically share
 
 First candidate `64c7c5b`, deployment `dpl_DP1JMp87VbF4MTjTovEgp3oG4EvR`, passed the configured hosted Next build, TypeScript and all 373 generated pages. It was assigned to the protected staging alias for authenticated visual checks. The prior alias target `dpl_2vHKenuGEDtirmMRsVQCmNvDfPys` was recorded before assignment.
 
-Observed improvements: readable quick-access cards at 768/1079px, 72px tablet dock, readable provider trust panel, light/dark patient pages, desktop provider/admin geometry, labeled availability editor, and native patient/provider/audit dialogs with Escape/focus return. All activity uses the existing three synthetic Clerk development identities; no bookings, availability or organization state is changed (normal read-audit events are still recorded by the application).
+Observed improvements: readable quick-access cards at 768/1079px, 72px tablet dock, readable provider trust panel, light/dark patient pages, desktop provider/admin geometry, labeled availability editor, and native patient/provider/audit dialogs with Escape/focus return. All activity uses the existing three synthetic Clerk development identities; no bookings, availability, organization records or permissions are changed. Normal read/sign-in audit events are recorded. UI language/theme controls are exercised; locale changes also record communication-preference audit events for these synthetic accounts and are restored to English.
 
-The visual pass found two further shared issues before sign-off: desktop sidebar offset specificity persisted on small role consoles, and legacy role-palette variables left a light card inside a dark audit dialog. These were corrected at their shared source. Final candidate verification is pending; physical-device and human screen-reader acceptance remain separate.
+The visual pass found further shared issues before handoff: a desktop sidebar offset persisted on small role consoles; legacy palette aliases left a light card inside a dark audit dialog; mobile console headers inherited a column-axis flex basis; mobile audit fields were still hidden by legacy declarations; and admin metric captions inherited nested columns. Repairs address these ownership conflicts rather than concealing text. Compact registry-owned dock labels retain full accessible names. The document-operations template now uses the shared wrapping toolbar. A final smallest-viewport/metric/dialog-clearance recheck is pending below; physical-device and human screen-reader acceptance remain separate.
+
+## Browser observations and measured scope
+
+- Eleven core routes covered by the original review have been revisited at 390, 768 and 1440px widths. This is layout geometry plus selected screenshots/interaction states, not exhaustive testing of every form state at each size.
+- Home was additionally measured at 390, 720, 721, 768, 820, 821, 940, 941, 1024, 1050, 1051, 1079, 1280 and 1440px, first English/light and then Arabic/dark. All 28 samples had page scroll width equal to the available page width. Quick-access cards stayed 76px tall, with text columns at least 209px wide. The dock was 72px through 940px and hidden at 941px and above. The adjacent appointment panel followed its own content height (212–365px), not the quick-access panel's height.
+- Provider service rows at 390px expose visit type, duration, price, availability-window count and status, each in a labeled 131px cell. Provider patient rows expose latest appointment, next appointment, status and total. Provider request status remains visible in the accessibility tree.
+- Role workspace main content begins at x=0 on mobile/tablet and x=272 on desktop; heading bounds remain inside the available page.
+- Audit mobile rows expose time, actor, action, resource, result and risk in labeled 125px cells. The selected event opens immediately in a native modal instead of below the list. A dark-mode sample had a 359×681px pane within a 390×844px viewport; focus entered the event heading and Escape returned it to the originating event button.
+- Selected screenshots confirm readable provider discovery/trust information, document-capture summary, patient cards, organization forms, and dark audit facts. Provider Arabic/mobile and home Arabic/dark samples remained readable and within the page.
+- `/admin/document-queue-watch` was additionally sampled at 768 and 390px to exercise the highly reused document-operations template. No operational action was submitted.
+- Screenshots are retained in this task's browser-tool outputs. No repository screenshot files are claimed.
+
+## Remaining acceptance boundaries
+
+The global implementation is not a claim that every state on every application route has received manual visual sign-off. Physical devices, real on-screen keyboards, zoom, human screen-reader review, long translated content and every loading/error/empty/denied/populated state remain a separate acceptance pass. The legacy compatibility layer remains documented; new work must use the shared system rather than extend historic CSS patches. Production promotion requires a separate release decision.
