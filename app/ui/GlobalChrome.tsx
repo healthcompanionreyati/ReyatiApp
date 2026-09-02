@@ -7,6 +7,7 @@ import { useReyatiLocale } from "@/app/components/useReyatiLocale";
 import ThemeController from "@/app/components/ThemeController";
 import { navigationFor, workspaceFor, workspaceLabels, isActiveRoute, dockLabel, type Workspace, type NavItem } from "@/lib/ui-navigation";
 import ModalLayer from "./ModalLayer";
+import Icon, { navigationIcon } from "./Icon";
 import styles from "./navigation.module.css";
 
 function Navigation({ workspace, ar, path, onNavigate }: { workspace: Workspace; ar: boolean; path: string; onNavigate?: () => void }) {
@@ -16,7 +17,7 @@ function Navigation({ workspace, ar, path, onNavigate }: { workspace: Workspace;
   const matches = (item: NavItem) => `${item.en} ${item.ar}`.toLocaleLowerCase().includes(search);
   const primary = navigation.primary.filter(matches);
   const groups = navigation.groups.map(group => ({ ...group, items: group.items.filter(matches) })).filter(group => group.items.length);
-  const link = (item: NavItem) => <a key={item.href} href={item.href} onClick={onNavigate} aria-current={isActiveRoute(path, item.href) ? "page" : undefined}><span aria-hidden="true">{item.icon}</span><span>{ar ? item.ar : item.en}</span></a>;
+  const link = (item: NavItem) => <a key={item.href} href={item.href} onClick={onNavigate} aria-current={isActiveRoute(path, item.href) ? "page" : undefined}><Icon name={navigationIcon(item.href)} /><span>{ar ? item.ar : item.en}</span></a>;
   return <nav className={styles.navigation} aria-label={ar ? "مساحات العمل" : "Workspaces"}>
     <label className={styles.search}><span>{ar ? "ابحث في الأدوات" : "Find a workspace"}</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder={ar ? "بحث…" : "Search…"} /></label>
     <div className={styles.links}>{primary.map(link)}</div>
@@ -49,22 +50,22 @@ export default function GlobalChrome() {
   const title = workspaceLabels[workspace][ar ? "ar" : "en"];
   return <>
     <header className={styles.header} data-global-chrome data-ui-role={workspace}>
-      <button type="button" className={styles.menuButton} onClick={() => setMenuOpen(true)} aria-label={ar ? "فتح قائمة التنقل" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls="qv-workspace-menu"><span aria-hidden="true">☰</span></button>
+      <button type="button" className={styles.menuButton} onClick={() => setMenuOpen(true)} aria-label={ar ? "فتح قائمة التنقل" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls="qv-workspace-menu"><Icon name="menu" /></button>
       <a href="/" className={styles.brand} aria-label={ar ? "كيفايا الرئيسية" : "Qivaya home"}><Image className={styles.brandLight} src="/brand/qivaya-logo-primary.png" alt="Qivaya" width={144} height={46} priority /><Image className={styles.brandDark} src="/brand/qivaya-logo-reversed.png" alt="Qivaya" width={144} height={46} priority /></a>
       {workspace === "patient" ? <nav className={styles.primary} aria-label={ar ? "التنقل الرئيسي" : "Primary navigation"}>{navigation.primary.map(item => <a href={item.href} key={item.href} aria-current={isActiveRoute(path, item.href) ? "page" : undefined}>{ar ? item.ar : item.en}</a>)}</nav> : <span className={styles.context}>{title}</span>}
       <div className={styles.actions}>
         <ThemeController />
-        <button type="button" onClick={() => setLocale(ar ? "en" : "ar")} lang={ar ? "en" : "ar"}>{ar ? "English" : "العربية"}</button>
-        <a href="/auth" title={identity || undefined} aria-label={ar ? "فتح الحساب" : "Open account"}><span className={styles.accountLabel}>{ar ? "الحساب" : "Account"}</span><svg className={styles.accountIcon} aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="8" r="4" /><path d="M4 21v-2a8 8 0 0 1 16 0v2" /></svg></a>
+        <button type="button" className={styles.locale} onClick={() => setLocale(ar ? "en" : "ar")} lang={ar ? "en" : "ar"} aria-label={ar ? "Switch to English" : "التبديل إلى العربية"}><span className={styles.localeFull}>{ar ? "English" : "العربية"}</span><span className={styles.localeCompact}>{ar ? "EN" : "ع"}</span></button>
+        <a className={styles.account} href="/auth" title={identity || undefined} aria-label={ar ? "فتح الحساب" : "Open account"}><Icon name="user" /><span className={styles.accountLabel}>{ar ? "الحساب" : "Account"}</span></a>
       </div>
     </header>
     {workspace !== "patient" && <aside className={styles.sidebar} data-global-chrome><Navigation workspace={workspace} ar={ar} path={path} /><a href="/auth" className={styles.switcher}>{ar ? "تبديل مساحة العمل" : "Switch workspace"} →</a><small>{ar ? "الوصول خاضع للصلاحيات" : "Access is checked for every request"}</small></aside>}
     <nav className={styles.dock} data-global-chrome aria-label={ar ? "التنقل السريع" : "Quick navigation"}>
-      {navigation.primary.slice(0, 4).map(item => <a key={item.href} href={item.href} aria-label={ar ? item.ar : item.en} aria-current={isActiveRoute(path, item.href) ? "page" : undefined}><span aria-hidden="true">{item.icon}</span><b>{dockLabel(item, ar ? "ar" : "en")}</b></a>)}
-      <button type="button" onClick={() => setMenuOpen(true)} aria-expanded={menuOpen} aria-controls="qv-workspace-menu"><span aria-hidden="true">☰</span><b>{ar ? "المزيد" : "More"}</b></button>
+      {navigation.primary.slice(0, 4).map(item => <a key={item.href} href={item.href} aria-label={ar ? item.ar : item.en} aria-current={isActiveRoute(path, item.href) ? "page" : undefined}><Icon name={navigationIcon(item.href)} /><b>{dockLabel(item, ar ? "ar" : "en")}</b></a>)}
+      <button type="button" onClick={() => setMenuOpen(true)} aria-expanded={menuOpen} aria-controls="qv-workspace-menu"><Icon name="menu" /><b>{ar ? "المزيد" : "More"}</b></button>
     </nav>
     {menuOpen && <ModalLayer className={styles.menuLayer} aria-label={title}><section id="qv-workspace-menu" className={styles.menu}>
-      <div className={styles.menuHeading}><h2>{title}</h2><button type="button" data-modal-close onClick={() => setMenuOpen(false)} aria-label={ar ? "إغلاق القائمة" : "Close navigation"}>×</button></div>
+      <div className={styles.menuHeading}><h2>{title}</h2><button type="button" data-modal-close onClick={() => setMenuOpen(false)} aria-label={ar ? "إغلاق القائمة" : "Close navigation"}><Icon name="close" /></button></div>
       <Navigation workspace={workspace} ar={ar} path={path} onNavigate={() => setMenuOpen(false)} />
       <a className={styles.switcher} href="/auth">{ar ? "تبديل مساحة العمل" : "Switch workspace"} →</a>
     </section></ModalLayer>}

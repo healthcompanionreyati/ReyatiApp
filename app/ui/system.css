@@ -5,7 +5,8 @@ body[data-global-ui] { margin: 0; padding: 0; min-width: 0; background: var(--qv
 body[data-global-ui] :where(button, input, select, textarea) { font-family: inherit; font-size: var(--qv-font-sm); }
 body[data-global-ui] :where(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid var(--qv-primary); outline-offset: 3px; }
 :where(body[data-global-ui] nav, body[data-global-ui] nav a) { height: auto; }
-body[data-global-ui] main :where(h1, h2, h3) { color: var(--qv-local-text, var(--qv-text)); font-family: var(--qv-font-heading); line-height: 1.25; word-break: normal; overflow-wrap: break-word; text-wrap: pretty; }
+body[data-global-ui] main :where(h1, h2, h3) { color: var(--qv-local-text, var(--qv-text)); font-family: var(--qv-font-heading); font-weight: 600; line-height: 1.3; word-break: normal; overflow-wrap: break-word; text-wrap: pretty; }
+body[data-global-ui] :is([dir="rtl"], [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3) { font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif; letter-spacing: 0; }
 body[data-global-ui] main h1 { font-size: var(--qv-heading-1); max-width: none; letter-spacing: -.035em; }
 body[data-global-ui] main h2 { font-size: var(--qv-heading-2); letter-spacing: -.025em; }
 body[data-global-ui] main h3 { font-size: var(--qv-heading-3); letter-spacing: -.015em; }
@@ -36,6 +37,7 @@ body[data-global-ui]:has([data-ui-role]) > main > :is(.provider-main, .patient-p
 body[data-global-ui] main :is(.provider-workspace, .patient-provider-workspace, .services-workspace, .admin-workspace, .audit-workspace, .orgops-content, .ops-health-workspace) { width: 100%; max-width: var(--qv-content); margin-inline: auto; padding: var(--qv-space-8) var(--qv-page-gutter); }
 body[data-global-ui] .qivaya-theme-toggle { position: static; inset: auto; min-width: 0; height: var(--qv-control); min-height: var(--qv-control); display: inline-flex; align-items: center; gap: var(--qv-space-2); padding: var(--qv-space-2) var(--qv-space-3); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-sm); color: var(--qv-text); background: var(--qv-surface); box-shadow: none; z-index: auto; }
 body[data-global-ui] .qivaya-theme-toggle :is(b, span) { width: auto; height: auto; margin: 0; background: transparent; color: inherit; }
+body[data-global-ui] .qivaya-theme-toggle > svg { width: 20px; height: 20px; flex: none; }
 /* Workspace toolbars carry context/actions, not a second application header. */
 body[data-global-ui] main [data-ui-toolbar] { position: relative; inset: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--qv-space-4); width: 100%; height: auto; min-height: 0; padding: var(--qv-space-4) var(--qv-page-gutter); z-index: auto; }
 body[data-global-ui] main [data-ui-toolbar] > div { display: flex; flex-wrap: wrap; align-items: center; min-width: 0; gap: var(--qv-space-3); }
@@ -76,12 +78,25 @@ body[data-global-ui] dialog.qv-modal-layer dl dd { overflow-wrap: anywhere; }
 .home-experience :is(.home-empty-state, .home-next-appointment) { padding: var(--qv-space-5); min-height: 0; background: var(--qv-surface-soft); box-shadow: none; }
 .home-experience .home-hubs { margin-block-start: var(--qv-space-8); padding-block-start: var(--qv-space-4); }
 .home-experience .home-hub-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
-.home-experience .home-hub-card { min-height: 15rem; padding: var(--qv-space-6); box-shadow: var(--qv-shadow-sm); }
+.home-experience .home-hub-card { display: flex; flex-direction: column; gap: var(--qv-space-5); min-height: 0; padding: var(--qv-space-6); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-lg); background: var(--qv-surface); box-shadow: none; --qv-local-text: var(--qv-text); --qv-local-muted: var(--qv-text-soft); }
+.home-experience .home-hub-card::before, .home-experience .home-hub-card::after { content: none; }
+.home-experience .home-hub-card > span { background: var(--qv-primary-soft); color: var(--qv-primary); }
+.home-experience .home-hub-card :is(h3, small, b) { color: var(--qv-text); }
+.home-experience .home-hub-card p { color: var(--qv-text-soft); }
+.home-experience .home-hub-card small { text-transform: none; letter-spacing: 0; }
+.home-experience .home-hub-card b { margin-block-start: var(--qv-space-4); color: var(--qv-primary); }
+.home-experience .home-quick-links a svg { width: 20px; height: 20px; }
+body[data-global-ui] .home-emergency { max-width: none; margin: 0 0 var(--qv-space-6); color: var(--qv-text-soft); font-size: var(--qv-font-sm); }
+body[data-global-ui] .home-emergency span { color: var(--qv-warning); background: var(--qv-warning-soft); border-radius: var(--qv-radius-sm); }
+.home-experience .home-section-title { margin-block-end: var(--qv-space-5); }
+.home-experience .home-section-title span { text-transform: none; letter-spacing: .02em; }
+.home-experience .home-trust-strip { background: transparent; padding-inline: 0; border-radius: 0; border: 0; box-shadow: none; }
+.home-experience .home-footer-v2 { max-width: var(--qv-content); margin-inline: auto; background: transparent; padding-inline: var(--qv-page-gutter); }
 @container (min-width: 65rem) { .home-experience .home-priority-grid { grid-template-columns: minmax(0, 1.2fr) minmax(20rem, .8fr); } }
 @container (min-width: 32rem) { .home-experience .home-quick-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Discovery: a content-width layout, readable trust panel and stable sorting. */
-.providers-shell .providers-workspace { width: 100%; max-width: var(--qv-content); padding: var(--qv-space-6) var(--qv-page-gutter); margin-inline: auto; container-type: inline-size; }
+.providers-shell .providers-workspace { width: 100%; max-width: none; padding: 0; margin-inline: auto; container-type: inline-size; }
 .providers-shell .provider-search-hero { min-height: 0; padding: var(--qv-space-8) var(--qv-page-gutter); border-radius: 0; }
 .providers-shell .provider-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--qv-space-5); align-items: start; }
 .providers-shell .trust-panel { display: block; width: auto; min-width: 0; max-width: none; position: static; padding: var(--qv-space-6); border-radius: var(--qv-radius-lg); background: var(--qv-inverse-surface); color: var(--qv-inverse-text); --qv-local-text: var(--qv-inverse-text); --qv-local-muted: var(--qv-inverse-muted); }
@@ -91,13 +106,13 @@ body[data-global-ui] dialog.qv-modal-layer dl dd { overflow-wrap: anywhere; }
 .providers-shell .trust-panel li :is(b, small) { display: block; color: var(--qv-local-text); font-size: var(--qv-font-sm); }
 .providers-shell .trust-panel li small { color: var(--qv-local-muted); font-size: var(--qv-font-xs); }
 .providers-shell .results-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--qv-space-4); }
-.providers-shell .results-head label { display: flex; flex: 0 0 auto; align-items: center; gap: var(--qv-space-3); white-space: nowrap; padding: var(--qv-space-2); background: var(--qv-surface); }
+.providers-shell .results-head label { display: flex; flex: 0 0 auto; align-items: center; gap: var(--qv-space-3); white-space: nowrap; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
 .providers-shell .results-head select { width: auto; min-width: 10rem; }
 .providers-shell .provider-result { min-width: 0; padding: var(--qv-space-5); background: var(--qv-surface); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-lg); box-shadow: var(--qv-shadow-sm); }
 @container (min-width: 65rem) { .providers-shell .provider-results { grid-template-columns: minmax(0, 1fr) 19rem; } }
 
 /* Shared task density and mobile data: reflow information instead of hiding it. */
-body[data-global-ui] main :is(.orgops-title, .services-heading, .patient-workspace-heading, .admin-heading, .audit-heading) { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--qv-space-5); padding: var(--qv-space-6); margin-block-end: var(--qv-space-5); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-lg); background: var(--qv-surface); box-shadow: var(--qv-shadow-sm); --qv-local-text: var(--qv-text); --qv-local-muted: var(--qv-text-soft); }
+body[data-global-ui] main :is(.orgops-title, .services-heading, .patient-workspace-heading, .admin-heading, .audit-heading) { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--qv-space-5); padding: var(--qv-space-4) 0 var(--qv-space-6); margin-block-end: var(--qv-space-5); border: 0; border-block-end: 1px solid var(--qv-border); border-radius: 0; background: transparent; box-shadow: none; --qv-local-text: var(--qv-text); --qv-local-muted: var(--qv-text-soft); }
 body[data-global-ui] main :is(.orgops-title, .services-heading, .patient-workspace-heading, .admin-heading, .audit-heading) > div { min-width: 0; flex: 1 1 20rem; }
 body[data-global-ui] main :is(.orgops-title, .services-heading, .patient-workspace-heading, .admin-heading, .audit-heading) { flex-direction: row; min-height: 0; height: auto; }
 body[data-global-ui] main [data-ui-page-heading] { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(16rem, .6fr); gap: var(--qv-space-5); width: 100%; max-width: var(--qv-content); margin-inline: auto; padding: var(--qv-space-6) var(--qv-page-gutter); border: 0; background: var(--qv-bg); --qv-local-text: var(--qv-text); --qv-local-muted: var(--qv-text-soft); }

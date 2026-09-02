@@ -2,7 +2,9 @@
 
 import ModalLayer from "@/app/ui/ModalLayer";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import PatientHeader from "@/app/components/PatientHeader";
+import { Workspace, PageHeading, Action } from "@/app/ui/Workspace";
+import Icon from "@/app/ui/Icon";
+import ui from "@/app/ui/care.module.css";
 import { reyatiDate, reyatiNumber } from "@/lib/reyati-i18n";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -52,7 +54,7 @@ function colorFor(id: string) {
 }
 
 export default function ProviderDiscovery() {
-  const [lang, setLang] = useReyatiLocale();
+  const [lang] = useReyatiLocale();
   const [providers, setProviders] = useState<Provider[]>([]);
   const [loading, setLoading] = useState(true);
   const [catalogError, setCatalogError] = useState(false);
@@ -210,22 +212,17 @@ export default function ProviderDiscovery() {
     }
   }
 
-  return <main className={`providers-shell ${ar ? "arabic" : ""}`} dir={ar ? "rtl" : "ltr"}>
-    <PatientHeader ar={ar} displayName={ar ? "عضو كيفايا" : "Qivaya member"} onLocaleChange={() => setLang(ar ? "en" : "ar")} active="care" />
+  return <main className={`providers-shell ${ar ? "arabic" : ""}`} dir={ar ? "rtl" : "ltr"} id="main-content"><Workspace>
 
     {subjectUserId && <div className="providers-delegated-note"><b>{ar ? "الحجز بموافقة مفوّضة." : "Booking with delegated consent."}</b> {ar ? "سينتمي هذا الطلب إلى المريض الذي منح صلاحية المواعيد. سيتم إخطار المريض ومقدم الرعاية وحسابك وتدقيق الإجراء." : "This request will belong to the patient who granted appointment access. The patient, provider, and your account will be notified, and the action will be audited."}</div>}
 
-    <section className="provider-search-hero">
-      <div>
-        <p>{ar ? "بحث موثوق وشفاف" : "TRUSTED, TRANSPARENT DISCOVERY"}</p>
-        <h1>{ar ? "اعثر على الرعاية المناسبة لك" : "Find care that fits you"}</h1>
-        <span>{ar ? "قارن مقدمي الرعاية الموثّقين والأسعار والتوفر الفعلي بثقة." : "Compare verified providers, transparent prices, and real availability with confidence."}</span>
-        <form className="provider-care-search" role="search" aria-label={ar ? "البحث عن الرعاية" : "Search care"} onSubmit={(event) => { event.preventDefault(); resultsHeading.current?.focus({ preventScroll: true }); resultsHeading.current?.scrollIntoView({ block: "start" }); }}>
-          <label><i aria-hidden="true">⌕</i><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={ar ? "الطبيب أو التخصص أو المنشأة" : "Doctor, specialty, or facility"} aria-label={ar ? "البحث عن الرعاية" : "Search care"} /><b>⌖ {ar ? "الدوحة" : "Doha"}</b></label>
-          <button type="submit">{ar ? "بحث" : "Search"}</button>
+    <PageHeading eyebrow={ar ? "خطوتك التالية في الرعاية" : "Your next care step"} title={ar ? "اعثر على الرعاية المناسبة لك" : "Find care that fits you"} description={ar ? "قارن مقدمي الرعاية والأسعار واختر موعداً يناسبك." : "Explore verified providers, compare prices, and find a time that works for you."} />
+    <section className={ui.searchPanel}>
+        <form className={ui.searchForm} role="search" aria-label={ar ? "البحث عن الرعاية" : "Search care"} onSubmit={(event) => { event.preventDefault(); resultsHeading.current?.focus({ preventScroll: true }); resultsHeading.current?.scrollIntoView({ block: "start" }); }}>
+          <label className={ui.searchField}><Icon name="search" /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={ar ? "الطبيب أو التخصص أو المنشأة" : "Search by provider, specialty, or facility"} aria-label={ar ? "البحث عن الرعاية" : "Search care"} /></label>
+          <Action type="submit" variant="primary">{ar ? "بحث" : "Search care"}</Action>
         </form>
-        <div className="provider-search-stats">{discoveryStats.map((item) => <article key={item.label}><small>{item.label}</small><b>{item.value}</b></article>)}</div>
-      </div>
+        <div className={ui.catalogueSummary}>{discoveryStats.map(item => <span key={item.label}><b>{item.value}</b> {item.label}</span>)}</div>
     </section>
 
     <section className="providers-workspace">
@@ -257,7 +254,7 @@ export default function ProviderDiscovery() {
             </article>;
           })}
         </section>
-        <aside className="trust-panel"><span>♙</span><h2>{ar ? "كيف نبني الثقة" : "How Qivaya builds trust"}</h2><p>{ar ? "نعرض فقط الملفات المنشورة لمقدمي الرعاية والمنشآت النشطين بعد التحقق." : "Only published profiles belonging to active, verified providers and organizations appear here."}</p><ul><li><b>{ar ? "ترخيص موثّق" : "Verified licence"}</b><small>{ar ? "قبل نشر الملف" : "Before profile publication"}</small></li><li><b>{ar ? "سعر واضح" : "Clear price"}</b><small>{ar ? "من إعداد المنشأة" : "Published by the organization"}</small></li><li><b>{ar ? "توفر فعلي" : "Real availability"}</b><small>{ar ? "مع منع الحجز المزدوج" : "Protected against double booking"}</small></li></ul></aside>
+        <aside className={ui.trust}><Icon name="shield" /><h2>{ar ? "رعاية، بوضوح" : "Care, with clarity"}</h2><p>{ar ? "نعرض فقط الملفات المنشورة لمقدمي الرعاية والمنشآت النشطين بعد التحقق." : "Only published profiles from active, verified providers and organizations appear here."}</p><ul><li><Icon name="check" /><div><b>{ar ? "ترخيص موثّق" : "Verified licence"}</b><small>{ar ? "قبل نشر الملف" : "Checked before publication"}</small></div></li><li><Icon name="check" /><div><b>{ar ? "سعر واضح" : "Clear pricing"}</b><small>{ar ? "من إعداد المنشأة" : "Published by the organization"}</small></div></li><li><Icon name="check" /><div><b>{ar ? "توفر فعلي" : "Real availability"}</b><small>{ar ? "مع منع الحجز المزدوج" : "Protected against double booking"}</small></div></li></ul></aside>
       </div>
     </section>
 
@@ -274,5 +271,5 @@ export default function ProviderDiscovery() {
         <div className="profile-book"><div><small>{ar ? "الإجمالي" : "Total"}</small><b>{activeService ? reyatiNumber(activeService.feeQar, lang) : "—"} {ar ? "ر.ق" : "QAR"}</b></div><button disabled={!slot || booking === "submitting"} onClick={confirmBooking}>{booking === "submitting" ? (ar ? "جارٍ إرسال الطلب…" : "Sending request…") : slot ? (ar ? "إرسال طلب الموعد" : "Send appointment request") : (ar ? "اختر وقتاً للمتابعة" : "Select a time to continue")}</button></div>
       </>}
     </aside></ModalLayer>}
-  </main>;
+  </Workspace></main>;
 }

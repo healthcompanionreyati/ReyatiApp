@@ -6,6 +6,24 @@
 2. `app/ui/GlobalChrome.tsx` + `lib/ui-navigation*.ts`: header, sidebar, searchable full navigation and mobile dock. Add destinations to the registry; do not add another route-owned header or mobile menu. Navigation is presentation only: server authorization remains mandatory.
 3. `app/ui/ModalLayer.tsx`: native modal shell. Wrap dialogs in this component, provide an accessible title, and preserve the existing close/busy handlers. Use `data-modal-close` on the explicit close button. Do not implement a second focus trap or a large z-index workaround.
 4. `app/ui/system.css`: shared responsive contracts and compatibility adapters. Existing global/module styles are in `@layer legacy`; new component styles use local CSS modules and semantic tokens. Do not add `!important`.
+5. `app/ui/Workspace.tsx` + `workspace.module.css`: product page width/gutters, compact headings, primary/secondary/quiet actions, empty/loading states and expandable inline notes. New product screens start here, not with a page-specific hero.
+6. `app/ui/Icon.tsx`: functional 24px/2px-stroke interface icons. Keep the approved logo assets separate; do not redraw the brand mark as an interface icon.
+7. `app/ui/NotificationInbox.tsx`: presentational inbox with explicit data, loading, failure, filter, pagination and mutation states. The route controller owns API reads/writes; the visual component must never invent records or counts.
+
+## Brand direction and rollout
+
+Source: supplied `Qivaya_Brand_Guidelines_v1.pptx`, slides 28–34, 37 and 41–42. The light application is Porcelain `#F7F9FA`, with white content surfaces and Ink `#133B45` text. Cyan `#009BB6` is a restrained directional accent; accessible Cyan `#007A8F` is used for text/actions on white. Amber `#FBAD3B` signals important moments, not a second competing CTA. Mist `#BAC9D3` is supporting color, not body text. Dark mode uses deliberate Ink-family luminance steps and paired light text. Sora owns headings; Manrope owns interface copy. Keep approved logo geometry and assets intact.
+
+Use the guide's 8-point rhythm: 16px related controls, 24px card padding, 48px major section spacing. Functional controls remain at least 44px. Product pages use compact, unboxed headings; decorative identity patterns belong to appropriate marketing surfaces and never sit behind dense text or actions. Avoid nested floating cards, large shadows, all-purpose oversized banners and one-off viewport widths.
+
+Rollout order:
+
+1. Shared tokens, navigation, icons and workspace primitives.
+2. Notifications, Home, Find care and Health records: establish the visual reference using real API state.
+3. Move remaining patient/provider/admin route content into the same primitives in coherent journey batches. Existing compatibility rules still cover those routes; they are not equivalent to component migration or visual acceptance.
+4. Complete route/state, device, zoom, keyboard, native Arabic and assistive-technology acceptance before production promotion.
+
+The September 2 brand-alignment batch completes the first two implementation steps. It does not claim every legacy page is redesigned or accepted. See [brand-alignment evidence](evidence/brand-alignment-2026-09-02.md).
 
 Compact mobile labels also live in the navigation registry; the complete route label remains the accessible name and appears in the full menu. Workspace-level context/refresh headers use `data-ui-toolbar`, with `data-ui-locale` on legacy locale controls so the application header remains the single locale owner. Direct dialog close controls reserve their own space, including above long IDs.
 

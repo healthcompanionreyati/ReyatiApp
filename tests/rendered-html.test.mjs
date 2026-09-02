@@ -318,8 +318,8 @@ test("ships a durable, user-owned notification inbox for real workflow events", 
   assert.match(appointmentsService, /Appointment request received/);
   assert.match(appointmentsService, /New appointment request/);
   assert.match(verification, /Professional verification approved/);
-  assert.match(page, /Account-owned updates from your real Qivaya activity/);
-  assert.match(page, /Mark all as read/);
+  assert.match(page, /<NotificationInbox/);
+  assert.match(page, /action: "mark_all_read"/);
   assert.doesNotMatch(page, /seed:|Role switching|Prototype preferences|synthetic/i);
 });
 
@@ -1057,9 +1057,11 @@ test("keeps family, notification, and support data failures retryable", async ()
   assert.match(family, /controller\.abort\(\)/);
   assert.match(family, /onClick=\{\(\) => void retry\(\)\}>\{ar \? "حاول مرة أخرى" : "Try again"\}/);
   assert.match(family, /error \? <div className="family-live-state error"/);
-  assert.match(notifications, /api\("\/api\/notifications", \{ signal: controller\.signal \}\)/);
-  assert.match(notifications, /onClick=\{\(\) => void load\(\)\}>\{ar \? "حاول مرة أخرى" : "Try again"\}/);
-  assert.match(notifications, /error \? <div className="empty-inbox error"/);
+  assert.match(notifications, /load\(controller\.signal\)/);
+  assert.match(notifications, /onRefresh=\{\(\) => void load\(\)\}/);
+  const inbox = await readFile(new URL("../app/ui/NotificationInbox.tsx", import.meta.url), "utf8");
+  assert.match(inbox, /data-error role="alert"/);
+  assert.match(inbox, /error && !items\.length \? <EmptyState/);
   assert.match(support, /api\(\{signal:controller\.signal\}\)/);
   assert.match(support, /async function retry\(\)/);
   assert.match(support, /onClick=\{\(\)=>void retry\(\)\}>\{ar\?"حاول مرة أخرى":"Try again"\}/);
@@ -1196,8 +1198,8 @@ test("keeps notification and authentication text readable without compressing he
   assert.match(readability, /\.trust-panel > p,[\s\S]*?font-size: 10px !important/);
   assert.match(readability, /\.admin-heading, \.orgops-title\) > div > p \{[\s\S]*?font-size: 11px !important/);
   assert.doesNotMatch(navigation, /\.notification-header\) > div > a:first-child/);
-  assert.match(notifications, /PatientHeader/);
-  assert.match(notifications, /className="patient-context-nav"/);
+  assert.match(layout, /<GlobalChrome\s*\/>/);
+  assert.doesNotMatch(notifications, /PatientHeader|patient-context-nav/);
   const patientHeader = await readFile(new URL("../app/components/PatientHeader.tsx", import.meta.url), "utf8");
   assert.match(patientHeader, /aria-label=\{ar \? "التنقل الرئيسي" : "Primary navigation"\}/);
   assert.match(patientHeader, /className="app-locale"/);

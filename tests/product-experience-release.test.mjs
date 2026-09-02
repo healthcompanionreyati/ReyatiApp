@@ -29,7 +29,11 @@ test("final route contracts protect the reported patient provider and audit layo
 });
 
 test("patient journeys use one shared responsive navigation contract", async () => {
-  for (const page of ["app/page.tsx", "app/providers/page.tsx", "app/appointments/page.tsx", "app/wallet/page.tsx", "app/documents/page.tsx", "app/family/page.tsx", "app/notifications/page.tsx"]) {
+  assert.match(await source("app/layout.tsx"), /<GlobalChrome\s*\/>/);
+  for (const page of ["app/page.tsx", "app/providers/page.tsx", "app/wallet/page.tsx", "app/notifications/page.tsx"]) {
+    assert.doesNotMatch(await source(page), /PatientHeader/);
+  }
+  for (const page of ["app/appointments/page.tsx", "app/documents/page.tsx", "app/family/page.tsx"]) {
     assert.match(await source(page), /PatientHeader/);
   }
   const documents = await source("app/documents/page.tsx");
@@ -67,8 +71,8 @@ test("all ten experience areas have explicit route-scoped geometry", async () =>
 test("mobile role workspaces collapse navigation without narrowing their main content", async () => {
   const css = await source("app/product-experience-release.css");
   const dock = await source("app/components/MobileDock.tsx");
-  assert.match(css, /\.provider-shell\.provider-live-shell,[\s\S]*?\.admin-shell\.live-admin-shell,[\s\S]*?\.ops-health-shell[\s\S]*?display: block !important/);
-  assert.match(css, /\.provider-live-shell \.provider-sidebar,[\s\S]*?\.live-admin-shell \.live-admin-sidebar,[\s\S]*?\.ops-health-shell \.ops-health-side[\s\S]*?display: none !important/);
+  assert.match(css, /\.provider-shell\.provider-live-shell,[\s\S]*?\.admin-shell\.live-admin-shell,[\s\S]*?\.ops-health-shell[\s\S]*?display: block/);
+  assert.match(css, /\.provider-live-shell \.provider-sidebar,[\s\S]*?\.live-admin-shell \.live-admin-sidebar,[\s\S]*?\.ops-health-shell \.ops-health-side[\s\S]*?display: none/);
   assert.match(css, /\.mobile-dock[\s\S]*?backdrop-filter: blur/);
   assert.match(dock, /providerRoute = path === "\/provider" \|\| path\.startsWith\("\/provider\/"\)/);
   assert.doesNotMatch(dock, /if \(path\.startsWith\("\/provider"\)\)/);
@@ -76,6 +80,6 @@ test("mobile role workspaces collapse navigation without narrowing their main co
 
 test("fixed admin navigation cannot collapse the production workspace column", async () => {
   const css = await source("app/product-experience-release.css");
-  assert.match(css, /\.live-admin-shell \.admin-main \{[\s\S]*?grid-column: 2;[\s\S]*?margin-inline-start: 0 !important;[\s\S]*?width: 100% !important;/);
-  assert.match(css, /@media \(max-width: 1000px\) \{[\s\S]*?\.admin-shell\.live-admin-shell \{[\s\S]*?display: block !important;[\s\S]*?\.live-admin-shell \.admin-main \{[\s\S]*?grid-column: auto;/);
+  assert.match(css, /\.live-admin-shell \.admin-main \{[\s\S]*?grid-column: 2;[\s\S]*?margin-inline-start: 0;[\s\S]*?width: 100%;/);
+  assert.match(css, /@media \(max-width: 1000px\) \{[\s\S]*?\.admin-shell\.live-admin-shell \{[\s\S]*?display: block;[\s\S]*?\.live-admin-shell \.admin-main \{[\s\S]*?grid-column: auto;/);
 });

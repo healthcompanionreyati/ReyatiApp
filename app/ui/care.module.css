@@ -1,0 +1,24 @@
+.searchPanel { display: block; width: 100%; margin-block-end: var(--qv-space-6); padding: var(--qv-space-6); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-lg); background: var(--qv-surface); }
+.searchForm { display: flex; align-items: center; gap: var(--qv-space-4); }
+.searchField { display: flex; flex: 1; min-width: 0; align-items: center; gap: var(--qv-space-3); margin: 0; }
+.searchField > svg { width: 20px; height: 20px; flex: 0 0 20px; color: var(--qv-primary); }
+.searchField > input { width: 100%; min-width: 0; }
+.catalogueSummary { display: flex; flex-wrap: wrap; gap: var(--qv-space-4); margin-block-start: var(--qv-space-4); color: var(--qv-text-soft); font-size: var(--qv-font-xs); }
+.catalogueSummary b { margin-inline-end: var(--qv-space-1); font-weight: 700; }
+.trust { display: block; width: 100%; min-width: 0; padding: var(--qv-space-6); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-lg); background: var(--qv-surface); }
+.trust > svg { width: 24px; height: 24px; color: var(--qv-primary); }
+.trust h2 { margin-block: var(--qv-space-4) var(--qv-space-3); font-size: var(--qv-heading-3); font-weight: 600; }
+.trust p { margin: 0; }
+.trust ul { list-style: none; margin: var(--qv-space-4) 0 0; padding: 0; }
+.trust li { display: flex; align-items: flex-start; gap: var(--qv-space-3); padding-block: var(--qv-space-4); border-block-start: 1px solid var(--qv-border); }
+.trust li > svg { flex: 0 0 18px; width: 18px; height: 18px; margin-block-start: 2px; color: var(--qv-primary); }
+.trust li::before { content: none; }
+.trust li b, .trust li small { display: block; }
+.trust li small { margin-block-start: var(--qv-space-1); }
+.records { width: 100%; border: 1px solid var(--qv-border); border-radius: var(--qv-radius-lg); background: var(--qv-surface); overflow: hidden; }
+.recordToolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--qv-space-4); padding: var(--qv-space-6); border-block-end: 1px solid var(--qv-border); }
+.recordToolbar h2 { margin: 0 0 var(--qv-space-2); font-weight: 600; }
+.recordToolbar p { margin: 0; }
+.recordToolbar .searchField { flex: 0 1 20rem; }
+.recordList { display: grid; gap: 0; }
+@media (max-width: 40rem) { .searchPanel, .recordToolbar { padding: var(--qv-space-4); } .searchForm { align-items: stretch; flex-direction: column; } .recordToolbar .searchField { flex-basis: 100%; } }

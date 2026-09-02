@@ -1,37 +1,42 @@
 /* The public design contract. Literal design values belong here, not in pages. */
 :root {
-  --qv-bg: #f4f7f8;
+  /* Qivaya Brand Guidelines v1, slides 28–30: approved identity colours. */
+  --qv-brand-cyan: #009bb6;
+  --qv-brand-amber: #fbad3b;
+  --qv-brand-ink: #133b45;
+  --qv-brand-mist: #bac9d3;
+  --qv-bg: #f7f9fa;
   --qv-bg-raised: #eaf1f3;
   --qv-surface: #ffffff;
-  --qv-surface-soft: #f6f9fa;
+  --qv-surface-soft: #f7f9fa;
   --qv-surface-strong: #e3eef0;
-  --qv-text: #13343e;
+  --qv-text: #133b45;
   --qv-text-soft: #4b6570;
   --qv-text-faint: #59717a;
   --qv-border: #d5e1e5;
   --qv-border-strong: #a6bbc4;
-  --qv-primary: #007c91;
+  --qv-primary: #007a8f;
   --qv-primary-hover: #006478;
   --qv-on-primary: #ffffff;
   --qv-primary-soft: #e0f2f5;
-  --qv-success: #116b57;
+  --qv-success: #147a67;
   --qv-success-soft: #e1f3ec;
-  --qv-warning: #80520c;
+  --qv-warning: #9a641a;
   --qv-warning-soft: #fff1d7;
-  --qv-danger: #b32843;
+  --qv-danger: #c8445a;
   --qv-danger-soft: #fce8ed;
-  --qv-accent: #ffb03b;
-  --qv-inverse-surface: #103944;
+  --qv-accent: #fbad3b;
+  --qv-inverse-surface: #133b45;
   --qv-inverse-raised: #204b56;
   --qv-inverse-text: #f4fbfc;
   --qv-inverse-muted: #c4dce2;
   --qv-overlay: rgb(5 24 32 / .65);
-  --qv-shadow-sm: 0 2px 8px rgb(13 48 59 / .05);
-  --qv-shadow-md: 0 12px 30px rgb(13 48 59 / .08);
+  --qv-shadow-sm: 0 1px 2px rgb(19 59 69 / .04);
+  --qv-shadow-md: 0 4px 16px rgb(19 59 69 / .06);
   --qv-shadow-lg: 0 24px 64px rgb(5 24 32 / .2);
-  --qv-radius-sm: .625rem;
-  --qv-radius-md: 1rem;
-  --qv-radius-lg: 1.5rem;
+  --qv-radius-sm: .5rem;
+  --qv-radius-md: .75rem;
+  --qv-radius-lg: 1rem;
   --qv-space-1: .25rem;
   --qv-space-2: .5rem;
   --qv-space-3: .75rem;
@@ -39,8 +44,12 @@
   --qv-space-5: 1.25rem;
   --qv-space-6: 1.5rem;
   --qv-space-8: 2rem;
+  --qv-space-12: 3rem;
+  --qv-space-20: 5rem;
   --qv-page-gutter: clamp(1rem, 3vw, 2.5rem);
-  --qv-content: 82rem;
+  --qv-content: 78rem;
+  --qv-reading: 68ch;
+  --qv-aside: 18rem;
   --qv-sidebar-width: 17rem;
   --qv-header-height: 4.5rem;
   --qv-dock-height: 4.5rem;
@@ -51,8 +60,8 @@
   --qv-font-sm: .875rem;
   --qv-font-md: 1rem;
   --qv-font-lg: 1.125rem;
-  --qv-heading-1: clamp(1.875rem, 3.2vw, 2.75rem);
-  --qv-heading-2: clamp(1.25rem, 2vw, 1.625rem);
+  --qv-heading-1: clamp(1.75rem, 3vw, 2.5rem);
+  --qv-heading-2: clamp(1.25rem, 2vw, 1.5rem);
   --qv-heading-3: 1.125rem;
   --qv-z-header: 30;
   --qv-z-dock: 40;
@@ -61,11 +70,11 @@
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --qv-bg: #0a1b22;
-  --qv-bg-raised: #102832;
-  --qv-surface: #142e38;
-  --qv-surface-soft: #183640;
-  --qv-surface-strong: #234551;
+  --qv-bg: #0b2931;
+  --qv-bg-raised: #10343e;
+  --qv-surface: #133b45;
+  --qv-surface-soft: #17414b;
+  --qv-surface-strong: #204b56;
   --qv-text: #edf6f8;
   --qv-text-soft: #bfced4;
   --qv-text-faint: #a5bcc5;
@@ -81,8 +90,8 @@
   --qv-warning-soft: #443721;
   --qv-danger: #ffa9ba;
   --qv-danger-soft: #462734;
-  --qv-shadow-sm: 0 2px 8px rgb(0 0 0 / .15);
-  --qv-shadow-md: 0 12px 30px rgb(0 0 0 / .2);
+  --qv-shadow-sm: 0 1px 2px rgb(0 0 0 / .1);
+  --qv-shadow-md: 0 4px 16px rgb(0 0 0 / .12);
   color-scheme: dark;
 }
 /* Compatibility aliases share the same theme; no separate page palettes. */

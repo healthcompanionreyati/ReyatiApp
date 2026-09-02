@@ -1,0 +1,33 @@
+# Qivaya brand-led workspace batch — 2026-09-02
+
+## Problem and direction
+
+The user's Notifications screenshot showed an oversized decorative hero, a heavy privacy panel and a narrow, floating inbox. The existing responsive repair did not meet the requested clean, professional brand direction. This batch is a component redesign, not another global override stylesheet.
+
+Read all 53 slides of the supplied brand guide from the retained workspace PPTX; visually inspected the palette, spacing and light/dark UI examples (28, 34, 41, 42). Applied the exact core palette, accessible action Cyan, Sora/Manrope, 8-point spacing, quieter shadows and compact working surfaces. Approved logo files were preserved.
+
+## Implemented scope
+
+- Global shell: underlined active navigation, consistent stroke icons, compact theme/locale/account controls, Ink role sidebar, mobile dock and RTL active indicator.
+- Shared `Workspace`, `PageHeading`, `Action`, `ActionLink`, `EmptyState`, `InlineNote` and `Icon` components. Tokens are the single owner of shared palette/type/spacing values.
+- Notifications: full-width responsive inbox, honest loading/error/unread/empty states, explicit keyboard-readable actions, privacy explanation in expandable details, contextual links. Controller still uses the same owned GET/POST API; stale filter reads abort, unread items disappear when read, and mark-all clears the unread pagination cursor.
+- Home: compact personal workspace heading, balanced priority/quick-access areas, functional icons, quieter hub cards, plain privacy language and retained emergency guidance.
+- Find care: compact search-led heading, real catalogue counts, no hardcoded city search decoration, readable trust information and existing booking flow preserved.
+- Health records: shared heading/actions, bounded search toolbar, clear record states and compact privacy context; existing record detail modal/data unchanged.
+- Shared provider/admin legacy heading adapters now use the same unboxed hierarchy. Their full route content is not claimed as newly migrated.
+
+No API authorization, credentials, production configuration, database schema, provider identity, clinical data, payments or document operations changed. No fake patient/provider/business records were added to the application. Local-only component fixtures are excluded from deployment.
+
+## Verification before publishing
+
+- 58 existing shared-UI, dense-accessibility and scheduling checks passed.
+- 43 checks in the expanded shared UI/brand/inbox/preferences batch passed, including eight new actual React-render and callback/contract tests. Overlapping checks are not counted twice as additional coverage.
+- Six updated legacy product-experience contracts and two affected notification ownership/recovery tests passed. Old tests requiring page-owned navigation were updated to root-shell ownership; source contracts are not visual evidence.
+- TypeScript and targeted ESLint passed.
+- Local actual-component SSR visual preview: Notifications at 1440×1000 and 390×844; mobile Arabic/dark populated layout sample; Home, Find care and Health records at 1079×900. This preview uses the actual components and stylesheet cascade but does not execute authenticated API workflows, so it is layout evidence only.
+
+Hosted build and live staging acceptance are pending. No production release is authorized by these results.
+
+## Still open
+
+Remaining route component migration; full populated/empty/error/denied state matrix; physical phones/tablets; zoom and human screen-reader/Arabic review; the user's visual acceptance. The existing 334-route compatibility layer is not a claim that all 334 screens are polished.

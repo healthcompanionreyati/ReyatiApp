@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Icon from "@/app/ui/Icon";
 
 type Theme = "light" | "dark";
 
@@ -55,7 +56,7 @@ export default function ThemeController() {
     aria-label={theme === "dark" ? "Use light theme" : "Use dark theme"}
     title={theme === "dark" ? "Use light theme" : "Use dark theme"}
   >
-    <span aria-hidden="true">{theme === "dark" ? "☀" : "◐"}</span>
+    <Icon name={theme === "dark" ? "sun" : "moon"} />
     <b>{theme === "dark" ? "Light" : "Dark"}</b>
   </button>;
 }

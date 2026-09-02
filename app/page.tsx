@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import PatientHeader from "@/app/components/PatientHeader";
+import { Workspace, PageHeading, ActionLink } from "@/app/ui/Workspace";
+import Icon from "@/app/ui/Icon";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
 
 type User = { displayName: string; email: string; status: string };
@@ -86,7 +87,7 @@ function formatVisit(value: string, lang: "en" | "ar") {
 }
 
 export default function Home() {
-  const [lang, setLang] = useReyatiLocale();
+  const [lang] = useReyatiLocale();
   const ar = lang === "ar";
   const [user, setUser] = useState<User | null>(null);
   const [appointments, setAppointments] = useState<Appointment[]>([]);
@@ -132,7 +133,6 @@ export default function Home() {
     return serviceGroups.map((group) => ({ ...group, services: group.services.filter((service) => `${service.en} ${service.ar} ${service.descriptionEn} ${service.descriptionAr}`.toLocaleLowerCase().includes(query)) })).filter((group) => group.services.length);
   }, [lang, serviceQuery]);
 
-  const displayName = user?.displayName || (ar ? "عضو كيفايا" : "Qivaya member");
 
   const greetingName = user?.displayName?.trim();
   const greeting = !greetingName || greetingName.includes("@") || greetingName.length > 40
@@ -140,27 +140,16 @@ export default function Home() {
     : (ar ? `مرحباً، ${greetingName}` : `Welcome, ${greetingName}`);
 
   return <main id="main-content" className={`home-experience${ar ? " arabic" : ""}`} dir={ar ? "rtl" : "ltr"}>
-    <PatientHeader ar={ar} displayName={displayName} onLocaleChange={() => setLang(ar ? "en" : "ar")} active="home" />
-
-    <section className="home-hero-v2">
-      <div className="home-hero-copy">
-        <p className="home-kicker">{ar ? "رعاية مترابطة بذكاء" : "CARE, INTELLIGENTLY CONNECTED"}</p>
-        <h1>{loading ? (ar ? "مرحباً بك في كيفايا" : "Welcome to Qivaya") : greeting}</h1>
-        <p className="home-lead">{ar ? "رعايتك ومواعيدك وسجلاتك في مساحة آمنة وواضحة، مصممة لتساعدك على معرفة الخطوة التالية." : "Your care, appointments, and records in one secure, clear workspace—designed to make the next step easy to understand."}</p>
-        <div className="home-primary-actions">
-          <a className="home-button primary" href="/providers">{ar ? "ابحث عن رعاية" : "Find care"}</a>
-          <a className="home-button secondary" href="/navigator">{ar ? "ابدأ بموجّه الرعاية" : "Start with Care Navigator"}</a>
-        </div>
-        <p className="home-emergency"><span aria-hidden="true">999</span>{ar ? "لحالة طارئة تهدد الحياة في قطر، اتصل على 999 فوراً." : "For a life-threatening emergency in Qatar, call 999 immediately."}</p>
-      </div>
-      <div className="home-hero-visual" aria-hidden="true">
-        <img src="/brand/care-conversation.webp" alt="" width="960" height="640" decoding="async" fetchPriority="high" />
-        <span className="home-weave cyan" /><span className="home-weave white" /><span className="home-weave sand" />
-      </div>
-    </section>
+    <Workspace>
+      <PageHeading eyebrow={ar ? "رعايتك، مترابطة" : "Your care, connected"}
+        title={loading ? (ar ? "مرحباً بك في كيفايا" : "Welcome to Qivaya") : greeting}
+        description={ar ? "مواعيدك وسجلاتك وخطوتك التالية، في مكان واحد." : "Your appointments, health records, and next steps. All together."}
+        actions={<><ActionLink variant="primary" href="/providers" icon="search">{ar ? "ابحث عن رعاية" : "Find care"}</ActionLink><ActionLink href="/navigator">{ar ? "موجّه الرعاية" : "Care navigator"}</ActionLink></>} />
+    </Workspace>
 
     <section className="home-dashboard" aria-label={ar ? "مساحة الرعاية" : "Care workspace"}>
       {error && <div className="home-alert" role="alert"><span>{error}</span><button type="button" onClick={() => void loadWorkspace()}>{ar ? "حاول مرة أخرى" : "Try again"}</button></div>}
+      <p className="home-emergency"><span aria-hidden="true">999</span>{ar ? "لحالة طارئة تهدد الحياة في قطر، اتصل على 999 فوراً." : "For a life-threatening emergency in Qatar, call 999 immediately."}</p>
 
       <section className="home-priority-grid">
         <article className="home-appointment-card">
@@ -174,10 +163,10 @@ export default function Home() {
         <aside className="home-quick-panel">
           <div className="home-section-title"><div><span>{ar ? "الوصول السريع" : "QUICK ACCESS"}</span><h2>{ar ? "ما الذي تحتاجه؟" : "What do you need?"}</h2></div></div>
           <div className="home-quick-links">
-            <a href="/appointments"><span>AP</span><div><b>{ar ? "إدارة المواعيد" : "Manage appointments"}</b><small>{ar ? "الحجز والمراجعة والإلغاء" : "Book, review, or cancel"}</small></div></a>
-            <a href="/wallet"><span>HR</span><div><b>{ar ? "فتح السجلات الصحية" : "Open health records"}</b><small>{ar ? "الزيارات والنتائج النهائية" : "Visits and final results"}</small></div></a>
-            <a href="/notifications"><span>UP</span><div><b>{ar ? "عرض التحديثات" : "View updates"}</b><small>{ar ? "إشعارات آمنة ومملوكة للحساب" : "Secure account-owned notices"}</small></div></a>
-            <a href="/support"><span>SU</span><div><b>{ar ? "الحصول على الدعم" : "Get support"}</b><small>{ar ? "أنشئ طلباً وتابعه" : "Create and track a request"}</small></div></a>
+            <a href="/appointments"><span><Icon name="calendar" /></span><div><b>{ar ? "إدارة المواعيد" : "Manage appointments"}</b><small>{ar ? "الحجز والمراجعة والإلغاء" : "Book, review, or cancel"}</small></div></a>
+            <a href="/wallet"><span><Icon name="records" /></span><div><b>{ar ? "فتح السجلات الصحية" : "Open health records"}</b><small>{ar ? "الزيارات والنتائج النهائية" : "Visits and final results"}</small></div></a>
+            <a href="/notifications"><span><Icon name="bell" /></span><div><b>{ar ? "عرض التحديثات" : "View updates"}</b><small>{ar ? "إشعارات آمنة ومملوكة للحساب" : "Secure account-owned notices"}</small></div></a>
+            <a href="/support"><span><Icon name="help" /></span><div><b>{ar ? "الحصول على الدعم" : "Get support"}</b><small>{ar ? "أنشئ طلباً وتابعه" : "Create and track a request"}</small></div></a>
           </div>
         </aside>
       </section>
@@ -204,9 +193,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-trust-strip"><span aria-hidden="true">i</span><div><b>{ar ? "بيانات حقيقية فقط" : "Only real account activity"}</b><p>{ar ? "لا تخترع كيفايا معلومات لهذه الصفحة. تبقى الحالات الفارغة فارغة حتى تنشئ نشاطاً عبر مسارات كيفايا الآمنة." : "Qivaya does not invent information for this page. Empty states remain empty until activity is created through secure Qivaya workflows."}</p></div><a href="/privacy-rights">{ar ? "الخصوصية" : "Privacy"}</a></section>
+      <section className="home-trust-strip"><Icon name="shield" /><div><b>{ar ? "أنت تتحكم في وصول الآخرين إلى رعايتك" : "Your care. Your permissions."}</b><p>{ar ? "راجع من يمكنه الوصول إلى معلوماتك وأدر موافقاتك في أي وقت." : "Review who can access your information and manage your permissions."}</p></div><a href="/privacy-rights">{ar ? "الخصوصية" : "Privacy"}</a></section>
     </section>
 
-    <footer className="home-footer-v2"><div><img src="/brand/qivaya-logo-primary.png" alt="Qivaya" /><p>{ar ? "رعاية مترابطة بذكاء." : "Care, intelligently connected."}</p></div><nav aria-label={ar ? "روابط التذييل" : "Footer links"}><a href="/support">{ar ? "الدعم" : "Support"}</a><a href="/privacy-rights">{ar ? "الخصوصية" : "Privacy"}</a><a href="/settings/accessibility">{ar ? "إمكانية الوصول" : "Accessibility"}</a><a href="/service-status">{ar ? "حالة الخدمات" : "Service status"}</a></nav><small>{ar ? "مساحة مريض موثقة" : "Authenticated patient workspace"}</small></footer>
+    <footer className="home-footer-v2"><div><img src="/brand/qivaya-logo-primary.png" alt="Qivaya" /><p>{ar ? "رعاية مترابطة بذكاء." : "A clearer way through care."}</p></div><nav aria-label={ar ? "روابط التذييل" : "Footer links"}><a href="/support">{ar ? "الدعم" : "Support"}</a><a href="/privacy-rights">{ar ? "الخصوصية" : "Privacy"}</a><a href="/settings/accessibility">{ar ? "إمكانية الوصول" : "Accessibility"}</a><a href="/service-status">{ar ? "حالة الخدمات" : "Service status"}</a></nav><small>{ar ? "مساحة مريض موثقة" : "Authenticated patient workspace"}</small></footer>
   </main>;
 }
