@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
+import { getBuildRelease } from "./lib/release-identity.mjs";
 
 const nextConfig: NextConfig = {
+  // This value is public build metadata only. Never spread process.env here.
+  env: { QIVAYA_BUILD_RELEASE: getBuildRelease(process.env) },
   async headers() {
     return [
       {

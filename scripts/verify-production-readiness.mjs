@@ -125,6 +125,18 @@ async function validateResponse({ baseUrl, check, expectedRelease, response, res
     if (payload?.status !== "ok" || requiredChecks.some((name) => payload?.checks?.[name] !== "ok")) {
       return { ...base, ok: false, reason: "health_degraded", release: releaseMatches(payload?.release, payload?.release) ? payload.release : null };
     }
+    // Remain compatible with historical production payloads, but never certify
+    // an explicitly non-production environment or ignore new readiness fields.
+    if (payload.environment !== undefined && payload.environment !== "production") {
+      return { ...base, ok: false, reason: "health_environment_not_production" };
+    }
+    if ((payload.pilotReadiness !== undefined && (payload.pilotReadiness?.status !== "ready" ||
+        payload.pilotReadiness?.requiredForHealth !== true ||
+        !Array.isArray(payload.pilotReadiness?.blockers) || payload.pilotReadiness.blockers.length !== 0)) ||
+        (payload.operational !== undefined && payload.operational?.status !== "ok") ||
+        ["configuration", "release"].some(name => payload.checks[name] !== undefined && payload.checks[name] !== "ok")) {
+      return { ...base, ok: false, reason: "health_degraded" };
+    }
     if (!releaseMatches(payload.release, payload.release)) {
       return { ...base, ok: false, reason: "release_missing", release: null };
     }

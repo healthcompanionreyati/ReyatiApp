@@ -32,7 +32,9 @@ This file is the persistent source of truth for implementation work. Every batch
 
 ## Active batch
 
-Closed — no active implementation batch. QV-DEP-02 and QV-DEP-03 are complete; QV-STG-11 is the next unblocked task. QV-STG-01 human visual/assistive-technology and vendor-scanner acceptance remain open below; production is unchanged.
+**IN PROGRESS — QV-STG-11: environment-aware health and release reporting.** Separate staging operational health from missing pilot fixtures, retain production readiness requirements and identity guards, stamp full source versions on CLI builds, then validate and release only to protected staging. QV-STG-01 human visual/assistive-technology and vendor-scanner acceptance remain open; production is unchanged.
+
+**Local acceptance — 2026-09-02:** QV-STG-11 passes 37 grouped checks, all 1,270 tests, lint, and both builds (Next includes TypeScript/373 pages). Protected deployment and full hosted source verification remain pending. [Evidence](evidence/staging-health-release-2026-09-02.md).
 
 **Latest hosted batch — 2026-09-02:** [protected staging](https://qivaya-staging-preview.vercel.app) is READY at source `77a342b`, deployment `dpl_9YC7BHDF6AVrfX2XTSCNczA79QQp`. QV-DEP-02 patches the actual vulnerable loops across all 20 parser copies, with exact-file hash verification and install/build enforcement. A fresh install, **1,257 tests**, lint and both builds passed; hosted install and build verified the patch again. SSO protection, public-page responses and signed-out 401 denials passed on both the immutable URL and canonical alias. Database/application checks are OK; the existing health endpoint still returns 503 for production-pilot thresholds absent from minimal staging. The two npm warnings remain visible while QV-DEP-04 awaits an upstream fix. Production, GitHub and document side-effect gates are unchanged. [Evidence](evidence/image-parser-mitigation-2026-09-02.md).
 
@@ -166,7 +168,7 @@ Vercel's CLI created an existing **staging-project automation bypass credential*
 
 ## Next unblocked implementation queue
 
-- [ ] **NEXT — QV-STG-11: environment-aware health and release reporting** — separate operational database/application health from production-pilot catalogue readiness, preserving truthful launch blockers and exact staging identity checks. Report the real deployment source on CLI releases without copying production fixtures or relaxing activation guards. Verify as one focused staging batch before any production proposal.
+- [ ] **IN PROGRESS — QV-STG-11: environment-aware health and release reporting** — acceptance tracked in the active batch above; no production proposal or fixture copy.
 
 - [ ] **BLOCKED — QV-DEP-04: upstream image-parser replacement** — no fixed upstream release is available. The suggested Vinext beta bundles `image-size@2.0.2` rather than removing its implementation. Keep the QV-DEP-02 mitigation and visible advisories until an actual corrected parser/framework release passes the bounded regressions and both builds.
 
