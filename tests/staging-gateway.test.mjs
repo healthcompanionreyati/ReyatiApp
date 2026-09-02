@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { runInNewContext } from "node:vm";
 import { build } from "esbuild";
-import { Miniflare, Log, LogLevel } from "miniflare";
+import { Miniflare, Log, LogLevel, convertV4MiniflareOptions } from "miniflare";
 import { drizzle } from "drizzle-orm/d1";
 import { sql } from "drizzle-orm";
 import ts from "typescript";
@@ -23,10 +23,12 @@ let Gateway;
 let workerScript;
 
 function runtime(overrides = {}) {
-  return new Miniflare({ script: workerScript, modules: true,
+  // Miniflare 5 retains the official converter for this single-worker fixture.
+  // Keep all bindings synthetic and persistence disabled across the conversion.
+  return new Miniflare(convertV4MiniflareOptions({ script: workerScript, modules: true,
     compatibilityDate: config.compatibility_date, compatibilityFlags: config.compatibility_flags,
     bindings: { ...config.vars, QIVAYA_STAGING_D1_TOKEN: token, ...overrides },
-    d1Databases: { DB: "local-synthetic-gateway" }, d1Persist: false, log: new Log(LogLevel.NONE) });
+    d1Databases: { DB: "local-synthetic-gateway" }, d1Persist: false, log: new Log(LogLevel.NONE) }));
 }
 
 function load(name, overrides = {}) {
