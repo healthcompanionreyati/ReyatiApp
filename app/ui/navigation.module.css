@@ -38,7 +38,7 @@
 .navigation summary { cursor: pointer; padding: var(--qv-space-3) 0; font-size: var(--qv-font-sm); font-weight: 700; line-height: 1.5; color: var(--qv-text); }
 .navigation details { border-block-start: 1px solid var(--qv-border); }
 .switcher { display: block; margin-block: var(--qv-space-5); font-size: var(--qv-font-sm); font-weight: 700; color: var(--qv-primary); }
-.sidebar > small { color: var(--qv-text-soft); font-size: var(--qv-font-xs); line-height: 1.5; }
+.sidebar > small { color: var(--qv-inverse-muted); font-size: var(--qv-font-xs); line-height: 1.5; }
 .dock { display: none; }
 .menuLayer { justify-content: flex-start; }
 .menu { width: min(25rem, 100%); height: 100%; margin: 0; overflow: auto; padding: var(--qv-space-5); background: var(--qv-surface); color: var(--qv-text); border: 0; border-radius: 0; }

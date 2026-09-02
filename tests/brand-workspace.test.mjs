@@ -33,6 +33,9 @@ test("Qivaya palette and typography follow the supplied guide rather than legacy
   for (const [name, hex] of [["brand-cyan", "009bb6"], ["brand-amber", "fbad3b"], ["brand-ink", "133b45"], ["brand-mist", "bac9d3"], ["bg", "f7f9fa"]]) assert.match(tokens, new RegExp(`--qv-${name}: #${hex}`, "i"));
   assert.match(tokens, /--qv-font-heading:.*Sora/);
   assert.match(tokens, /--qv-font-body:.*Manrope/);
+  const sidebarNotes = [...read("app/ui/navigation.module.css").matchAll(/\.sidebar > small\s*\{([^}]+)\}/g)];
+  assert.ok(sidebarNotes.length);
+  for (const [, declarations] of sidebarNotes) assert.match(declarations, /color: var\(--qv-inverse-muted\)/);
   for (const file of ["workspace.module.css", "inbox.module.css", "care.module.css"]) assert.doesNotMatch(read(`app/ui/${file}`), /#[\da-f]{3,8}\b|!important/i);
 });
 
