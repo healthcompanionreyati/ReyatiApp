@@ -1,6 +1,6 @@
 /* Scoped product primitives; no dependencies on legacy page class names. */
 .workspace { width: 100%; max-width: var(--qv-content); margin-inline: auto; padding: var(--qv-space-12) var(--qv-page-gutter); --qv-local-text: var(--qv-text); --qv-local-muted: var(--qv-text-soft); }
-.pageHeading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--qv-space-6); width: 100%; margin-block-end: var(--qv-space-8); }
+.pageHeading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--qv-space-6); width: 100%; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; margin-block-end: var(--qv-space-8); }
 .pageHeading > div:first-child { flex: 1 1 24rem; min-width: 0; }
 .pageHeading > div { margin: 0; padding: 0; width: auto; max-width: none; border: 0; border-radius: 0; background: transparent; box-shadow: none; text-align: start; }
 .workspace > .pageHeading:last-child { margin-block-end: 0; }

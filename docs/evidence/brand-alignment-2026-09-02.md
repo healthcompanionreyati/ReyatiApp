@@ -30,4 +30,6 @@ First hosted build: READY, `dd81580`, `dpl_3E37aAmEttPwrJTpkSGehpsFLZgJ`; Next c
 
 ## Still open
 
+Follow-up on September 3: hydrated Find care at 1079px now has compact labeled filters and a readable provider identity/price card. At 390px, long identity text wraps, details reflow below it, and document scroll width stays within the viewport. The existing profile dialog opens, closes and restores focus to its trigger without a booking mutation. A final shared-heading reset removes inherited mobile padding so heading and content edges align. Sidebar footer text explicitly retains inverse contrast. Health records at 1079px, the admin shell at 1440/390px and its mobile navigation, and the provider setup-required state at 768px were visually reviewed; this is not populated provider-journey acceptance.
+
 Remaining route component migration; full populated/empty/error/denied state matrix; physical phones/tablets; zoom and human screen-reader/Arabic review; the user's visual acceptance. The existing 334-route compatibility layer is not a claim that all 334 screens are polished.

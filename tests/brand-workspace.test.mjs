@@ -138,4 +138,5 @@ test("care filters and provider cards own their hydrated layout without legacy r
   assert.match(page, /onClick=\{\(\) => openProvider\(provider\)\}/);
   assert.match(read("app/ui/care.module.css"), /@container \(max-width: 44rem\)/);
   assert.match(read("app/ui/workspace.module.css"), /\.pageHeading > div \{ margin: 0; padding: 0/);
+  assert.match(read("app/ui/workspace.module.css"), /\.pageHeading \{[^}]*padding: 0; border: 0;/);
 });
