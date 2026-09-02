@@ -55,4 +55,7 @@
   .accountIcon { display: block; }
   .header .actions a { min-width: var(--qv-control); }
 }
-@media (max-width: 22.5rem) { .brand img { width: 4rem; } }
+@media (max-width: 22.5rem) {
+  .brand img { width: 3rem; }
+  .header { gap: var(--qv-space-1); padding-inline: var(--qv-space-2); }
+}

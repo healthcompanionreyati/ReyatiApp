@@ -1,7 +1,7 @@
 /* Shared UI owns these contracts. Legacy sheets live in @layer legacy;
    no specificity escalation or page-specific !important patches are needed. */
 html { background: var(--qv-bg); scroll-padding-block: calc(var(--qv-header-height) + var(--qv-space-4)); }
-body[data-global-ui] { margin: 0; padding: 0; min-width: 320px; background: var(--qv-bg); color: var(--qv-text); font-family: var(--qv-font-body); font-size: var(--qv-font-md); line-height: 1.55; }
+body[data-global-ui] { margin: 0; padding: 0; min-width: 0; background: var(--qv-bg); color: var(--qv-text); font-family: var(--qv-font-body); font-size: var(--qv-font-md); line-height: 1.55; }
 body[data-global-ui] :where(button, input, select, textarea) { font-family: inherit; font-size: var(--qv-font-sm); }
 body[data-global-ui] :where(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid var(--qv-primary); outline-offset: 3px; }
 :where(body[data-global-ui] nav, body[data-global-ui] nav a) { height: auto; }
@@ -40,7 +40,7 @@ body[data-global-ui] .qivaya-theme-toggle :is(b, span) { width: auto; height: au
 body[data-global-ui] main [data-ui-toolbar] { position: relative; inset: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--qv-space-4); width: 100%; height: auto; min-height: 0; padding: var(--qv-space-4) var(--qv-page-gutter); z-index: auto; }
 body[data-global-ui] main [data-ui-toolbar] > div { display: flex; flex-wrap: wrap; align-items: center; min-width: 0; gap: var(--qv-space-3); }
 body[data-global-ui] main [data-ui-toolbar] button { display: inline-flex; align-items: center; justify-content: center; }
-body[data-global-ui] main [data-ui-locale] { display: none; }
+body[data-global-ui] main [data-ui-toolbar] [data-ui-locale] { display: none; }
 
 /* Native dialogs use the browser top layer, above all header/dock stacking. */
 body[data-global-ui] dialog.qv-modal-layer { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: var(--qv-space-4); border: 0; background: transparent; color: var(--qv-text); overflow: auto; overscroll-behavior: contain; }
