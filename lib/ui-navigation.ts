@@ -38,3 +38,17 @@ export function navigationFor(workspace: Workspace) {
 export function isActiveRoute(path: string, href: string) {
   return path === href || !["/", "/provider", "/admin", "/partner"].includes(href) && path.startsWith(`${href}/`);
 }
+
+// Compact labels belong to navigation configuration, not individual screens.
+// Full names remain the accessible name and the label in the workspace menu.
+const dockLabels: Record<string, { en: string; ar: string }> = {
+  "/appointments": { en: "Visits", ar: "المواعيد" },
+  "/wallet": { en: "Records", ar: "السجلات" },
+  "/provider": { en: "Visits", ar: "المواعيد" },
+  "/admin/organizations": { en: "Orgs", ar: "المؤسسات" },
+  "/admin/verification": { en: "Verify", ar: "التحقق" },
+  "/admin/cases": { en: "Support", ar: "الدعم" },
+};
+export function dockLabel(item: NavItem, locale: "en" | "ar") {
+  return (dockLabels[item.href] || item)[locale];
+}

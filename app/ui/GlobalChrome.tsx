@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
 import ThemeController from "@/app/components/ThemeController";
-import { navigationFor, workspaceFor, workspaceLabels, isActiveRoute, type Workspace, type NavItem } from "@/lib/ui-navigation";
+import { navigationFor, workspaceFor, workspaceLabels, isActiveRoute, dockLabel, type Workspace, type NavItem } from "@/lib/ui-navigation";
 import ModalLayer from "./ModalLayer";
 import styles from "./navigation.module.css";
 
@@ -55,12 +55,12 @@ export default function GlobalChrome() {
       <div className={styles.actions}>
         <ThemeController />
         <button type="button" onClick={() => setLocale(ar ? "en" : "ar")} lang={ar ? "en" : "ar"}>{ar ? "English" : "العربية"}</button>
-        <a href="/auth" title={identity || undefined} aria-label={ar ? "فتح الحساب" : "Open account"}>{ar ? "الحساب" : "Account"}</a>
+        <a href="/auth" title={identity || undefined} aria-label={ar ? "فتح الحساب" : "Open account"}><span className={styles.accountLabel}>{ar ? "الحساب" : "Account"}</span><svg className={styles.accountIcon} aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="8" r="4" /><path d="M4 21v-2a8 8 0 0 1 16 0v2" /></svg></a>
       </div>
     </header>
     {workspace !== "patient" && <aside className={styles.sidebar} data-global-chrome><Navigation workspace={workspace} ar={ar} path={path} /><a href="/auth" className={styles.switcher}>{ar ? "تبديل مساحة العمل" : "Switch workspace"} →</a><small>{ar ? "الوصول خاضع للصلاحيات" : "Access is checked for every request"}</small></aside>}
     <nav className={styles.dock} data-global-chrome aria-label={ar ? "التنقل السريع" : "Quick navigation"}>
-      {navigation.primary.slice(0, 4).map(item => <a key={item.href} href={item.href} aria-current={isActiveRoute(path, item.href) ? "page" : undefined}><span aria-hidden="true">{item.icon}</span><b>{ar ? item.ar : item.en}</b></a>)}
+      {navigation.primary.slice(0, 4).map(item => <a key={item.href} href={item.href} aria-label={ar ? item.ar : item.en} aria-current={isActiveRoute(path, item.href) ? "page" : undefined}><span aria-hidden="true">{item.icon}</span><b>{dockLabel(item, ar ? "ar" : "en")}</b></a>)}
       <button type="button" onClick={() => setMenuOpen(true)} aria-expanded={menuOpen} aria-controls="qv-workspace-menu"><span aria-hidden="true">☰</span><b>{ar ? "المزيد" : "More"}</b></button>
     </nav>
     {menuOpen && <ModalLayer className={styles.menuLayer} aria-label={title}><section id="qv-workspace-menu" className={styles.menu}>

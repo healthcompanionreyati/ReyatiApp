@@ -26,6 +26,19 @@ test("workspace classification never treats the patient directory as a provider 
   for (const route of ["/auth", "/sign-in", "/sign-in/factor-one", "/sign-up", "/demo"]) assert.equal(navigation.workspaceFor(route), null);
 });
 
+test("mobile navigation has compact labels without replacing full accessible names", () => {
+  for (const role of ["patient", "provider", "admin", "partner"]) {
+    for (const item of navigation.navigationFor(role).primary.slice(0, 4)) {
+      const label = navigation.dockLabel(item, "en");
+      assert.ok(label.length <= 10, `${role}: ${label} is too long for a mobile slot`);
+      assert.ok(navigation.dockLabel(item, "ar"));
+    }
+  }
+  assert.match(read("app/ui/GlobalChrome.tsx"), /aria-label=\{ar \? item\.ar : item\.en\}/);
+  assert.match(read("app/ui/system.css"), /\.event-table > button > \* \{ display: block/);
+  assert.match(read("app/ui/system.css"), /flex-direction: row; min-height: 0; height: auto/);
+});
+
 test("shared navigation contains real destinations, translated labels and no duplicate role entries", () => {
   for (const role of ["patient", "provider", "admin", "partner"]) {
     const { primary, groups } = navigation.navigationFor(role);

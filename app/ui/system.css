@@ -91,6 +91,7 @@ body[data-global-ui] dialog.qv-modal-layer dl dd { overflow-wrap: anywhere; }
 /* Shared task density and mobile data: reflow information instead of hiding it. */
 body[data-global-ui] main :is(.orgops-title, .services-heading, .patient-workspace-heading, .admin-heading, .audit-heading) { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--qv-space-5); padding: var(--qv-space-6); margin-block-end: var(--qv-space-5); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-lg); background: var(--qv-surface); box-shadow: var(--qv-shadow-sm); --qv-local-text: var(--qv-text); --qv-local-muted: var(--qv-text-soft); }
 body[data-global-ui] main :is(.orgops-title, .services-heading, .patient-workspace-heading, .admin-heading, .audit-heading) > div { min-width: 0; flex: 1 1 20rem; }
+body[data-global-ui] main :is(.orgops-title, .services-heading, .patient-workspace-heading, .admin-heading, .audit-heading) { flex-direction: row; min-height: 0; height: auto; }
 body[data-global-ui] main [data-ui-page-heading] { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(16rem, .6fr); gap: var(--qv-space-5); width: 100%; max-width: var(--qv-content); margin-inline: auto; padding: var(--qv-space-6) var(--qv-page-gutter); border: 0; background: var(--qv-bg); --qv-local-text: var(--qv-text); --qv-local-muted: var(--qv-text-soft); }
 body[data-global-ui] main [data-ui-summary] { display: block; min-height: 0; padding: var(--qv-space-5); background: var(--qv-surface); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-md); box-shadow: none; --qv-local-text: var(--qv-text); --qv-local-muted: var(--qv-text-soft); }
 body[data-global-ui] main [data-ui-summary]::after { content: none; }
@@ -105,7 +106,7 @@ body[data-global-ui] main :is(.provider-quick-launch) { grid-template-columns: r
 .audit-shell .event-table > :is(header, button) { display: grid; grid-template-columns: 1.1fr 1.3fr 1.4fr 1fr .7fr .6fr auto; gap: var(--qv-space-3); width: 100%; min-width: 0; padding: var(--qv-space-4); }
 .audit-shell .event-table > header { height: auto; position: static; background: var(--qv-surface-soft); }
 .audit-shell .event-table > button { background: var(--qv-surface); border-radius: 0; border-block-end: 1px solid var(--qv-border); }
-.audit-shell .event-table > button > * { min-width: 0; overflow-wrap: anywhere; }
+.audit-shell .event-table > button > * { display: block; min-width: 0; overflow-wrap: anywhere; }
 .audit-shell .event-table > button.selected { background: var(--qv-primary-soft); }
 .audit-shell .event-detail { position: static; width: 100%; margin: 0; }
 .availability-editor { display: grid; gap: var(--qv-space-4); }
