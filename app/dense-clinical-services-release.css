@@ -1,29 +1,20 @@
-/* Patient clinical-service release contract: resilient cards, forms, status
-   timelines, and readable boundaries across light, dark, LTR, and RTL. */
-body[data-dense-route-group="clinical-services"] > main {
+/* qv-token-migrated: legacy component surfaces use the shared theme contract. */@layer legacy {/* Patient clinical-service release contract: resilient cards, forms, status
+   timelines, and readable boundaries across light, dark, LTR, and RTL. */body[data-dense-route-group="clinical-services"] > main {
   width: 100%;
   min-width: 0;
   min-height: 100dvh;
   overflow-x: clip;
-}
-
-body[data-dense-route-group="clinical-services"] > main *,
+}body[data-dense-route-group="clinical-services"] > main *,
 body[data-dense-route-group="clinical-services"] > main *::before,
 body[data-dense-route-group="clinical-services"] > main *::after {
   min-width: 0;
-}
-
-body[data-dense-route-group="clinical-services"] > main :where(
+}body[data-dense-route-group="clinical-services"] > main :where(
   h1, h2, h3, h4, p, li, dd, dt, label, button, a, span, strong, b, small
 ) {
   overflow-wrap: anywhere;
-}
-
-body[data-dense-route-group="clinical-services"] > main :where(input, select, textarea, button) {
+}body[data-dense-route-group="clinical-services"] > main :where(input, select, textarea, button) {
   max-width: 100%;
-}
-
-body[data-dense-route-group="clinical-services"] > main :where(
+}body[data-dense-route-group="clinical-services"] > main :where(
   [class*="content"],
   [class*="workspace"],
   [class*="body"],
@@ -32,9 +23,7 @@ body[data-dense-route-group="clinical-services"] > main :where(
   width: min(100%, 1280px);
   max-width: 100%;
   margin-inline: auto;
-}
-
-body[data-dense-route-group="clinical-services"] > main :where(
+}body[data-dense-route-group="clinical-services"] > main :where(
   [class*="list"],
   [class*="timeline"],
   [class*="history"],
@@ -43,13 +32,9 @@ body[data-dense-route-group="clinical-services"] > main :where(
   [class*="table"]
 ) {
   max-width: 100%;
-}
-
-:root[data-theme="dark"] body[data-dense-route-group="clinical-services"] > main {
+}:root[data-theme="dark"] body[data-dense-route-group="clinical-services"] > main {
   color: var(--qv-text);
-}
-
-:root[data-theme="dark"] body[data-dense-route-group="clinical-services"] > main :where(
+}:root[data-theme="dark"] body[data-dense-route-group="clinical-services"] > main :where(
   [class*="panel"],
   [class*="card"],
   [class*="form"],
@@ -60,37 +45,29 @@ body[data-dense-route-group="clinical-services"] > main :where(
   [class*="detail"],
   [class*="status"]
 ) {
-  background: var(--qv-surface) !important;
-  border-color: var(--qv-border) !important;
-  color: var(--qv-text) !important;
-}
-
-:root[data-theme="dark"] body[data-dense-route-group="clinical-services"] > main :where(
+  background: var(--qv-surface);
+  border-color: var(--qv-border);
+  color: var(--qv-text);
+}:root[data-theme="dark"] body[data-dense-route-group="clinical-services"] > main :where(
   h1, h2, h3, h4, strong, b, label, dt
 ) {
-  color: var(--qv-text) !important;
-}
-
-:root[data-theme="dark"] body[data-dense-route-group="clinical-services"] > main :where(
+  color: var(--qv-text);
+}:root[data-theme="dark"] body[data-dense-route-group="clinical-services"] > main :where(
   p, li, dd, small, em, [class*="muted"], [class*="meta"]
 ) {
-  color: var(--qv-text-muted) !important;
-}
-
-:root[data-theme="dark"] body[data-dense-route-group="clinical-services"] > main :where(input, select, textarea) {
-  background: var(--qv-surface-soft) !important;
-  border-color: var(--qv-border-strong) !important;
-  color: var(--qv-text) !important;
-}
-
-@media (max-width: 1040px) {
+  color: var(--qv-text-muted);
+}:root[data-theme="dark"] body[data-dense-route-group="clinical-services"] > main :where(input, select, textarea) {
+  background: var(--qv-surface-soft);
+  border-color: var(--qv-border-strong);
+  color: var(--qv-text);
+}@media (max-width: 1040px) {
   body[data-dense-route-group="clinical-services"] > main :where(
     [class*="workspace"],
     [class*="layout"],
     [class*="split"],
     [class*="grid"]
   ) {
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   body[data-dense-route-group="clinical-services"] > main :where(
@@ -98,7 +75,7 @@ body[data-dense-route-group="clinical-services"] > main :where(
     [class*="summaryGrid"],
     [class*="stats"]
   ) {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   body[data-dense-route-group="clinical-services"] > main :where(
@@ -109,7 +86,7 @@ body[data-dense-route-group="clinical-services"] > main :where(
     [class*="actions"],
     [class*="toolbar"]
   ) {
-    flex-wrap: wrap !important;
+    flex-wrap: wrap;
   }
 
   body[data-dense-route-group="clinical-services"] > main > header nav {
@@ -118,9 +95,7 @@ body[data-dense-route-group="clinical-services"] > main :where(
     overscroll-behavior-inline: contain;
     scrollbar-width: thin;
   }
-}
-
-@media (max-width: 700px) {
+}@media (max-width: 700px) {
   body[data-dense-route-group="clinical-services"] > main :where(
     [class*="metrics"],
     [class*="summaryGrid"],
@@ -128,7 +103,7 @@ body[data-dense-route-group="clinical-services"] > main :where(
     [class*="form"],
     [class*="row"]
   ) {
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   body[data-dense-route-group="clinical-services"] > main :where(
@@ -137,8 +112,8 @@ body[data-dense-route-group="clinical-services"] > main :where(
     [class*="body"],
     [class*="main"]
   ) {
-    padding-inline: 14px !important;
-    padding-block-end: 96px !important;
+    padding-inline: 14px;
+    padding-block-end: 96px;
   }
 
   body[data-dense-route-group="clinical-services"] > main :where(
@@ -159,4 +134,5 @@ body[data-dense-route-group="clinical-services"] > main :where(
   ) > :where(button, a) {
     flex: 1 1 140px;
   }
+}
 }

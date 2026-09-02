@@ -1,5 +1,6 @@
 "use client";
 
+import ModalLayer from "@/app/ui/ModalLayer";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
 import PatientHeader from "@/app/components/PatientHeader";
 import { reyatiDate, reyatiNumber } from "@/lib/reyati-i18n";
@@ -260,7 +261,7 @@ export default function ProviderDiscovery() {
       </div>
     </section>
 
-    {selected && <div className="profile-layer" onMouseDown={(event) => event.target === event.currentTarget && setSelected(null)}><aside className="provider-profile" aria-label={ar ? "ملف مقدم الرعاية" : "Provider profile"}>
+    {selected && <ModalLayer className="profile-layer" onMouseDown={(event) => event.target === event.currentTarget && setSelected(null)}><aside className="provider-profile" aria-label={ar ? "ملف مقدم الرعاية" : "Provider profile"}>
       <button className="drawer-close" onClick={() => setSelected(null)} aria-label={ar ? "إغلاق" : "Close"}>×</button>
       {booking === "requested" ? <div className="profile-confirmed profile-requested"><span>✓</span><p>{ar ? "تم إرسال الطلب" : "APPOINTMENT REQUEST SENT"}</p><h2>{ar ? "طلبك محفوظ وبانتظار المراجعة" : "Your request is saved and awaiting review"}</h2><b>{slot ? slotLabel(slot.scheduledStart) : ""} · {selected.name}</b><small>{ar ? (subjectUserId ? "تم حفظ الطلب بأمان في حساب المريض. سنعرض الحالة الجديدة بعد مراجعة مقدم الرعاية." : "تم حفظ الطلب بأمان في حسابك. سنعرض الحالة الجديدة بعد مراجعة مقدم الرعاية.") : subjectUserId ? "The request is securely saved to the patient account. Its status will update after the provider reviews it." : "The request is securely saved to your account. Its status will update after the provider reviews it."}</small><div className="profile-request-status"><i>1</i><b>{ar ? "تم إرسال الطلب" : "Request sent"}</b><span>→</span><i>2</i><b>{ar ? "مراجعة مقدم الرعاية" : "Provider review"}</b><span>→</span><i>3</i><b>{ar ? "التأكيد" : "Confirmation"}</b></div><a href={subjectUserId ? `/appointments?subjectUserId=${encodeURIComponent(subjectUserId)}` : "/appointments"}>{ar ? (subjectUserId ? "تتبع المواعيد المفوّضة" : "تتبع حالة الموعد") : subjectUserId ? "Track delegated appointment" : "Track appointment status"}</a></div> : <>
         <div className="profile-head"><div className={`provider-photo large ${colorFor(selected.id)}`}>{initials(selected.name)}<span>✓</span></div><div><p>✓ {ar ? "مقدم رعاية موثّق" : "Verified provider"}</p><h2>{selected.name}</h2><span>{selected.specialty}</span></div></div>
@@ -272,6 +273,6 @@ export default function ProviderDiscovery() {
         <div className="booking-request-note"><span>i</span><p><b>{ar ? "هذا طلب موعد" : "This creates an appointment request"}</b>{ar ? "سيصبح الموعد مؤكداً فقط بعد موافقة مقدم الرعاية. سنخطرك عند تغير الحالة." : "The appointment becomes confirmed only after the provider accepts it. We’ll notify you when its status changes."}</p></div>
         <div className="profile-book"><div><small>{ar ? "الإجمالي" : "Total"}</small><b>{activeService ? reyatiNumber(activeService.feeQar, lang) : "—"} {ar ? "ر.ق" : "QAR"}</b></div><button disabled={!slot || booking === "submitting"} onClick={confirmBooking}>{booking === "submitting" ? (ar ? "جارٍ إرسال الطلب…" : "Sending request…") : slot ? (ar ? "إرسال طلب الموعد" : "Send appointment request") : (ar ? "اختر وقتاً للمتابعة" : "Select a time to continue")}</button></div>
       </>}
-    </aside></div>}
+    </aside></ModalLayer>}
   </main>;
 }

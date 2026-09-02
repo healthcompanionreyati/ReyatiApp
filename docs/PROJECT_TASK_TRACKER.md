@@ -32,7 +32,9 @@ This file is the persistent source of truth for implementation work. Every batch
 
 ## Active batch
 
-Closed — no active implementation batch. QV-STG-11 is complete on protected staging. QV-STG-01 human visual/assistive-technology and approved vendor-scanner acceptance remain open; QV-STG-10 tracks the next credential-rotation deadline. Production is unchanged.
+IN PROGRESS — QV-UX-03: one global UI repair batch across patient, provider and admin workspaces. Shared tokens, legacy cascade isolation, global navigation, native modal focus/layering, responsive cards and labeled mobile data are implemented. TypeScript, lint and 55 grouped regression checks pass; hosted visual acceptance is pending. No production change. [Implementation and acceptance](evidence/global-ui-repair-2026-09-02.md).
+
+**Latest browser review — 2026-09-02: visual acceptance FAILED.** Eleven patient/provider/admin routes were reviewed at desktop 1440×1000, tablet 768×1024 and mobile 390×844, with additional theme, dialog and breakpoint samples. Confirmed: the shared dock covers the screen at 721–940px; dark and light contrast defects persist; mobile tables hide important fields; modal layering, provider detail reveal, audit-detail access and availability labeling need repair. Prior automated responsive-contract results are historical implementation evidence, not visual sign-off. **QV-UX-03 is the next repair batch; no implementation or deployment was performed during the review.** [Findings and acceptance checklist](evidence/journey-ui-review-2026-09-02.md).
 
 **Latest hosted batch — 2026-09-02:** QV-STG-11 is READY at source `8aa5410`, deployment `dpl_2vHKenuGEDtirmMRsVQCmNvDfPys`, on [protected staging](https://qivaya-staging-preview.vercel.app). Operational health is now HTTP 200 with the full expected source SHA; pilot data is explicitly blocked, with a missing pilot fixture and insufficient (not empty) catalogue. All seven read-only response checks, security headers and unsigned SSO protection passed at the immutable URL and canonical alias. The batch passes 37 grouped checks, all 1,270 tests, lint and both builds (Next includes TypeScript/373 pages). No production, GitHub, data, credential or side-effect changes. [Evidence](evidence/staging-health-release-2026-09-02.md).
 
@@ -171,6 +173,8 @@ Vercel's CLI created an existing **staging-project automation bypass credential*
 ## Next unblocked implementation queue
 
 QV-STG-11 is complete; do not repeat fixture creation, health remediation or authentication setup to resume the remaining acceptance work.
+
+- [ ] **IN PROGRESS — QV-UX-03: global UI and cross-role responsive repair** — user approved implementation on 2026-09-02. Shared token/cascade, global navigation, native dialog and mobile-data repairs are being implemented in staging as one batch. All eleven findings remain pending observed visual verification; no production changes. [Review and checklist](evidence/journey-ui-review-2026-09-02.md).
 
 - [ ] **BLOCKED — QV-DEP-04: upstream image-parser replacement** — no fixed upstream release is available. The suggested Vinext beta bundles `image-size@2.0.2` rather than removing its implementation. Keep the QV-DEP-02 mitigation and visible advisories until an actual corrected parser/framework release passes the bounded regressions and both builds.
 

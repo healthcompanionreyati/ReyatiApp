@@ -170,16 +170,16 @@ export default function HealthWalletOperationsWorkspace({ module }: { module: Mo
         </div>
       </header>
 
-      <section className={styles.hero}>
+      <section className={styles.hero} data-ui-page-heading>
         <div className={styles.heroCopy}>
           <span>{ar ? "عمليات المحفظة الصحية" : "HEALTH WALLET OPERATIONS"}</span>
           <h1>{ar ? c.ar : c.en}</h1>
           <p>{ar ? "مساحة خاصة مملوكة للحساب مع مصدر واضح وتحكم بشري." : c.intro}</p>
           <div className={styles.heroChips}>{(ar ? hero.chipsAr : hero.chipsEn).map((chip) => <span key={chip}>{chip}</span>)}</div>
         </div>
-        <aside className={styles.heroCard}>
+        <aside className={styles.heroCard} data-ui-summary>
           <small>{ar ? hero.badgeAr : hero.badgeEn}</small>
-          <h2>{ar ? c.ar : c.en}</h2>
+          <h2>{ar ? "نظرة سريعة" : "At a glance"}</h2>
           <p>{ar ? hero.summaryAr : hero.summaryEn}</p>
           <dl className={styles.heroStats}>
             <div>

@@ -1,29 +1,20 @@
-/* Route-family release layer for patient records, documents, provider review,
-   and their operational governance surfaces. */
-body[data-dense-route-group="records-document"] > main {
+/* qv-token-migrated: legacy component surfaces use the shared theme contract. */@layer legacy {/* Route-family release layer for patient records, documents, provider review,
+   and their operational governance surfaces. */body[data-dense-route-group="records-document"] > main {
   width: 100%;
   min-width: 0;
   min-height: 100dvh;
   overflow-x: clip;
-}
-
-body[data-dense-route-group="records-document"] > main *,
+}body[data-dense-route-group="records-document"] > main *,
 body[data-dense-route-group="records-document"] > main *::before,
 body[data-dense-route-group="records-document"] > main *::after {
   min-width: 0;
-}
-
-body[data-dense-route-group="records-document"] > main :where(
+}body[data-dense-route-group="records-document"] > main :where(
   h1, h2, h3, h4, p, li, dd, dt, label, button, a, span, strong, small
 ) {
   overflow-wrap: anywhere;
-}
-
-body[data-dense-route-group="records-document"] > main :where(input, select, textarea, button) {
+}body[data-dense-route-group="records-document"] > main :where(input, select, textarea, button) {
   max-width: 100%;
-}
-
-body[data-dense-route-group="records-document"] > main :where(
+}body[data-dense-route-group="records-document"] > main :where(
   [class*="content"],
   [class*="workspace"],
   [class*="documents-grid"],
@@ -32,9 +23,7 @@ body[data-dense-route-group="records-document"] > main :where(
   width: min(100%, 1280px);
   max-width: 100%;
   margin-inline: auto;
-}
-
-body[data-dense-route-group="records-document"] > main :where(
+}body[data-dense-route-group="records-document"] > main :where(
   [class*="list"],
   [class*="record"],
   [class*="table"],
@@ -44,22 +33,16 @@ body[data-dense-route-group="records-document"] > main :where(
   [class*="certificateList"]
 ) {
   max-width: 100%;
-}
-
-body[data-dense-route-group="records-document"] > main :where(
+}body[data-dense-route-group="records-document"] > main :where(
   [class*="dialog"],
   [role="dialog"]
 ) {
   max-width: min(92vw, 720px);
   max-height: min(88dvh, 820px);
   overflow: auto;
-}
-
-:root[data-theme="dark"] body[data-dense-route-group="records-document"] > main {
+}:root[data-theme="dark"] body[data-dense-route-group="records-document"] > main {
   color: var(--qv-text);
-}
-
-:root[data-theme="dark"] body[data-dense-route-group="records-document"] > main :where(
+}:root[data-theme="dark"] body[data-dense-route-group="records-document"] > main :where(
   [class*="panel"],
   [class*="card"],
   [class*="boundary"],
@@ -70,37 +53,29 @@ body[data-dense-route-group="records-document"] > main :where(
   [class*="signal"],
   [class*="certificate"]
 ) {
-  background: var(--qv-surface) !important;
-  border-color: var(--qv-border) !important;
-  color: var(--qv-text) !important;
-}
-
-:root[data-theme="dark"] body[data-dense-route-group="records-document"] > main :where(
+  background: var(--qv-surface);
+  border-color: var(--qv-border);
+  color: var(--qv-text);
+}:root[data-theme="dark"] body[data-dense-route-group="records-document"] > main :where(
   h1, h2, h3, h4, strong, b, label, dt
 ) {
-  color: var(--qv-text) !important;
-}
-
-:root[data-theme="dark"] body[data-dense-route-group="records-document"] > main :where(
+  color: var(--qv-text);
+}:root[data-theme="dark"] body[data-dense-route-group="records-document"] > main :where(
   p, li, dd, small, em, [class*="meta"], [class*="muted"]
 ) {
-  color: var(--qv-text-muted) !important;
-}
-
-:root[data-theme="dark"] body[data-dense-route-group="records-document"] > main :where(input, select, textarea) {
-  background: var(--qv-surface-soft) !important;
-  border-color: var(--qv-border-strong) !important;
-  color: var(--qv-text) !important;
-}
-
-@media (max-width: 1040px) {
+  color: var(--qv-text-muted);
+}:root[data-theme="dark"] body[data-dense-route-group="records-document"] > main :where(input, select, textarea) {
+  background: var(--qv-surface-soft);
+  border-color: var(--qv-border-strong);
+  color: var(--qv-text);
+}@media (max-width: 1040px) {
   body[data-dense-route-group="records-document"] > main :where(
     [class*="documents-grid"],
     [class*="provider-grid"],
     [class*="mainGrid"],
     [class*="grid"]
   ) {
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   body[data-dense-route-group="records-document"] > main :where(
@@ -108,7 +83,7 @@ body[data-dense-route-group="records-document"] > main :where(
     [class*="signalGrid"],
     [class*="heroStats"]
   ) {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   body[data-dense-route-group="records-document"] > main :where(
@@ -119,11 +94,9 @@ body[data-dense-route-group="records-document"] > main :where(
     [class*="card-head"],
     [class*="panelHead"]
   ) {
-    flex-wrap: wrap !important;
+    flex-wrap: wrap;
   }
-}
-
-@media (max-width: 700px) {
+}@media (max-width: 700px) {
   body[data-dense-route-group="records-document"] > main :where(
     [class*="summaryGrid"],
     [class*="signalGrid"],
@@ -131,7 +104,7 @@ body[data-dense-route-group="records-document"] > main :where(
     [class*="grid"],
     [class*="form"]
   ) {
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   body[data-dense-route-group="records-document"] > main :where(
@@ -140,8 +113,8 @@ body[data-dense-route-group="records-document"] > main :where(
     [class*="documents-grid"],
     [class*="provider-workspace"]
   ) {
-    padding-inline: 14px !important;
-    padding-block-end: 96px !important;
+    padding-inline: 14px;
+    padding-block-end: 96px;
   }
 
   body[data-dense-route-group="records-document"] > main :where(
@@ -163,4 +136,5 @@ body[data-dense-route-group="records-document"] > main :where(
   ) > :where(button, a) {
     flex: 1 1 150px;
   }
+}
 }

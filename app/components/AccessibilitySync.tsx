@@ -212,7 +212,7 @@ export default function AccessibilitySync() {
       document.body.dataset.uiRelease = "complete";
       document.body.dataset.workspaceKind = pathname.startsWith("/admin")
         ? "admin"
-        : pathname.startsWith("/provider")
+        : (pathname === "/provider" || pathname.startsWith("/provider/"))
           ? "provider"
           : pathname.startsWith("/partner")
             ? "partner"
@@ -314,7 +314,7 @@ export default function AccessibilitySync() {
         if (!button.getAttribute("aria-label")) button.setAttribute("aria-label", arabic ? "إغلاق" : "Close");
       });
       document.querySelectorAll<HTMLButtonElement>("button").forEach((button) => {
-        if (!button.getAttribute("aria-label") && button.textContent?.trim() === "×") {
+        if (!button.getAttribute("aria-label") && button.textContent?.trim() === "×" && button.closest('[role="alert"], [role="status"], [class*="toast"], [class*="notice"]')) {
           button.setAttribute("aria-label", arabic ? "إخفاء الرسالة" : "Dismiss message");
         }
       });
@@ -347,7 +347,7 @@ export default function AccessibilitySync() {
       if (note) note.setAttribute("aria-label", arabic ? "ملاحظة داخلية" : "Internal note");
       if (owner) owner.setAttribute("aria-label", arabic ? "مالك الحالة" : "Case owner");
 
-      const modalLayers = document.querySelectorAll<HTMLElement>('[class*="-layer"]');
+      const modalLayers = document.querySelectorAll<HTMLElement>('[class*="-layer"]:not(dialog)');
       modalLayers.forEach((layer) => {
         const dialog = layer.querySelector<HTMLElement>("aside, section, form, [class*='dialog']");
         if (dialog) {
@@ -402,7 +402,7 @@ export default function AccessibilitySync() {
 
     const handleDialogKeys = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        const layers = document.querySelectorAll<HTMLElement>('[class*="-layer"]');
+        const layers = document.querySelectorAll<HTMLElement>('[class*="-layer"]:not(dialog)');
         const activeLayer = layers.item(layers.length - 1);
         const closeButton = activeLayer?.querySelector<HTMLButtonElement>("[data-dialog-close='true'], .drawer-close, .drawer-x, .modal-close");
         if (closeButton) {

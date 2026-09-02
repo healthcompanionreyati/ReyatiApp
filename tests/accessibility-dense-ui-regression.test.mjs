@@ -67,7 +67,7 @@ test("ten high-use patient routes consume the shared dense-route release layer",
   assert.match(sync, /delete document\.body\.dataset\.route/);
   for (const route of routes) assert.match(css, new RegExp(`data-route="${route}"`));
   assert.match(css, /:root\[data-theme="dark"\] body:is/);
-  assert.match(css, /grid-template-columns: minmax\(0, 1fr\) !important/);
+  assert.match(css, /grid-template-columns: minmax\(0, 1fr\)/);
   assert.match(css, /overflow-x: auto/);
   assert.match(css, /overflow-wrap: anywhere/);
 });
@@ -284,7 +284,7 @@ test("all routed workspaces share the final responsive and theme contract", () =
   assert.match(css, /\[dir="rtl"\]/);
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.match(css, /main\.recovery-shell/);
-  assert.match(css, /grid-template-columns: minmax\(0, 1fr\) !important/);
+  assert.match(css, /grid-template-columns: minmax\(0, 1fr\)/);
 });
 
 test("tablet navigation, keyboard skip links, theme state, and Arabic validation remain explicit", () => {
@@ -294,8 +294,8 @@ test("tablet navigation, keyboard skip links, theme state, and Arabic validation
 
   assert.match(css, /@media \(max-width: 940px\)/);
   assert.match(css, /body:has\(> \.mobile-dock\)/);
-  assert.match(css, /\.mobile-dock \{[\s\S]*?display: grid !important;[\s\S]*?grid-template-columns: repeat\(5, minmax\(0, 1fr\)\)/);
-  assert.match(css, /\.qivaya-theme-toggle \{[\s\S]*?inset-block-end: calc\(86px \+ env\(safe-area-inset-bottom\)\) !important/);
+  assert.match(css, /\.mobile-dock \{[\s\S]*?display: grid;[\s\S]*?grid-template-columns: repeat\(5, minmax\(0, 1fr\)\)/);
+  assert.match(css, /\.qivaya-theme-toggle \{[\s\S]*?inset-block-end: calc\(86px \+ env\(safe-area-inset-bottom\)\)/);
   assert.match(css, /data-route="\/admin\/audit"/);
   assert.match(css, /@media \(forced-colors: active\)/);
   assert.match(sync, /handleSkipLinkKeydown/);

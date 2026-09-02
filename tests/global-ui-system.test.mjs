@@ -1,0 +1,94 @@
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { resolve, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { runInNewContext } from "node:vm";
+import test from "node:test";
+import ts from "typescript";
+import postcss from "postcss";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const read = path => readFileSync(resolve(root, path), "utf8");
+function loadNavigation(file = "lib/ui-navigation.ts") {
+  const exports = {};
+  const compiled = ts.transpileModule(read(file), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
+  runInNewContext(compiled, { exports, require: name => loadNavigation(`${dirname(file)}/${name}.ts`) });
+  return exports;
+}
+const navigation = loadNavigation();
+
+test("workspace classification never treats the patient directory as a provider console", () => {
+  for (const route of ["/", "/providers", "/providers/123", "/wallet", "/account/profile"]) assert.equal(navigation.workspaceFor(route), "patient");
+  for (const role of ["provider", "admin", "partner"]) {
+    assert.equal(navigation.workspaceFor(`/${role}`), role);
+    assert.equal(navigation.workspaceFor(`/${role}/settings`), role);
+  }
+  for (const route of ["/auth", "/sign-in", "/sign-in/factor-one", "/sign-up", "/demo"]) assert.equal(navigation.workspaceFor(route), null);
+});
+
+test("shared navigation contains real destinations, translated labels and no duplicate role entries", () => {
+  for (const role of ["patient", "provider", "admin", "partner"]) {
+    const { primary, groups } = navigation.navigationFor(role);
+    const entries = [...primary, ...groups.flatMap(group => group.items)];
+    const seen = new Set();
+    for (const item of entries) {
+      assert.ok(item.en && item.ar, `${role}: translated label`);
+      assert.ok(item.href.startsWith("/") && !item.href.startsWith("//"));
+      assert.ok(existsSync(resolve(root, `app${item.href === "/" ? "" : item.href}/page.tsx`)), `${role}: missing ${item.href}`);
+      assert.equal(seen.has(item.href), false, `${role}: duplicate ${item.href}`);
+      seen.add(item.href);
+    }
+  }
+  assert.equal(navigation.isActiveRoute("/provider/services", "/provider"), false);
+  assert.equal(navigation.isActiveRoute("/provider/services/new", "/provider/services"), true);
+});
+
+test("all legacy CSS is isolated; the shared system wins without important declarations", () => {
+  function walk(dir) { return readdirSync(resolve(root, dir), { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? walk(`${dir}/${entry.name}`) : entry.name.endsWith(".css") ? [`${dir}/${entry.name}`] : []); }
+  for (const file of walk("app")) {
+    const ast = postcss.parse(read(file));
+    ast.walkDecls(decl => assert.equal(Boolean(decl.important), false, `${file}: ${decl.prop}`));
+    if (file.startsWith("app/ui/")) continue;
+    ast.walkRules(rule => {
+      let parent = rule.parent;
+      while (parent && !(parent.type === "atrule" && parent.name === "layer" && parent.params === "legacy")) parent = parent.parent;
+      assert.ok(parent, `${file}: rule outside legacy layer`);
+    });
+  }
+  const layout = read("app/layout.tsx");
+  assert.match(layout, /<GlobalChrome\s*\/>/);
+  assert.doesNotMatch(layout, /<MobileDock/);
+  assert.match(read("app/ui/system.css"), /@container \(min-width: 32rem\)/);
+  assert.match(read("app/ui/navigation.module.css"), /height: calc\(var\(--qv-dock-height\) \+ env\(safe-area-inset-bottom\)\)/);
+});
+
+test("theme pairs provide readable normal-text contrast in light and dark", () => {
+  const ast = postcss.parse(read("app/ui/tokens.css"));
+  const light = {}, dark = {};
+  ast.walkRules(rule => rule.walkDecls(decl => {
+    if (/^#[a-f0-9]{6}$/i.test(decl.value)) (rule.selector.includes('data-theme="dark"') ? dark : light)[decl.prop] = decl.value;
+  }));
+  function luminance(hex) { const values = hex.slice(1).match(/../g).map(x => parseInt(x, 16) / 255).map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * values[0] + .7152 * values[1] + .0722 * values[2]; }
+  for (const palette of [light, { ...light, ...dark }]) {
+    for (const [text, background] of [["text", "surface"], ["text-soft", "surface"], ["text-faint", "surface-soft"], ["on-primary", "primary"], ["inverse-text", "inverse-surface"], ["inverse-muted", "inverse-raised"]]) {
+      const a = luminance(palette[`--qv-${text}`]), b = luminance(palette[`--qv-${background}`]);
+      assert.ok((Math.max(a, b) + .05) / (Math.min(a, b) + .05) >= 4.5, `${text}/${background}`);
+    }
+  }
+});
+
+test("shared dialogs use native modality and do not collide with the legacy focus trap", () => {
+  const modal = read("app/ui/ModalLayer.tsx");
+  assert.match(modal, /dialog\.showModal\(\)/);
+  assert.match(modal, /aria-labelledby/);
+  assert.match(modal, /opener\?\.isConnected/);
+  assert.match(read("app/components/AccessibilitySync.tsx"), /\[class\*="-layer"\]:not\(dialog\)/);
+  for (const file of ["app/provider/page.tsx", "app/provider/services/page.tsx", "app/admin/audit/page.tsx", "app/appointments/page.tsx"]) assert.match(read(file), /<ModalLayer/);
+});
+
+test("mobile information has explicit labels and availability fields are not icon-only", () => {
+  for (const file of ["app/provider/patients/page.tsx", "app/provider/services/page.tsx", "app/admin/audit/page.tsx"]) assert.match(read(file), /data-cell-label=/);
+  assert.match(read("app/provider/services/page.tsx"), /<fieldset/);
+  assert.match(read("app/provider/services/page.tsx"), /Remove window/);
+  assert.match(read("app/ui/system.css"), /content: attr\(data-cell-label\)/);
+});

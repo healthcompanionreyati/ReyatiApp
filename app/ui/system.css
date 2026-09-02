@@ -1,0 +1,137 @@
+/* Shared UI owns these contracts. Legacy sheets live in @layer legacy;
+   no specificity escalation or page-specific !important patches are needed. */
+html { background: var(--qv-bg); scroll-padding-block: calc(var(--qv-header-height) + var(--qv-space-4)); }
+body[data-global-ui] { margin: 0; min-width: 320px; background: var(--qv-bg); color: var(--qv-text); font-family: var(--qv-font-body); line-height: 1.55; }
+body[data-global-ui] :where(button, input, select, textarea) { font-family: inherit; font-size: var(--qv-font-sm); }
+body[data-global-ui] :where(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid var(--qv-primary); outline-offset: 3px; }
+:where(body[data-global-ui] nav, body[data-global-ui] nav a) { height: auto; }
+body[data-global-ui] main :where(h1, h2, h3) { color: var(--qv-local-text, var(--qv-text)); font-family: var(--qv-font-heading); line-height: 1.25; word-break: normal; overflow-wrap: break-word; text-wrap: pretty; }
+body[data-global-ui] main h1 { font-size: var(--qv-heading-1); max-width: none; letter-spacing: -.035em; }
+body[data-global-ui] main h2 { font-size: var(--qv-heading-2); letter-spacing: -.025em; }
+body[data-global-ui] main h3 { font-size: var(--qv-heading-3); letter-spacing: -.015em; }
+body[data-global-ui] main :where(p, li, label) { color: var(--qv-local-muted, var(--qv-text-soft)); font-size: var(--qv-font-sm); line-height: 1.6; }
+body[data-global-ui] main :where(small) { color: var(--qv-local-muted, var(--qv-text-soft)); font-size: var(--qv-font-xs); line-height: 1.5; }
+body[data-global-ui] main :where(b, strong) { color: var(--qv-local-text, var(--qv-text)); font-size: inherit; line-height: 1.5; }
+body[data-global-ui] main :where(a, button, span, b, strong, label) { word-break: normal; overflow-wrap: break-word; }
+body[data-global-ui] main :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { min-height: var(--qv-control); min-width: 0; border: 1px solid var(--qv-border-strong); border-radius: var(--qv-radius-sm); color: var(--qv-text); background: var(--qv-surface); padding: var(--qv-space-3); box-shadow: none; }
+body[data-global-ui] main :where(input, textarea)::placeholder { color: var(--qv-text-faint); opacity: 1; }
+body[data-global-ui] main :where(button, a[role="button"]) { min-height: var(--qv-control); font-size: var(--qv-font-sm); line-height: 1.4; }
+body[data-global-ui] main :where(button[type="submit"], .primary, .home-button.primary, .home-empty-state > a, .provider-result > aside button) { background: var(--qv-primary); color: var(--qv-on-primary); border-color: var(--qv-primary); }
+body[data-global-ui] :where(button:disabled) { cursor: not-allowed; opacity: .65; }
+body[data-global-ui] [hidden] { display: none; }
+body[data-global-ui] .skip-link { z-index: var(--qv-z-notice); }
+
+/* One application chrome; legacy route headers/sidebar markup is retained for
+   compatibility but never presented as a competing navigation system. */
+body[data-global-ui]:has([data-ui-role]) > main { display: block; width: auto; max-width: none; min-width: 0; min-height: calc(100dvh - var(--qv-header-height)); margin: 0; padding: 0; background: var(--qv-bg); color: var(--qv-text); --qv-local-text: var(--qv-text); --qv-local-muted: var(--qv-text-soft); }
+body[data-global-ui]:has([data-ui-role]:not([data-ui-role="patient"])) > main { margin-inline-start: var(--qv-sidebar-width); }
+body[data-global-ui]:has([data-ui-role]) > main > header,
+body[data-global-ui]:has([data-ui-role]) > main > aside:has(nav),
+body[data-global-ui]:has([data-ui-role]) > main > section > header:has(button.lang, .lang, a[href="/notifications"], button[aria-label*="language"]),
+body[data-global-ui]:has([data-ui-role]) > main :is(.provider-topbar, .services-top, .patient-provider-top, .audit-top, .admin-topbar, .orgops-main > header, .ops-health-top) { display: none; }
+body[data-global-ui]:has([data-ui-role]) > main > :is(section, div)[class$="-main"],
+body[data-global-ui]:has([data-ui-role]) > main > :is(.provider-main, .patient-provider-main, .services-main, .admin-main, .audit-main, .orgops-main, .ops-health-main) { width: 100%; max-width: none; min-width: 0; margin: 0; grid-column: auto; }
+body[data-global-ui] main :is(.provider-workspace, .patient-provider-workspace, .services-workspace, .admin-workspace, .audit-workspace, .orgops-content, .ops-health-workspace) { width: 100%; max-width: var(--qv-content); margin-inline: auto; padding: var(--qv-space-8) var(--qv-page-gutter); }
+body[data-global-ui] .qivaya-theme-toggle { position: static; inset: auto; min-width: 0; height: var(--qv-control); min-height: var(--qv-control); display: inline-flex; align-items: center; gap: var(--qv-space-2); padding: var(--qv-space-2) var(--qv-space-3); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-sm); color: var(--qv-text); background: var(--qv-surface); box-shadow: none; z-index: auto; }
+body[data-global-ui] .qivaya-theme-toggle :is(b, span) { width: auto; height: auto; margin: 0; background: transparent; color: inherit; }
+
+/* Native dialogs use the browser top layer, above all header/dock stacking. */
+body[data-global-ui] dialog.qv-modal-layer { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: var(--qv-space-4); border: 0; background: transparent; color: var(--qv-text); overflow: auto; overscroll-behavior: contain; }
+body[data-global-ui] dialog.qv-modal-layer[open] { display: flex; align-items: center; justify-content: center; }
+body[data-global-ui] dialog.qv-modal-layer::backdrop { background: var(--qv-overlay); backdrop-filter: blur(3px); }
+body[data-global-ui] dialog.qv-modal-layer > :is(aside, section, form, .modal) { position: relative; inset: auto; width: min(42rem, 100%); max-width: 100%; height: auto; max-height: calc(100dvh - var(--qv-space-8)); margin: auto; padding: var(--qv-space-6); overflow: auto; border: 1px solid var(--qv-border); border-radius: var(--qv-radius-lg); box-shadow: var(--qv-shadow-lg); background: var(--qv-surface); color: var(--qv-text); --qv-local-text: var(--qv-text); --qv-local-muted: var(--qv-text-soft); }
+body[data-global-ui] dialog.qv-modal-layer :is(.drawer-close, .drawer-x, .modal-close) { position: absolute; inset-inline-end: var(--qv-space-3); inset-block-start: var(--qv-space-3); width: var(--qv-control); height: var(--qv-control); min-height: var(--qv-control); background: var(--qv-surface-soft); color: var(--qv-text); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-sm); font-size: var(--qv-font-lg); z-index: 1; }
+body[data-global-ui] dialog.qv-modal-layer :is(h1, h2):first-of-type { padding-inline-end: var(--qv-control); }
+body[data-global-ui]:has(dialog[open]) { overflow: hidden; }
+
+/* Patient home: container sizing, never character-sized columns. */
+.home-experience .home-hero-v2 { width: 100%; max-width: var(--qv-content); min-height: 0; margin: 0 auto; padding: var(--qv-space-8) var(--qv-page-gutter); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(16rem, .7fr); gap: var(--qv-space-6); background: var(--qv-bg); border: 0; }
+.home-experience .home-hero-copy { padding: var(--qv-space-4) 0; border: 0; background: transparent; box-shadow: none; }
+.home-experience .home-hero-copy h1 { margin: var(--qv-space-3) 0; max-width: 24ch; }
+.home-experience .home-hero-visual { min-height: 16rem; max-height: 22rem; border-radius: var(--qv-radius-lg); }
+.home-experience .home-lead { margin-block: var(--qv-space-4); }
+.home-experience .home-dashboard { width: 100%; max-width: var(--qv-content); padding: 0 var(--qv-page-gutter) var(--qv-space-8); margin-inline: auto; container-type: inline-size; }
+.home-experience .home-priority-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--qv-space-5); align-items: start; }
+.home-experience :is(.home-appointment-card, .home-quick-panel) { min-width: 0; padding: var(--qv-space-6); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-lg); background: var(--qv-surface); box-shadow: var(--qv-shadow-sm); }
+.home-experience .home-quick-panel { container-type: inline-size; }
+.home-experience .home-quick-links { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--qv-space-3); }
+.home-experience .home-quick-links a { display: grid; grid-template-columns: var(--qv-control) minmax(0, 1fr); align-items: center; gap: var(--qv-space-3); min-height: var(--qv-control); padding: var(--qv-space-4); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-md); background: var(--qv-surface-soft); box-shadow: none; color: var(--qv-text); }
+.home-experience .home-quick-links a :is(b, small) { word-break: normal; overflow-wrap: normal; }
+.home-experience .home-quick-links a b { font-size: var(--qv-font-sm); }
+.home-experience .home-quick-links a span { width: var(--qv-control); height: var(--qv-control); color: var(--qv-primary); background: var(--qv-primary-soft); }
+.home-experience :is(.home-empty-state, .home-next-appointment) { padding: var(--qv-space-5); min-height: 0; background: var(--qv-surface-soft); box-shadow: none; }
+.home-experience .home-hubs { margin-block-start: var(--qv-space-8); padding-block-start: var(--qv-space-4); }
+.home-experience .home-hub-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.home-experience .home-hub-card { min-height: 15rem; padding: var(--qv-space-6); box-shadow: var(--qv-shadow-sm); }
+@container (min-width: 65rem) { .home-experience .home-priority-grid { grid-template-columns: minmax(0, 1.2fr) minmax(20rem, .8fr); } }
+@container (min-width: 32rem) { .home-experience .home-quick-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Discovery: a content-width layout, readable trust panel and stable sorting. */
+.providers-shell .providers-workspace { width: 100%; max-width: var(--qv-content); padding: var(--qv-space-6) var(--qv-page-gutter); margin-inline: auto; container-type: inline-size; }
+.providers-shell .provider-search-hero { min-height: 0; padding: var(--qv-space-8) var(--qv-page-gutter); border-radius: 0; }
+.providers-shell .provider-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--qv-space-5); align-items: start; }
+.providers-shell .trust-panel { display: block; width: auto; min-width: 0; max-width: none; position: static; padding: var(--qv-space-6); border-radius: var(--qv-radius-lg); background: var(--qv-inverse-surface); color: var(--qv-inverse-text); --qv-local-text: var(--qv-inverse-text); --qv-local-muted: var(--qv-inverse-muted); }
+.providers-shell .trust-panel :is(h2, h3, p, ul) { display: block; width: auto; max-width: none; margin-inline: 0; word-break: normal; overflow-wrap: normal; }
+.providers-shell .trust-panel h2 { margin-block: var(--qv-space-4); font-size: var(--qv-heading-3); }
+.providers-shell .trust-panel li { padding: var(--qv-space-4); border: 1px solid var(--qv-border-strong); background: var(--qv-inverse-raised); --qv-local-text: var(--qv-inverse-text); --qv-local-muted: var(--qv-inverse-muted); }
+.providers-shell .trust-panel li :is(b, small) { display: block; color: var(--qv-local-text); font-size: var(--qv-font-sm); }
+.providers-shell .trust-panel li small { color: var(--qv-local-muted); font-size: var(--qv-font-xs); }
+.providers-shell .results-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--qv-space-4); }
+.providers-shell .results-head label { display: flex; flex: 0 0 auto; align-items: center; gap: var(--qv-space-3); white-space: nowrap; padding: var(--qv-space-2); background: var(--qv-surface); }
+.providers-shell .results-head select { width: auto; min-width: 10rem; }
+.providers-shell .provider-result { min-width: 0; padding: var(--qv-space-5); background: var(--qv-surface); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-lg); box-shadow: var(--qv-shadow-sm); }
+@container (min-width: 65rem) { .providers-shell .provider-results { grid-template-columns: minmax(0, 1fr) 19rem; } }
+
+/* Shared task density and mobile data: reflow information instead of hiding it. */
+body[data-global-ui] main [data-ui-page-heading] { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(16rem, .6fr); gap: var(--qv-space-5); width: 100%; max-width: var(--qv-content); margin-inline: auto; padding: var(--qv-space-6) var(--qv-page-gutter); border: 0; background: var(--qv-bg); --qv-local-text: var(--qv-text); --qv-local-muted: var(--qv-text-soft); }
+body[data-global-ui] main [data-ui-summary] { display: block; min-height: 0; padding: var(--qv-space-5); background: var(--qv-surface); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-md); box-shadow: none; --qv-local-text: var(--qv-text); --qv-local-muted: var(--qv-text-soft); }
+body[data-global-ui] main [data-ui-summary]::after { content: none; }
+body[data-global-ui] main :is(.metric-grid, .patient-metrics, .services-metrics, .audit-metrics, .admin-metrics, .live-admin-metrics, .ops-health-metrics) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--qv-space-3); }
+body[data-global-ui] main :is(.metric-grid, .patient-metrics, .services-metrics, .audit-metrics, .admin-metrics, .live-admin-metrics) article { min-height: 0; padding: var(--qv-space-4); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-md); background: var(--qv-surface); }
+body[data-global-ui] main :is(.provider-quick-launch) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.audit-shell .audit-layout { display: block; }
+.audit-shell .event-panel { overflow: visible; }
+.audit-shell .event-table { width: 100%; min-width: 0; }
+.audit-shell .event-table > :is(header, button) { display: grid; grid-template-columns: 1.1fr 1.3fr 1.4fr 1fr .7fr .6fr auto; gap: var(--qv-space-3); width: 100%; min-width: 0; padding: var(--qv-space-4); }
+.audit-shell .event-table > header { height: auto; position: static; background: var(--qv-surface-soft); }
+.audit-shell .event-table > button { background: var(--qv-surface); border-block-end: 1px solid var(--qv-border); }
+.audit-shell .event-table > button > * { min-width: 0; overflow-wrap: anywhere; }
+.audit-shell .event-table > button.selected { background: var(--qv-primary-soft); }
+.audit-shell .event-detail { position: static; width: 100%; margin: 0; }
+.availability-editor { display: grid; gap: var(--qv-space-4); }
+.availability-editor > fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--qv-space-3); padding: var(--qv-space-4); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-md); min-width: 0; }
+.availability-editor legend { font-size: var(--qv-font-sm); font-weight: 700; }
+.availability-editor label { display: grid; min-width: 0; gap: var(--qv-space-2); margin: 0; font-size: var(--qv-font-sm); }
+.availability-editor label:first-of-type { grid-column: 1 / -1; }
+.availability-editor :is(select, input) { width: 100%; min-width: 0; }
+.availability-editor button { grid-column: 1 / -1; height: auto; min-height: var(--qv-control); background: var(--qv-danger-soft); color: var(--qv-danger); }
+[data-cell-label]::before { display: none; }
+@media (max-width: 70rem) {
+  .audit-shell .event-table > header { display: none; }
+  .audit-shell .event-table > button { grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--qv-border); margin-block-end: var(--qv-space-3); border-radius: var(--qv-radius-md); }
+  .audit-shell .event-table [data-cell-label]::before { content: attr(data-cell-label); display: block; color: var(--qv-text-soft); font-size: var(--qv-font-xs); font-weight: 500; margin-block-end: var(--qv-space-1); }
+}
+@media (max-width: 58.75rem) {
+  body[data-global-ui] main [data-ui-page-heading] { grid-template-columns: minmax(0, 1fr); }
+  body[data-global-ui]:has([data-ui-role]) > main { width: 100%; margin-inline-start: 0; padding-block-end: calc(var(--qv-dock-height) + env(safe-area-inset-bottom) + var(--qv-space-6)); }
+  .home-experience .home-hero-v2 { grid-template-columns: minmax(0, 1fr); }
+  .home-experience .home-hero-visual { display: none; }
+  .provider-shell .provider-workspace, .audit-shell .audit-workspace { padding: var(--qv-space-5) var(--qv-page-gutter); }
+  .provider-shell .appointment-row, .patient-directory > article, .service-live-row > button { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--qv-space-3); padding: var(--qv-space-4); }
+  .patient-directory-head, .service-head { display: none; }
+  .patient-directory > article > :is(time, span, i, strong), .service-live-row > button > :is(span, strong, i), .provider-shell .appointment-row > .status { display: block; }
+  .patient-directory > article > .directory-person, .service-live-row > button > div { grid-column: 1 / -1; }
+  [data-cell-label]::before { content: attr(data-cell-label); display: block; color: var(--qv-text-soft); font-size: var(--qv-font-xs); font-weight: 500; margin-block-end: var(--qv-space-1); }
+  .service-live-row > div { flex-wrap: wrap; }
+  .provider-shell .appointment-drawer { position: static; margin: 0; width: 100%; }
+}
+@media (max-width: 36rem) {
+  .home-experience :is(.home-appointment-card, .home-quick-panel) { padding: var(--qv-space-4); }
+  .home-experience :is(.home-empty-state, .home-next-appointment) { grid-template-columns: auto minmax(0, 1fr); padding: var(--qv-space-4); }
+  .home-experience :is(.home-empty-state, .home-next-appointment) > a { grid-column: 1 / -1; justify-self: start; width: auto; }
+  .home-experience .home-section-title { flex-wrap: wrap; }
+  .providers-shell .provider-result { grid-template-columns: minmax(0, 1fr); }
+  body[data-global-ui] dialog.qv-modal-layer { padding: var(--qv-space-2); }
+  body[data-global-ui] dialog.qv-modal-layer > :is(aside, section, form, .modal) { padding: var(--qv-space-5); max-height: calc(100dvh - var(--qv-space-4)); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto; animation-duration: .01ms; transition-duration: .01ms; } }

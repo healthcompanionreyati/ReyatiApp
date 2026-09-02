@@ -82,11 +82,12 @@ import "./dense-clinical-services-release.css";
 import "./dense-provider-care-delivery-release.css";
 import "./dense-partner-admin-operations-release.css";
 import "./universal-ui-completion.css";
-import MobileDock from "./components/MobileDock";
+import "./ui/tokens.css";
+import "./ui/system.css";
+import GlobalChrome from "./ui/GlobalChrome";
 import AccessibilitySync from "./components/AccessibilitySync";
 import NetworkStatus from "./components/NetworkStatus";
 import UnsavedChangesGuard from "./components/UnsavedChangesGuard";
-import ThemeController from "./components/ThemeController";
 import AuthenticatedLocaleSync from "./components/AuthenticatedLocaleSync";
 
 export const metadata: Metadata = {
@@ -119,12 +120,12 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const content = <><a className="skip-link" href="#main-content">Skip to main content</a>{children}<NetworkStatus/><UnsavedChangesGuard/><AccessibilitySync/><MobileDock/><ThemeController/></>;
+  const content = <><a className="skip-link" href="#main-content">Skip to main content</a><GlobalChrome/>{children}<NetworkStatus/><UnsavedChangesGuard/><AccessibilitySync/></>;
   const application = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
     ? <ClerkProvider publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY} signInUrl="/sign-in" signUpUrl="/sign-up"><AuthenticatedLocaleSync/>{content}</ClerkProvider>
     : content;
 
-  return <html lang="en" dir="ltr" suppressHydrationWarning><body>
+  return <html lang="en" dir="ltr" suppressHydrationWarning><body data-global-ui="qivaya">
     {application}
     <Analytics />
     <SpeedInsights />

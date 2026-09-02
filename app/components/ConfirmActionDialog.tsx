@@ -1,5 +1,6 @@
 "use client";
 
+import ModalLayer from "@/app/ui/ModalLayer";
 import type { ReyatiLocale } from "@/app/components/useReyatiLocale";
 
 type ConfirmActionDialogProps = {
@@ -20,7 +21,7 @@ export default function ConfirmActionDialog({
 }: ConfirmActionDialogProps) {
   const ar = locale === "ar";
   if (!open) return null;
-  return <div className="confirm-action-layer" onMouseDown={(event) => event.target === event.currentTarget && !busy && onCancel()}>
+  return <ModalLayer className="confirm-action-layer" onMouseDown={(event) => event.target === event.currentTarget && !busy && onCancel()}>
     <section className="confirm-action-dialog">
       <button className="drawer-close" disabled={busy} onClick={onCancel} aria-label={ar ? "إغلاق التأكيد" : "Close confirmation"}>×</button>
       <span className="confirm-action-mark" aria-hidden="true">!</span>
@@ -32,5 +33,5 @@ export default function ConfirmActionDialog({
         <button type="button" className="danger-action" disabled={busy} onClick={onConfirm}>{busy ? busyLabel : confirmLabel}</button>
       </div>
     </section>
-  </div>;
+  </ModalLayer>;
 }

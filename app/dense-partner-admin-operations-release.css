@@ -1,29 +1,20 @@
-/* Shared operational release contract for partner fulfilment and matching
-   platform-governance workspaces. */
-body[data-dense-route-group="partner-admin-operations"] > main {
+/* qv-token-migrated: legacy component surfaces use the shared theme contract. */@layer legacy {/* Shared operational release contract for partner fulfilment and matching
+   platform-governance workspaces. */body[data-dense-route-group="partner-admin-operations"] > main {
   width: 100%;
   min-width: 0;
   min-height: 100dvh;
   overflow-x: clip;
-}
-
-body[data-dense-route-group="partner-admin-operations"] > main *,
+}body[data-dense-route-group="partner-admin-operations"] > main *,
 body[data-dense-route-group="partner-admin-operations"] > main *::before,
 body[data-dense-route-group="partner-admin-operations"] > main *::after {
   min-width: 0;
-}
-
-body[data-dense-route-group="partner-admin-operations"] > main :where(
+}body[data-dense-route-group="partner-admin-operations"] > main :where(
   h1, h2, h3, h4, p, li, dd, dt, label, button, a, span, strong, b, small
 ) {
   overflow-wrap: anywhere;
-}
-
-body[data-dense-route-group="partner-admin-operations"] > main :where(input, select, textarea, button) {
+}body[data-dense-route-group="partner-admin-operations"] > main :where(input, select, textarea, button) {
   max-width: 100%;
-}
-
-body[data-dense-route-group="partner-admin-operations"] > main :where(
+}body[data-dense-route-group="partner-admin-operations"] > main :where(
   [class*="main"],
   [class*="workspace"],
   [class*="content"],
@@ -31,9 +22,7 @@ body[data-dense-route-group="partner-admin-operations"] > main :where(
 ) {
   min-width: 0;
   max-width: 100%;
-}
-
-body[data-dense-route-group="partner-admin-operations"] > main :where(
+}body[data-dense-route-group="partner-admin-operations"] > main :where(
   [class*="list"],
   [class*="queue"],
   [class*="table"],
@@ -44,19 +33,13 @@ body[data-dense-route-group="partner-admin-operations"] > main :where(
   [class*="cases"]
 ) {
   max-width: 100%;
-}
-
-body[data-dense-route-group="partner-admin-operations"] > main textarea {
+}body[data-dense-route-group="partner-admin-operations"] > main textarea {
   width: 100%;
   min-height: 108px;
   resize: vertical;
-}
-
-:root[data-theme="dark"] body[data-dense-route-group="partner-admin-operations"] > main {
+}:root[data-theme="dark"] body[data-dense-route-group="partner-admin-operations"] > main {
   color: var(--qv-text);
-}
-
-:root[data-theme="dark"] body[data-dense-route-group="partner-admin-operations"] > main :where(
+}:root[data-theme="dark"] body[data-dense-route-group="partner-admin-operations"] > main :where(
   [class*="panel"],
   [class*="card"],
   [class*="form"],
@@ -68,46 +51,38 @@ body[data-dense-route-group="partner-admin-operations"] > main textarea {
   [class*="notice"],
   [class*="metric"]
 ) {
-  background: var(--qv-surface) !important;
-  border-color: var(--qv-border) !important;
-  color: var(--qv-text) !important;
-}
-
-:root[data-theme="dark"] body[data-dense-route-group="partner-admin-operations"] > main :where(
+  background: var(--qv-surface);
+  border-color: var(--qv-border);
+  color: var(--qv-text);
+}:root[data-theme="dark"] body[data-dense-route-group="partner-admin-operations"] > main :where(
   h1, h2, h3, h4, strong, b, label, dt
 ) {
-  color: var(--qv-text) !important;
-}
-
-:root[data-theme="dark"] body[data-dense-route-group="partner-admin-operations"] > main :where(
+  color: var(--qv-text);
+}:root[data-theme="dark"] body[data-dense-route-group="partner-admin-operations"] > main :where(
   p, li, dd, small, em, [class*="muted"], [class*="meta"]
 ) {
-  color: var(--qv-text-muted) !important;
-}
-
-:root[data-theme="dark"] body[data-dense-route-group="partner-admin-operations"] > main :where(input, select, textarea) {
-  background: var(--qv-surface-soft) !important;
-  border-color: var(--qv-border-strong) !important;
-  color: var(--qv-text) !important;
-}
-
-@media (max-width: 1100px) {
+  color: var(--qv-text-muted);
+}:root[data-theme="dark"] body[data-dense-route-group="partner-admin-operations"] > main :where(input, select, textarea) {
+  background: var(--qv-surface-soft);
+  border-color: var(--qv-border-strong);
+  color: var(--qv-text);
+}@media (max-width: 1100px) {
   body[data-dense-route-group="partner-admin-operations"] > main {
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   body[data-dense-route-group="partner-admin-operations"] > main > :where([class*="sidebar"], aside:first-child) {
-    position: static !important;
-    inset: auto !important;
-    width: 100% !important;
-    max-width: none !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow: visible !important;
+    position: static;
+    inset: auto;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
   }
 
   body[data-dense-route-group="partner-admin-operations"] > main > :where([class*="sidebar"], aside:first-child) nav {
-    display: flex !important;
+    display: flex;
     gap: 8px;
     max-width: 100%;
     overflow-x: auto;
@@ -122,7 +97,7 @@ body[data-dense-route-group="partner-admin-operations"] > main textarea {
     [class*="adminGrid"],
     [class*="grid"]
   ) {
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   body[data-dense-route-group="partner-admin-operations"] > main :where(
@@ -130,7 +105,7 @@ body[data-dense-route-group="partner-admin-operations"] > main textarea {
     [class*="stats"],
     [class*="summaryGrid"]
   ) {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   body[data-dense-route-group="partner-admin-operations"] > main :where(
@@ -140,11 +115,9 @@ body[data-dense-route-group="partner-admin-operations"] > main textarea {
     [class*="actions"],
     [class*="toolbar"]
   ) {
-    flex-wrap: wrap !important;
+    flex-wrap: wrap;
   }
-}
-
-@media (max-width: 700px) {
+}@media (max-width: 700px) {
   body[data-dense-route-group="partner-admin-operations"] > main :where(
     [class*="metrics"],
     [class*="stats"],
@@ -152,7 +125,7 @@ body[data-dense-route-group="partner-admin-operations"] > main textarea {
     [class*="form"],
     [class*="row"]
   ) {
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   body[data-dense-route-group="partner-admin-operations"] > main :where(
@@ -161,8 +134,8 @@ body[data-dense-route-group="partner-admin-operations"] > main textarea {
     [class*="content"],
     [class*="console"]
   ) {
-    padding-inline: 14px !important;
-    padding-block-end: 96px !important;
+    padding-inline: 14px;
+    padding-block-end: 96px;
   }
 
   body[data-dense-route-group="partner-admin-operations"] > main :where(
@@ -185,4 +158,5 @@ body[data-dense-route-group="partner-admin-operations"] > main textarea {
   ) > :where(button, a) {
     flex: 1 1 140px;
   }
+}
 }

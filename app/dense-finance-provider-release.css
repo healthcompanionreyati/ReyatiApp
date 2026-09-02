@@ -1,29 +1,20 @@
-/* Release contract for dense finance and provider workspaces.
-   Route scoping prevents legacy module overrides from leaking into other journeys. */
-body[data-dense-route-group="finance-provider"] > main {
+/* qv-token-migrated: legacy component surfaces use the shared theme contract. */@layer legacy {/* Release contract for dense finance and provider workspaces.
+   Route scoping prevents legacy module overrides from leaking into other journeys. */body[data-dense-route-group="finance-provider"] > main {
   width: 100%;
   min-width: 0;
   min-height: 100dvh;
   overflow-x: clip;
-}
-
-body[data-dense-route-group="finance-provider"] > main *,
+}body[data-dense-route-group="finance-provider"] > main *,
 body[data-dense-route-group="finance-provider"] > main *::before,
 body[data-dense-route-group="finance-provider"] > main *::after {
   min-width: 0;
-}
-
-body[data-dense-route-group="finance-provider"] > main :where(
+}body[data-dense-route-group="finance-provider"] > main :where(
   h1, h2, h3, h4, p, li, dd, dt, label, button, a, span, strong
 ) {
   overflow-wrap: anywhere;
-}
-
-body[data-dense-route-group="finance-provider"] > main :where(input, select, textarea, button) {
+}body[data-dense-route-group="finance-provider"] > main :where(input, select, textarea, button) {
   max-width: 100%;
-}
-
-body[data-dense-route-group="finance-provider"] > main :where(
+}body[data-dense-route-group="finance-provider"] > main :where(
   [class*="workspace"],
   [class*="content"],
   [class*="console"]
@@ -31,9 +22,7 @@ body[data-dense-route-group="finance-provider"] > main :where(
   width: min(100%, 1280px);
   max-width: 100%;
   margin-inline: auto;
-}
-
-body[data-dense-route-group="finance-provider"] > main :where(
+}body[data-dense-route-group="finance-provider"] > main :where(
   [class*="table"],
   [class*="register"],
   [class*="timeline"],
@@ -42,13 +31,9 @@ body[data-dense-route-group="finance-provider"] > main :where(
   [class*="list"]
 ) {
   max-width: 100%;
-}
-
-:root[data-theme="dark"] body[data-dense-route-group="finance-provider"] > main {
+}:root[data-theme="dark"] body[data-dense-route-group="finance-provider"] > main {
   color: var(--qv-text);
-}
-
-:root[data-theme="dark"] body[data-dense-route-group="finance-provider"] > main :where(
+}:root[data-theme="dark"] body[data-dense-route-group="finance-provider"] > main :where(
   [class*="panel"],
   [class*="card"],
   [class*="boundary"],
@@ -59,28 +44,20 @@ body[data-dense-route-group="finance-provider"] > main :where(
   [class*="detail"],
   [class*="notice"]
 ) {
-  background: var(--qv-surface) !important;
-  border-color: var(--qv-border) !important;
-  color: var(--qv-text) !important;
-}
-
-:root[data-theme="dark"] body[data-dense-route-group="finance-provider"] > main :where(
+  background: var(--qv-surface);
+  border-color: var(--qv-border);
+  color: var(--qv-text);
+}:root[data-theme="dark"] body[data-dense-route-group="finance-provider"] > main :where(
   h1, h2, h3, h4, strong, label, dt
 ) {
-  color: var(--qv-text) !important;
-}
-
-:root[data-theme="dark"] body[data-dense-route-group="finance-provider"] > main :where(p, li, dd, small, [class*="meta"], [class*="muted"]) {
-  color: var(--qv-text-muted) !important;
-}
-
-:root[data-theme="dark"] body[data-dense-route-group="finance-provider"] > main :where(input, select, textarea) {
-  background: var(--qv-surface-soft) !important;
-  border-color: var(--qv-border-strong) !important;
-  color: var(--qv-text) !important;
-}
-
-@media (max-width: 1020px) {
+  color: var(--qv-text);
+}:root[data-theme="dark"] body[data-dense-route-group="finance-provider"] > main :where(p, li, dd, small, [class*="meta"], [class*="muted"]) {
+  color: var(--qv-text-muted);
+}:root[data-theme="dark"] body[data-dense-route-group="finance-provider"] > main :where(input, select, textarea) {
+  background: var(--qv-surface-soft);
+  border-color: var(--qv-border-strong);
+  color: var(--qv-text);
+}@media (max-width: 1020px) {
   body[data-dense-route-group="finance-provider"] > main :where(
     [class*="workspace"],
     [class*="layout"],
@@ -88,7 +65,7 @@ body[data-dense-route-group="finance-provider"] > main :where(
     [class*="adminGrid"],
     [class*="caseWork"]
   ) {
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   body[data-dense-route-group="finance-provider"] > main :where(
@@ -97,7 +74,7 @@ body[data-dense-route-group="finance-provider"] > main :where(
     [class*="metrics"],
     [class*="week"]
   ) {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   body[data-dense-route-group="finance-provider"] > main :where(
@@ -108,11 +85,9 @@ body[data-dense-route-group="finance-provider"] > main :where(
     [class*="detailHead"],
     [class*="caseHeader"]
   ) {
-    flex-wrap: wrap !important;
+    flex-wrap: wrap;
   }
-}
-
-@media (max-width: 680px) {
+}@media (max-width: 680px) {
   body[data-dense-route-group="finance-provider"] > main :where(
     [class*="grid"],
     [class*="cards"],
@@ -121,7 +96,7 @@ body[data-dense-route-group="finance-provider"] > main :where(
     [class*="form"],
     [class*="row"]
   ) {
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   body[data-dense-route-group="finance-provider"] > main :where(
@@ -129,8 +104,8 @@ body[data-dense-route-group="finance-provider"] > main :where(
     [class*="workspace"],
     [class*="console"]
   ) {
-    padding-inline: 14px !important;
-    padding-block-end: 96px !important;
+    padding-inline: 14px;
+    padding-block-end: 96px;
   }
 
   body[data-dense-route-group="finance-provider"] > main :where(
@@ -148,4 +123,5 @@ body[data-dense-route-group="finance-provider"] > main :where(
   body[data-dense-route-group="finance-provider"] > main :where([class*="actions"], [class*="toolbar"]) > :where(button, a) {
     flex: 1 1 150px;
   }
+}
 }

@@ -1,281 +1,203 @@
-/* Final route contracts. This file intentionally loads last so legacy prototype
-   presentation cannot collapse production workspaces or reduce text contrast. */
-
-:where(.wallet-shell, .providers-shell, .provider-live-shell, .audit-shell, .wallet-operations-experience, .live-admin-shell, .ops-health-shell, .orgops-shell, .account-profile-experience) {
+/* qv-token-migrated: legacy component surfaces use the shared theme contract. */@layer legacy {/* Final route contracts. This file intentionally loads last so legacy prototype
+   presentation cannot collapse production workspaces or reduce text contrast. */:where(.wallet-shell, .providers-shell, .provider-live-shell, .audit-shell, .wallet-operations-experience, .live-admin-shell, .ops-health-shell, .orgops-shell, .account-profile-experience) {
   max-width: 100%;
   overflow-x: clip;
-}
-
-:where(.wallet-shell, .providers-shell, .provider-live-shell, .audit-shell, .wallet-operations-experience, .live-admin-shell, .ops-health-shell, .orgops-shell, .account-profile-experience) *,
+}:where(.wallet-shell, .providers-shell, .provider-live-shell, .audit-shell, .wallet-operations-experience, .live-admin-shell, .ops-health-shell, .orgops-shell, .account-profile-experience) *,
 :where(.wallet-shell, .providers-shell, .provider-live-shell, .audit-shell, .wallet-operations-experience, .live-admin-shell, .ops-health-shell, .orgops-shell, .account-profile-experience) *::before,
 :where(.wallet-shell, .providers-shell, .provider-live-shell, .audit-shell, .wallet-operations-experience, .live-admin-shell, .ops-health-shell, .orgops-shell, .account-profile-experience) *::after {
   min-width: 0;
-}
-
-/* Patient health records */
-.wallet-shell .wallet-hero {
-  width: min(1280px, calc(100% - 40px)) !important;
+}/* Patient health records */.wallet-shell .wallet-hero {
+  width: min(1280px, calc(100% - 40px));
   min-height: 280px;
-  margin: 24px auto 0 !important;
-  padding: clamp(36px, 5vw, 64px) !important;
-  display: grid !important;
+  margin: 24px auto 0;
+  padding: clamp(36px, 5vw, 64px);
+  display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end !important;
+  align-items: end;
   gap: 28px;
-  border-radius: 30px !important;
-  background: linear-gradient(118deg, #082f42 0%, #064b62 70%, #087f91 125%) !important;
-  color: #fff !important;
-}
-
-.wallet-shell .wallet-hero > div:first-child { max-width: 760px; }
-.wallet-shell .wallet-hero :is(h1, h2, b, strong) { color: #fff !important; }
-.wallet-shell .wallet-hero :is(p, span, small) { color: #d6e9ee !important; opacity: 1 !important; }
-.wallet-shell .wallet-hero > div:first-child > p { color: #64d5e2 !important; }
-.wallet-shell .wallet-hero-actions { position: relative; z-index: 2; align-self: end; }
-.wallet-shell :is(.wallet-notice, .wallet-delegated-note, .wallet-content) {
-  width: min(1180px, calc(100% - 40px)) !important;
-  margin-inline: auto !important;
-}
-.wallet-shell .wallet-notice { margin-block-start: 20px !important; }
-.wallet-shell .wallet-content { padding-block: 42px 110px !important; }
-.wallet-shell .wallet-live-heading { align-items: end; gap: 18px; }
-.wallet-shell .wallet-live-heading label { width: min(100%, 320px); }
-.wallet-shell .wallet-live-state { min-height: 240px; }
-
-/* Provider discovery */
-.providers-shell .provider-search-hero {
-  width: 100% !important;
-  min-height: 320px !important;
-  margin: 0 !important;
-  padding: clamp(42px, 6vw, 76px) clamp(20px, 7vw, 96px) !important;
-  display: flex !important;
-  align-items: center !important;
-  overflow: hidden !important;
-  border-radius: 0 !important;
-  background: linear-gradient(118deg, #082f42 0%, #064b62 72%, #087f91 130%) !important;
-}
-.providers-shell .provider-search-hero > div { width: min(1220px, 100%) !important; margin-inline: auto !important; }
-.providers-shell .provider-search-hero :is(h1, h2, b, strong) { color: #fff !important; }
-.providers-shell .provider-search-hero > div > :is(p, span) { color: #d6e9ee !important; opacity: 1 !important; }
-.providers-shell .provider-search-hero > div > p { color: #64d5e2 !important; }
-.providers-shell .provider-search-hero label { color: #173b4d !important; }
-.providers-shell .provider-search-hero label :is(input, b) { color: #173b4d !important; }
-.providers-shell .provider-search-stats { position: relative; z-index: 2; }
-.providers-shell .providers-workspace { width: min(1220px, calc(100% - 40px)) !important; margin-inline: auto !important; }
-.providers-shell .provider-results { grid-template-columns: minmax(0, 1fr) minmax(270px, 310px) !important; gap: 20px !important; }
-.providers-shell .trust-panel {
+  border-radius: 30px;
+  background: var(--qv-inverse-surface);
+  --qv-local-muted: var(--qv-inverse-muted);
+  --qv-local-text: var(--qv-inverse-text);
+  color: var(--qv-local-text, var(--qv-text));
+}.wallet-shell .wallet-hero > div:first-child { max-width: 760px; }.wallet-shell .wallet-hero :is(h1, h2, b, strong) { color: var(--qv-local-text, var(--qv-text)); }.wallet-shell .wallet-hero :is(p, span, small) { color: var(--qv-local-text, var(--qv-text)); opacity: 1; }.wallet-shell .wallet-hero > div:first-child > p { color: var(--qv-local-text, var(--qv-text)); }.wallet-shell .wallet-hero-actions { position: relative; z-index: 2; align-self: end; }.wallet-shell :is(.wallet-notice, .wallet-delegated-note, .wallet-content) {
+  width: min(1180px, calc(100% - 40px));
+  margin-inline: auto;
+}.wallet-shell .wallet-notice { margin-block-start: 20px; }.wallet-shell .wallet-content { padding-block: 42px 110px; }.wallet-shell .wallet-live-heading { align-items: end; gap: 18px; }.wallet-shell .wallet-live-heading label { width: min(100%, 320px); }.wallet-shell .wallet-live-state { min-height: 240px; }/* Provider discovery */.providers-shell .provider-search-hero {
+  width: 100%;
+  min-height: 320px;
+  margin: 0;
+  padding: clamp(42px, 6vw, 76px) clamp(20px, 7vw, 96px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 0;
+  background: var(--qv-inverse-surface);
+  --qv-local-muted: var(--qv-inverse-muted);
+  --qv-local-text: var(--qv-inverse-text);
+}.providers-shell .provider-search-hero > div { width: min(1220px, 100%); margin-inline: auto; }.providers-shell .provider-search-hero :is(h1, h2, b, strong) { color: var(--qv-local-text, var(--qv-text)); }.providers-shell .provider-search-hero > div > :is(p, span) { color: var(--qv-local-text, var(--qv-text)); opacity: 1; }.providers-shell .provider-search-hero > div > p { color: var(--qv-local-text, var(--qv-text)); }.providers-shell .provider-search-hero label { color: var(--qv-local-text, var(--qv-text)); }.providers-shell .provider-search-hero label :is(input, b) { color: var(--qv-local-text, var(--qv-text)); }.providers-shell .provider-search-stats { position: relative; z-index: 2; }.providers-shell .providers-workspace { width: min(1220px, calc(100% - 40px)); margin-inline: auto; }.providers-shell .provider-results { grid-template-columns: minmax(0, 1fr) minmax(270px, 310px); gap: 20px; }.providers-shell .trust-panel {
   position: sticky;
   top: 92px;
-  background: #082f42 !important;
-  color: #fff !important;
-}
-.providers-shell .trust-panel :is(h2, h3, b, strong) { color: #fff !important; }
-.providers-shell .trust-panel :is(p, small) { color: #c8dde4 !important; opacity: 1 !important; }
-.providers-shell .trust-panel li { border-color: rgba(255,255,255,.14) !important; background: rgba(255,255,255,.06) !important; }
-
-/* Provider console */
-.provider-shell.provider-live-shell {
+  background: var(--qv-inverse-surface);
+  --qv-local-muted: var(--qv-inverse-muted);
+  --qv-local-text: var(--qv-inverse-text);
+  color: var(--qv-local-text, var(--qv-text));
+}.providers-shell .trust-panel :is(h2, h3, b, strong) { color: var(--qv-local-text, var(--qv-text)); }.providers-shell .trust-panel :is(p, small) { color: var(--qv-local-text, var(--qv-text)); opacity: 1; }.providers-shell .trust-panel li { border-color: var(--qv-border); background: var(--qv-surface); --qv-local-muted: var(--qv-text-soft); --qv-local-text: var(--qv-text); }/* Provider console */.provider-shell.provider-live-shell {
   width: 100%;
-  display: grid !important;
-  grid-template-columns: 280px minmax(0, 1fr) !important;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
   align-items: stretch;
-}
-.provider-live-shell .provider-sidebar {
-  position: sticky !important;
+}.provider-live-shell .provider-sidebar {
+  position: sticky;
   inset-block-start: 0;
-  width: 280px !important;
+  width: 280px;
   height: 100dvh;
   overflow-y: auto;
-}
-.provider-live-shell .provider-main { width: 100% !important; margin: 0 !important; }
-.provider-live-shell .provider-workspace { width: min(100%, 1440px) !important; margin-inline: auto !important; }
-.provider-live-shell .provider-topbar { width: 100%; }
-.provider-live-shell .provider-quick-launch { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.provider-live-shell .metric-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-
-/* Audit ledger: the legacy fixed sidebar previously removed itself from layout
-   and allowed the main column to shrink to a sliver. Keep both columns in flow. */
-.audit-shell {
+}.provider-live-shell .provider-main { width: 100%; margin: 0; }.provider-live-shell .provider-workspace { width: min(100%, 1440px); margin-inline: auto; }.provider-live-shell .provider-topbar { width: 100%; }.provider-live-shell .provider-quick-launch { grid-template-columns: repeat(4, minmax(0, 1fr)); }.provider-live-shell .metric-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }/* Audit ledger: the legacy fixed sidebar previously removed itself from layout
+   and allowed the main column to shrink to a sliver. Keep both columns in flow. */.audit-shell {
   width: 100%;
   min-height: 100dvh;
-  display: grid !important;
-  grid-template-columns: 260px minmax(0, 1fr) !important;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
   align-items: stretch;
-}
-.audit-shell .audit-sidebar {
-  position: sticky !important;
-  inset: 0 auto auto 0 !important;
-  width: 260px !important;
+}.audit-shell .audit-sidebar {
+  position: sticky;
+  inset: 0 auto auto 0;
+  width: 260px;
   height: 100dvh;
   overflow-y: auto;
-}
-.audit-shell .audit-main {
+}.audit-shell .audit-main {
   grid-column: 2;
-  width: 100% !important;
-  margin-inline-start: 0 !important;
-}
-.audit-shell .audit-workspace { width: min(100%, 1440px) !important; margin-inline: auto !important; padding: clamp(24px, 3vw, 44px) !important; }
-.audit-shell .audit-heading { align-items: end; gap: 20px; }
-.audit-shell .audit-heading > div { flex: 1 1 auto; max-width: 780px; }
-.audit-shell .audit-heading h1 { max-width: 18ch; font-size: clamp(34px, 4vw, 56px) !important; line-height: 1.03 !important; }
-.audit-shell .audit-live-filters { grid-template-columns: minmax(220px, 1fr) minmax(180px, .7fr) minmax(160px, .5fr) auto; }
-.audit-shell .audit-layout { grid-template-columns: minmax(0, 1.5fr) minmax(320px, .72fr) !important; }
-.audit-shell .event-panel { overflow-x: auto; }
-.audit-shell .event-table { min-width: 760px; }
-
-/* Platform overview and operational health. The original fixed-position rules
+  width: 100%;
+  margin-inline-start: 0;
+}.audit-shell .audit-workspace { width: min(100%, 1440px); margin-inline: auto; padding: clamp(24px, 3vw, 44px); }.audit-shell .audit-heading { align-items: end; gap: 20px; }.audit-shell .audit-heading > div { flex: 1 1 auto; max-width: 780px; }.audit-shell .audit-heading h1 { max-width: 18ch; font-size: clamp(34px, 4vw, 56px); line-height: 1.03; }.audit-shell .audit-live-filters { grid-template-columns: minmax(220px, 1fr) minmax(180px, .7fr) minmax(160px, .5fr) auto; }.audit-shell .audit-layout { grid-template-columns: minmax(0, 1.5fr) minmax(320px, .72fr); }.audit-shell .event-panel { overflow-x: auto; }.audit-shell .event-table { min-width: 760px; }/* Platform overview and operational health. The original fixed-position rules
    are overridden here so every workspace keeps its navigation and content in
-   the same layout flow at desktop widths. */
-.admin-shell.live-admin-shell,
+   the same layout flow at desktop widths. */.admin-shell.live-admin-shell,
 .ops-health-shell,
 .orgops-shell {
   width: 100%;
   min-height: 100dvh;
-  display: grid !important;
-  grid-template-columns: 280px minmax(0, 1fr) !important;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
   align-items: stretch;
-}
-.live-admin-shell .live-admin-sidebar,
+}.live-admin-shell .live-admin-sidebar,
 .ops-health-shell .ops-health-side,
 .orgops-shell .orgops-sidebar {
-  position: sticky !important;
-  inset: 0 auto auto 0 !important;
-  width: 280px !important;
+  position: sticky;
+  inset: 0 auto auto 0;
+  width: 280px;
   height: 100dvh;
   overflow-y: auto;
-}
-.live-admin-shell .admin-main,
+}.live-admin-shell .admin-main,
 .ops-health-shell .ops-health-main,
 .orgops-shell .orgops-main {
   grid-column: 2;
-  width: 100% !important;
+  width: 100%;
   min-width: 0;
-  margin-inline-start: 0 !important;
-}
-.live-admin-shell .admin-workspace,
+  margin-inline-start: 0;
+}.live-admin-shell .admin-workspace,
 .ops-health-shell .ops-health-workspace,
 .orgops-shell .orgops-content {
-  width: min(100%, 1480px) !important;
-  max-width: 1480px !important;
-  margin-inline: auto !important;
-  padding: clamp(24px, 3vw, 46px) !important;
-}
-.live-admin-shell :is(.admin-heading, .admin-security-note, .admin-panel, .admin-live-state),
+  width: min(100%, 1480px);
+  max-width: 1480px;
+  margin-inline: auto;
+  padding: clamp(24px, 3vw, 46px);
+}.live-admin-shell :is(.admin-heading, .admin-security-note, .admin-panel, .admin-live-state),
 .ops-health-shell :is(.ops-health-heading, .ops-health-banner, .ops-health-panel, .ops-health-state),
 .orgops-shell :is(.orgops-title, .orgops-create, .orgops-policy, .orgops-list, .orgops-state, .orgops-bootstrap) {
   min-width: 0;
-}
-.live-admin-shell :is(.admin-topbar b, .admin-role b, .admin-verification-link b, .admin-heading span, .admin-security-note p, .admin-panel p, .admin-panel small),
+}.live-admin-shell :is(.admin-topbar b, .admin-role b, .admin-verification-link b, .admin-heading span, .admin-security-note p, .admin-panel p, .admin-panel small),
 .ops-health-shell :is(.ops-health-top b, .ops-health-role b, .ops-health-heading span, .ops-health-banner p, .ops-health-panel p, .ops-health-panel small),
 .orgops-shell :is(.orgops-main header b, .orgops-title span, .orgops-create label, .orgops-policy p, .orgops-list p) {
-  font-size: max(12px, .78rem) !important;
-  line-height: 1.55 !important;
-}
-.live-admin-shell .admin-heading h1,
+  font-size: max(12px, .78rem);
+  line-height: 1.55;
+}.live-admin-shell .admin-heading h1,
 .ops-health-shell .ops-health-heading h1,
 .orgops-shell .orgops-title h1 {
-  font-size: clamp(34px, 4vw, 56px) !important;
-  line-height: 1.04 !important;
+  font-size: clamp(34px, 4vw, 56px);
+  line-height: 1.04;
   text-wrap: balance;
-}
-.live-admin-shell :is(.admin-metrics, .live-admin-metrics),
+}.live-admin-shell :is(.admin-metrics, .live-admin-metrics),
 .ops-health-shell .ops-health-metrics {
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-}
-.live-admin-shell :is(.admin-dashboard-grid, .live-admin-grid),
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}.live-admin-shell :is(.admin-dashboard-grid, .live-admin-grid),
 .ops-health-shell .ops-health-grid,
 .orgops-shell .orgops-grid {
-  gap: 18px !important;
-}
-.orgops-shell .orgops-invite { grid-template-columns: minmax(180px, .8fr) minmax(240px, 1.2fr) auto auto; }
-.orgops-shell .orgops-list { overflow-x: auto; }
-
-/* Account profile remains readable and usable when navigation or translated
-   labels become wider than the original prototype expected. */
-.account-profile-experience > header,
+  gap: 18px;
+}.orgops-shell .orgops-invite { grid-template-columns: minmax(180px, .8fr) minmax(240px, 1.2fr) auto auto; }.orgops-shell .orgops-list { overflow-x: auto; }/* Account profile remains readable and usable when navigation or translated
+   labels become wider than the original prototype expected. */.account-profile-experience > header,
 .account-profile-experience > section,
-.account-profile-experience > div { min-width: 0; }
-.account-profile-experience img { height: auto; object-fit: contain; }
-
-/* Dark theme keeps readable hierarchy on surfaces that were originally hard-coded. */
-:root[data-theme="dark"] .wallet-shell :is(.wallet-notice, .wallet-live-state, .wallet-live-heading label),
+.account-profile-experience > div { min-width: 0; }.account-profile-experience img { height: auto; object-fit: contain; }/* Dark theme keeps readable hierarchy on surfaces that were originally hard-coded. */:root[data-theme="dark"] .wallet-shell :is(.wallet-notice, .wallet-live-state, .wallet-live-heading label),
 :root[data-theme="dark"] .providers-shell :is(.provider-result, .catalog-state),
 :root[data-theme="dark"] .audit-shell :is(.audit-metrics article, .audit-live-filters, .event-panel, .event-detail),
 :root[data-theme="dark"] .provider-live-shell :is(.schedule-card, .provider-quick-launch a, .metric-grid article) {
-  border-color: var(--qv-border) !important;
-  background: var(--qv-surface) !important;
-  color: var(--qv-text) !important;
-}
-:root[data-theme="dark"] .live-admin-shell :is(.admin-heading, .admin-security-note, .admin-panel, .admin-live-state),
+  border-color: var(--qv-border);
+  background: var(--qv-surface);
+  color: var(--qv-text);
+}:root[data-theme="dark"] .live-admin-shell :is(.admin-heading, .admin-security-note, .admin-panel, .admin-live-state),
 :root[data-theme="dark"] .ops-health-shell :is(.ops-health-heading, .ops-health-banner, .ops-health-panel, .ops-health-state),
 :root[data-theme="dark"] .orgops-shell :is(.orgops-main > header, .orgops-title, .orgops-create, .orgops-policy, .orgops-list, .orgops-state, .orgops-bootstrap) {
-  border-color: var(--qv-border) !important;
-  background: var(--qv-surface) !important;
-  color: var(--qv-text) !important;
-}
-
-@media (max-width: 1180px) {
-  .provider-shell.provider-live-shell { grid-template-columns: 244px minmax(0, 1fr) !important; }
-  .provider-live-shell .provider-sidebar { width: 244px !important; }
+  border-color: var(--qv-border);
+  background: var(--qv-surface);
+  color: var(--qv-text);
+}@media (max-width: 1180px) {
+  .provider-shell.provider-live-shell { grid-template-columns: 244px minmax(0, 1fr); }
+  .provider-live-shell .provider-sidebar { width: 244px; }
   .provider-live-shell .provider-quick-launch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .audit-shell { grid-template-columns: 230px minmax(0, 1fr) !important; }
-  .audit-shell .audit-sidebar { width: 230px !important; }
-  .audit-shell .audit-layout { grid-template-columns: 1fr !important; }
+  .audit-shell { grid-template-columns: 230px minmax(0, 1fr); }
+  .audit-shell .audit-sidebar { width: 230px; }
+  .audit-shell .audit-layout { grid-template-columns: 1fr; }
   .audit-shell .event-detail { position: static; }
   .admin-shell.live-admin-shell,
   .ops-health-shell,
-  .orgops-shell { grid-template-columns: 244px minmax(0, 1fr) !important; }
+  .orgops-shell { grid-template-columns: 244px minmax(0, 1fr); }
   .live-admin-shell .live-admin-sidebar,
   .ops-health-shell .ops-health-side,
-  .orgops-shell .orgops-sidebar { width: 244px !important; }
+  .orgops-shell .orgops-sidebar { width: 244px; }
   .live-admin-shell :is(.admin-metrics, .live-admin-metrics),
-  .ops-health-shell .ops-health-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .ops-health-shell .ops-health-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .live-admin-shell :is(.admin-dashboard-grid, .live-admin-grid),
   .ops-health-shell .ops-health-grid,
-  .orgops-shell .orgops-grid { grid-template-columns: 1fr !important; }
+  .orgops-shell .orgops-grid { grid-template-columns: 1fr; }
   .orgops-shell .orgops-invite { grid-template-columns: 1fr 1fr; }
-}
-
-@media (max-width: 900px) {
-  .wallet-shell .wallet-hero { grid-template-columns: 1fr; align-items: start !important; }
+}@media (max-width: 900px) {
+  .wallet-shell .wallet-hero { grid-template-columns: 1fr; align-items: start; }
   .wallet-shell .wallet-hero-actions { justify-content: start; }
-  .providers-shell .provider-results { grid-template-columns: 1fr !important; }
+  .providers-shell .provider-results { grid-template-columns: 1fr; }
   .providers-shell .trust-panel { position: static; }
   .provider-shell.provider-live-shell,
-  .audit-shell { display: block !important; }
+  .audit-shell { display: block; }
   .provider-live-shell .provider-sidebar,
-  .audit-shell .audit-sidebar { display: none !important; }
+  .audit-shell .audit-sidebar { display: none; }
   .provider-live-shell .provider-main,
-  .audit-shell .audit-main { width: 100% !important; margin: 0 !important; }
+  .audit-shell .audit-main { width: 100%; margin: 0; }
   .admin-shell.live-admin-shell,
   .ops-health-shell,
-  .orgops-shell { display: block !important; }
+  .orgops-shell { display: block; }
   .live-admin-shell .live-admin-sidebar,
   .ops-health-shell .ops-health-side,
   .orgops-shell .orgops-sidebar {
-    position: relative !important;
-    width: 100% !important;
+    position: relative;
+    width: 100%;
     height: auto;
     max-height: none;
   }
   .live-admin-shell .admin-main,
   .ops-health-shell .ops-health-main,
-  .orgops-shell .orgops-main { width: 100% !important; margin: 0 !important; }
-  .live-admin-shell .live-admin-sidebar { padding: 18px !important; }
+  .orgops-shell .orgops-main { width: 100%; margin: 0; }
+  .live-admin-shell .live-admin-sidebar { padding: 18px; }
   .live-admin-shell .admin-sidebar-foot,
   .ops-health-shell .ops-health-privacy,
-  .orgops-shell .orgops-sidebar > div:last-child { display: none !important; }
+  .orgops-shell .orgops-sidebar > div:last-child { display: none; }
   .ops-health-shell .ops-health-side nav,
   .orgops-shell .orgops-sidebar nav { display: flex; overflow-x: auto; }
   .orgops-shell .orgops-invite { grid-template-columns: 1fr; }
   .audit-shell .audit-live-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 640px) {
+}@media (max-width: 640px) {
   .wallet-shell .wallet-hero,
   .wallet-shell :is(.wallet-notice, .wallet-delegated-note, .wallet-content),
-  .providers-shell .providers-workspace { width: calc(100% - 24px) !important; }
-  .wallet-shell .wallet-hero { min-height: 0; margin-top: 12px !important; padding: 30px 20px !important; border-radius: 22px !important; }
+  .providers-shell .providers-workspace { width: calc(100% - 24px); }
+  .wallet-shell .wallet-hero { min-height: 0; margin-top: 12px; padding: 30px 20px; border-radius: 22px; }
   .wallet-shell .wallet-hero-actions { width: 100%; }
   .wallet-shell .wallet-hero-actions a { flex: 1 1 100%; }
   .wallet-shell .wallet-live-heading { align-items: stretch; flex-direction: column; }
@@ -285,25 +207,24 @@
   .audit-shell .audit-live-filters { grid-template-columns: 1fr; }
   .audit-shell .audit-heading { align-items: stretch; flex-direction: column; }
   .audit-shell .audit-heading > button { width: 100%; }
-  .audit-shell .audit-workspace { padding: 20px 14px 96px !important; }
+  .audit-shell .audit-workspace { padding: 20px 14px 96px; }
   .live-admin-shell .admin-workspace,
   .ops-health-shell .ops-health-workspace,
-  .orgops-shell .orgops-content { padding: 20px 14px 96px !important; }
+  .orgops-shell .orgops-content { padding: 20px 14px 96px; }
   .live-admin-shell :is(.admin-metrics, .live-admin-metrics),
-  .ops-health-shell .ops-health-metrics { grid-template-columns: 1fr !important; }
+  .ops-health-shell .ops-health-metrics { grid-template-columns: 1fr; }
   .live-admin-shell .admin-heading,
   .ops-health-shell .ops-health-heading,
-  .orgops-shell .orgops-title { align-items: stretch !important; flex-direction: column; }
+  .orgops-shell .orgops-title { align-items: stretch; flex-direction: column; }
   .live-admin-shell .admin-heading > button,
   .ops-health-shell .ops-health-heading > button,
   .orgops-shell .orgops-title > button { width: 100%; }
-}
-
-@media (prefers-reduced-motion: reduce) {
+}@media (prefers-reduced-motion: reduce) {
   :where(.wallet-shell, .providers-shell, .provider-live-shell, .audit-shell, .wallet-operations-experience, .live-admin-shell, .ops-health-shell, .orgops-shell, .account-profile-experience) *,
   :where(.wallet-shell, .providers-shell, .provider-live-shell, .audit-shell, .wallet-operations-experience, .live-admin-shell, .ops-health-shell, .orgops-shell, .account-profile-experience) *::before,
   :where(.wallet-shell, .providers-shell, .provider-live-shell, .audit-shell, .wallet-operations-experience, .live-admin-shell, .ops-health-shell, .orgops-shell, .account-profile-experience) *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
+    animation-duration: .01ms;
+    transition-duration: .01ms;
   }
+}
 }

@@ -1,6 +1,7 @@
-.family-modal {
+/* qv-token-migrated: legacy component surfaces use the shared theme contract. */@layer legacy {.family-modal {
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
+}
 }

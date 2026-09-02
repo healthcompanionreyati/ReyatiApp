@@ -39,6 +39,7 @@ function harness(locale = "en") {
     exports,
     require(name) {
       if (name === "react") return hooks;
+      if (name.endsWith("/ModalLayer")) return { default: ({ children }) => React.createElement("dialog", { open: true }, children) };
       if (name.endsWith("/ConfirmActionDialog")) return { default: () => null };
       if (name.endsWith("/useReyatiLocale")) return { useReyatiLocale: () => [locale, () => {}] };
       if (name.endsWith("/reyati-i18n")) return {

@@ -1,197 +1,134 @@
-/* Qivaya application-wide UI completion layer.
+/* qv-token-migrated: legacy component surfaces use the shared theme contract. */@layer legacy {/* Qivaya application-wide UI completion layer.
    This loads last and gives every routed workspace the same containment,
-   readable-theme, responsive-navigation, and interaction contract. */
-
-body[data-ui-release="complete"] {
+   readable-theme, responsive-navigation, and interaction contract. */body[data-ui-release="complete"] {
   min-width: 320px;
   background: var(--qv-bg);
   color: var(--qv-text);
   overflow-x: clip;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-}
-
-body[data-ui-release="complete"] > main {
+}body[data-ui-release="complete"] > main {
   width: 100%;
   max-width: 100%;
   min-width: 0;
   min-height: 100dvh;
   overflow-x: clip;
-}
-
-body[data-ui-release="complete"] > main,
+}body[data-ui-release="complete"] > main,
 body[data-ui-release="complete"] > main *,
 body[data-ui-release="complete"] > main *::before,
 body[data-ui-release="complete"] > main *::after {
   box-sizing: border-box;
-}
-
-body[data-ui-release="complete"] > main :where(*) {
+}body[data-ui-release="complete"] > main :where(*) {
   min-width: 0;
-}
-
-body[data-ui-release="complete"] > main :where(
+}body[data-ui-release="complete"] > main :where(
   h1, h2, h3, h4, h5, h6, p, li, dt, dd, label, legend, small,
   span, strong, b, em, a, button, code, pre
 ) {
   overflow-wrap: anywhere;
-}
-
-body[data-ui-release="complete"] > main :where(h1, h2, h3) {
+}body[data-ui-release="complete"] > main :where(h1, h2, h3) {
   text-wrap: balance;
-}
-
-body[data-ui-release="complete"] > main :where(p, li, dd) {
+}body[data-ui-release="complete"] > main :where(p, li, dd) {
   text-wrap: pretty;
-}
-
-body[data-ui-release="complete"] > main :where(img, video, canvas, svg) {
+}body[data-ui-release="complete"] > main :where(img, video, canvas, svg) {
   max-width: 100%;
-}
-
-body[data-ui-release="complete"] > main img {
+}body[data-ui-release="complete"] > main img {
   height: auto;
-}
-
-body[data-ui-release="complete"] > main :where(input, select, textarea, button) {
+}body[data-ui-release="complete"] > main :where(input, select, textarea, button) {
   max-width: 100%;
   font: inherit;
-}
-
-body[data-ui-release="complete"] > main :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+}body[data-ui-release="complete"] > main :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
   width: 100%;
   min-height: 42px;
-}
-
-body[data-ui-release="complete"] > main textarea {
+}body[data-ui-release="complete"] > main textarea {
   min-height: 112px;
   resize: vertical;
-}
-
-body[data-ui-release="complete"] > main :where(button, a, input, select, textarea):focus-visible {
+}body[data-ui-release="complete"] > main :where(button, a, input, select, textarea):focus-visible {
   outline: 3px solid color-mix(in srgb, var(--qv-primary) 68%, white);
   outline-offset: 3px;
-}
-
-body[data-ui-release="complete"] > main :where(button, [role="button"], a[class*="button"], a[class*="primary"], a[class*="secondary"]) {
+}body[data-ui-release="complete"] > main :where(button, [role="button"], a[class*="button"], a[class*="primary"], a[class*="secondary"]) {
   min-height: 44px;
-}
-
-body[data-ui-release="complete"] > main :where(p, li, dd, label, input, select, textarea) {
+}body[data-ui-release="complete"] > main :where(p, li, dd, label, input, select, textarea) {
   line-height: 1.5;
-}
-
-body[data-ui-release="complete"] > main :where(small, [class*="meta"], [class*="muted"]) {
+}body[data-ui-release="complete"] > main :where(small, [class*="meta"], [class*="muted"]) {
   line-height: 1.45;
-}
-
-body[data-ui-release="complete"] > main :where(
+}body[data-ui-release="complete"] > main :where(
   [class*="workspace"], [class*="content"], [class*="console"],
   [class*="main"], [class*="body"], [class*="layout"]
 ) {
   max-width: 100%;
-}
-
-body[data-ui-release="complete"] > main :where(
+}body[data-ui-release="complete"] > main :where(
   [class*="table"], [class*="ledger"], [class*="register"],
   [class*="history"], [class*="timeline"], [class*="queue"],
   [class*="events"], [class*="cases"], [class*="matrix"]
 ) {
   max-width: 100%;
-}
-
-body[data-ui-release="complete"] > main table {
+}body[data-ui-release="complete"] > main table {
   width: 100%;
   max-width: 100%;
   border-collapse: collapse;
-}
-
-body[data-ui-release="complete"] > main :where(dialog, [role="dialog"], [aria-modal="true"]) {
+}body[data-ui-release="complete"] > main :where(dialog, [role="dialog"], [aria-modal="true"]) {
   max-width: min(680px, calc(100vw - 32px));
   max-height: calc(100dvh - 32px);
   overflow: auto;
-}
-
-body[data-ui-release="complete"] > main :where(
+}body[data-ui-release="complete"] > main :where(
   [class*="panelHead"], [class*="cardTop"], [class*="sectionHead"],
   [class*="heading"], [class*="toolbar"], [class*="actions"],
   [class*="topActions"]
 ) {
   gap: 12px;
-}
-
-/* Fail-safe and authentication recovery states stay centered instead of
-   inheriting a stale role-console column from a prior client-side route. */
-body[data-ui-release="complete"][data-workspace-kind="auth"] > main.recovery-shell {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-  place-items: center !important;
-}
-
-body[data-ui-release="complete"][data-workspace-kind="auth"] > main.recovery-shell > .recovery-card {
-  grid-column: 1 !important;
-  width: min(560px, 100%) !important;
-}
-
-/* A reliable theme hierarchy for legacy surfaces with hard-coded colors. */
-:root[data-theme="dark"] body[data-ui-release="complete"] > main {
+}/* Fail-safe and authentication recovery states stay centered instead of
+   inheriting a stale role-console column from a prior client-side route. */body[data-ui-release="complete"][data-workspace-kind="auth"] > main.recovery-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+}body[data-ui-release="complete"][data-workspace-kind="auth"] > main.recovery-shell > .recovery-card {
+  grid-column: 1;
+  width: min(560px, 100%);
+}/* A reliable theme hierarchy for legacy surfaces with hard-coded colors. */:root[data-theme="dark"] body[data-ui-release="complete"] > main {
   background: var(--qv-bg);
   color: var(--qv-text);
-}
-
-:root[data-theme="dark"] body[data-ui-release="complete"] > main :where(
+}:root[data-theme="dark"] body[data-ui-release="complete"] > main :where(
   [class*="panel"], [class*="card"], [class*="form"], [class*="state"],
   [class*="empty"], [class*="summary"], [class*="detail"], [class*="notice"],
   [class*="metric"], [class*="boundary"], [class*="collector"],
   [class*="rehearsal"], [class*="control"], [class*="editor"]
 ) {
-  border-color: var(--qv-border) !important;
-  background-color: var(--qv-surface) !important;
-  color: var(--qv-text) !important;
-}
-
-:root[data-theme="dark"] body[data-ui-release="complete"] > main :where(
+  border-color: var(--qv-border);
+  background-color: var(--qv-surface);
+  color: var(--qv-text);
+}:root[data-theme="dark"] body[data-ui-release="complete"] > main :where(
   [class*="panel"], [class*="card"], [class*="form"], [class*="state"],
   [class*="empty"], [class*="summary"], [class*="detail"], [class*="notice"],
   [class*="metric"], [class*="boundary"], [class*="collector"],
   [class*="rehearsal"], [class*="control"], [class*="editor"]
 ) :where(h1, h2, h3, h4, h5, h6, b, strong, dt, label, legend) {
-  color: var(--qv-text) !important;
-}
-
-:root[data-theme="dark"] body[data-ui-release="complete"] > main :where(
+  color: var(--qv-text);
+}:root[data-theme="dark"] body[data-ui-release="complete"] > main :where(
   [class*="panel"], [class*="card"], [class*="form"], [class*="state"],
   [class*="empty"], [class*="summary"], [class*="detail"], [class*="notice"],
   [class*="metric"], [class*="boundary"], [class*="collector"],
   [class*="rehearsal"], [class*="control"], [class*="editor"]
 ) :where(p, li, dd, small, em, [class*="muted"], [class*="meta"]) {
-  color: var(--qv-text-soft) !important;
-  opacity: 1 !important;
-}
-
-:root[data-theme="dark"] body[data-ui-release="complete"] > main :where(input, select, textarea) {
-  border-color: var(--qv-border-strong) !important;
-  background-color: var(--qv-surface-soft) !important;
-  color: var(--qv-text) !important;
-}
-
-:root[data-theme="dark"] body[data-ui-release="complete"] > main :where(input, textarea)::placeholder {
-  color: var(--qv-text-faint) !important;
+  color: var(--qv-text-soft);
   opacity: 1;
-}
-
-:root[data-theme="dark"] body[data-ui-release="complete"] > main img[src*="qivaya-logo-primary"] {
+}:root[data-theme="dark"] body[data-ui-release="complete"] > main :where(input, select, textarea) {
+  border-color: var(--qv-border-strong);
+  background-color: var(--qv-surface-soft);
+  color: var(--qv-text);
+}:root[data-theme="dark"] body[data-ui-release="complete"] > main :where(input, textarea)::placeholder {
+  color: var(--qv-text-faint);
+  opacity: 1;
+}:root[data-theme="dark"] body[data-ui-release="complete"] > main img[src*="qivaya-logo-primary"] {
   padding: 6px 8px;
   border-radius: 9px;
-  background: #f7fbfc;
-}
-
-/* Workspace navigation remains in-flow and usable at intermediate widths. */
-@media (max-width: 1100px) {
+  background: var(--qv-surface);
+  --qv-local-muted: var(--qv-text-soft);
+  --qv-local-text: var(--qv-text);
+}/* Workspace navigation remains in-flow and usable at intermediate widths. */@media (max-width: 1100px) {
   body[data-ui-release="complete"] > main :where(
     [class*="metrics"], [class*="stats"], [class*="summaryGrid"], [class*="checks"]
   ) {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   body[data-ui-release="complete"] > main :where(
@@ -199,20 +136,17 @@ body[data-ui-release="complete"][data-workspace-kind="auth"] > main.recovery-she
     [class*="heading"], [class*="toolbar"], [class*="actions"],
     [class*="topActions"], header
   ) {
-    flex-wrap: wrap !important;
+    flex-wrap: wrap;
   }
 
   body[data-ui-release="complete"] > main :where(
     [class*="split"], [class*="dashboardGrid"], [class*="adminGrid"]
   ) {
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr);
   }
-}
-
-/* Patient navigation disappears at the tablet breakpoint. Keep the shared
+}/* Patient navigation disappears at the tablet breakpoint. Keep the shared
    role dock available through the same range so 821–940px never becomes a
-   navigation dead zone for patient, provider, partner, or admin workspaces. */
-@media (max-width: 940px) {
+   navigation dead zone for patient, provider, partner, or admin workspaces. */@media (max-width: 940px) {
   body:has(> .mobile-dock) {
     padding-block-end: calc(86px + env(safe-area-inset-bottom));
   }
@@ -222,7 +156,7 @@ body[data-ui-release="complete"][data-workspace-kind="auth"] > main.recovery-she
     inset-inline: 10px;
     inset-block-end: max(8px, env(safe-area-inset-bottom));
     z-index: 100;
-    display: grid !important;
+    display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     width: auto;
     max-width: 560px;
@@ -247,33 +181,31 @@ body[data-ui-release="complete"][data-workspace-kind="auth"] > main.recovery-she
   }
 
   body[data-ui-release="complete"] .qivaya-theme-toggle {
-    inset-inline-end: 14px !important;
-    inset-block-end: calc(86px + env(safe-area-inset-bottom)) !important;
+    inset-inline-end: 14px;
+    inset-block-end: calc(86px + env(safe-area-inset-bottom));
   }
-}
-
-@media (max-width: 900px) {
+}@media (max-width: 900px) {
   body[data-ui-release="complete"][data-workspace-kind="admin"] > main,
   body[data-ui-release="complete"][data-workspace-kind="provider"] > main,
   body[data-ui-release="complete"][data-workspace-kind="partner"] > main {
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   body[data-ui-release="complete"] > main > :where(aside, [class*="sidebar"], [class*="side"]),
   body[data-ui-release="complete"] > main > section > :where(aside, [class*="sidebar"]) {
-    position: relative !important;
-    inset: auto !important;
-    width: 100% !important;
-    max-width: none !important;
-    min-height: 0 !important;
-    height: auto !important;
-    max-height: none !important;
-    overflow: visible !important;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    height: auto;
+    max-height: none;
+    overflow: visible;
   }
 
   body[data-ui-release="complete"] > main > :where(aside, [class*="sidebar"], [class*="side"]) nav:not(.admin-navigation),
   body[data-ui-release="complete"] > main > section > :where(aside, [class*="sidebar"]) nav:not(.admin-navigation) {
-    display: flex !important;
+    display: flex;
     gap: 8px;
     width: 100%;
     max-width: 100%;
@@ -292,7 +224,7 @@ body[data-ui-release="complete"][data-workspace-kind="auth"] > main.recovery-she
     [class*="grid"], [class*="layout"], [class*="columns"], [class*="split"],
     [class*="workspaceGrid"], [class*="resultsLayout"]
   ) {
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   body[data-ui-release="complete"] > main :where(
@@ -304,21 +236,19 @@ body[data-ui-release="complete"][data-workspace-kind="auth"] > main.recovery-she
     overscroll-behavior-inline: contain;
     scrollbar-width: thin;
   }
-}
-
-@media (max-width: 640px) {
+}@media (max-width: 640px) {
   body[data-ui-release="complete"] > main :where(
     [class*="content"], [class*="workspace"], [class*="console"],
     [class*="main"], [class*="body"]
   ) {
-    padding-inline: 14px !important;
+    padding-inline: 14px;
   }
 
   body[data-ui-release="complete"] > main :where(
     [class*="metrics"], [class*="stats"], [class*="summaryGrid"],
     [class*="checks"], [class*="fields"], [class*="formGrid"], [class*="row"]
   ) {
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   body[data-ui-release="complete"] > main :where(
@@ -326,7 +256,7 @@ body[data-ui-release="complete"][data-workspace-kind="auth"] > main.recovery-she
     [class*="heading"], [class*="toolbar"], [class*="actions"],
     [class*="topActions"]
   ) {
-    align-items: stretch !important;
+    align-items: stretch;
   }
 
   body[data-ui-release="complete"] > main :where([class*="actions"], [class*="toolbar"], [class*="topActions"]) > :where(button, a) {
@@ -334,130 +264,101 @@ body[data-ui-release="complete"][data-workspace-kind="auth"] > main.recovery-she
   }
 
   body[data-ui-release="complete"] > main :where(h1) {
-    font-size: clamp(32px, 10vw, 46px) !important;
-    line-height: 1.04 !important;
+    font-size: clamp(32px, 10vw, 46px);
+    line-height: 1.04;
   }
 
   body[data-ui-release="complete"] > main :where(dialog, [role="dialog"], [aria-modal="true"]) {
-    width: calc(100vw - 20px) !important;
-    max-width: calc(100vw - 20px) !important;
-    max-height: calc(100dvh - 20px) !important;
+    width: calc(100vw - 20px);
+    max-width: calc(100vw - 20px);
+    max-height: calc(100dvh - 20px);
     margin: 10px;
-    padding: 20px !important;
+    padding: 20px;
   }
-}
-
-/* Dense audit data must remain legible without changing the information
-   density or forcing its detail panel back into the viewport. */
-body[data-ui-release="complete"][data-route="/admin/audit"] .audit-banner p,
+}/* Dense audit data must remain legible without changing the information
+   density or forcing its detail panel back into the viewport. */body[data-ui-release="complete"][data-route="/admin/audit"] .audit-banner p,
 body[data-ui-release="complete"][data-route="/admin/audit"] .audit-live-filters label,
 body[data-ui-release="complete"][data-route="/admin/audit"] .audit-metrics p,
 body[data-ui-release="complete"][data-route="/admin/audit"] .event-table > header,
 body[data-ui-release="complete"][data-route="/admin/audit"] .event-table :where(time, span, code, small, b, i, em) {
-  font-size: max(11px, .6875rem) !important;
-  line-height: 1.4 !important;
-}
-
-body[data-ui-release="complete"][data-route="/admin/audit"] .event-table > button {
+  font-size: max(11px, .6875rem);
+  line-height: 1.4;
+}body[data-ui-release="complete"][data-route="/admin/audit"] .event-table > button {
   min-height: 58px;
-}
-
-/* Explicit navigation/search contracts: avoid squeezing a grouped directory
-   into the generic horizontal sidebar strip or nesting mobile bottom gutters. */
-body[data-ui-release="complete"] .admin-navigation {
-  display: block !important;
+}/* Explicit navigation/search contracts: avoid squeezing a grouped directory
+   into the generic horizontal sidebar strip or nesting mobile bottom gutters. */body[data-ui-release="complete"] .admin-navigation {
+  display: block;
   min-width: 0;
   max-width: 100%;
   overflow-x: hidden;
-}
-
-body[data-ui-release="complete"] .admin-nav-search {
+}body[data-ui-release="complete"] .admin-nav-search {
   display: flex;
   align-items: center;
   gap: 6px;
   padding: 4px;
-}
-
-body[data-ui-release="complete"] .admin-nav-search input {
+}body[data-ui-release="complete"] .admin-nav-search input {
   flex: 1 1 0;
   width: 0;
   min-width: 0;
-}
-
-body[data-ui-release="complete"] .admin-nav-search button {
+}body[data-ui-release="complete"] .admin-nav-search button {
   flex: 0 0 40px;
   min-height: 40px;
-  border: 1px solid rgba(255, 255, 255, .2);
+  border: 1px solid var(--qv-border);
   border-radius: 10px;
   background: var(--qv-sidebar-raised);
   color: var(--qv-sidebar-text);
-}
-
-body[data-ui-release="complete"] .admin-nav-results {
+}body[data-ui-release="complete"] .admin-nav-results {
   margin: 4px 8px 10px;
   color: var(--qv-sidebar-muted);
-  font-size: 12px !important;
-}
-
-body[data-ui-release="complete"] .provider-care-search {
+  font-size: 12px;
+}body[data-ui-release="complete"] .provider-care-search {
   display: flex;
   align-items: stretch;
   gap: 10px;
   margin-block-start: 24px;
   max-width: 100%;
-}
-
-body[data-ui-release="complete"] .provider-care-search > label {
+}body[data-ui-release="complete"] .provider-care-search > label {
   flex: 1 1 0;
   min-width: 0;
   margin: 0;
   padding: 8px 12px;
-}
-
-body[data-ui-release="complete"] .provider-care-search > button {
+}body[data-ui-release="complete"] .provider-care-search > button {
   flex: 0 0 auto;
   min-height: 48px;
   padding: 10px 22px;
-  border: 1px solid #fff;
+  border: 1px solid var(--qv-border);
   border-radius: 14px;
-  background: #fff;
-  color: #123e49;
+  background: var(--qv-surface);
+  --qv-local-muted: var(--qv-text-soft);
+  --qv-local-text: var(--qv-text);
+  color: var(--qv-local-text, var(--qv-text));
   font-weight: 700;
-}
-
-body[data-ui-release="complete"] #provider-search-results {
+}body[data-ui-release="complete"] #provider-search-results {
   scroll-margin-block-start: 7rem;
-}
-
-@media (max-width: 640px) {
+}@media (max-width: 640px) {
   body[data-ui-release="complete"] .provider-care-search { flex-wrap: wrap; }
   body[data-ui-release="complete"] .provider-care-search > label { flex-basis: 100%; }
   body[data-ui-release="complete"] .provider-care-search > button { width: 100%; }
-  body[data-ui-release="complete"] .provider-care-search input { font-size: 16px !important; }
-}
-
-[dir="rtl"] body[data-ui-release="complete"] > main,
+  body[data-ui-release="complete"] .provider-care-search input { font-size: 16px; }
+}[dir="rtl"] body[data-ui-release="complete"] > main,
 body[data-ui-release="complete"] > main[dir="rtl"] {
   text-align: start;
-}
-
-@media (prefers-reduced-motion: reduce) {
+}@media (prefers-reduced-motion: reduce) {
   body[data-ui-release="complete"] > main *,
   body[data-ui-release="complete"] > main *::before,
   body[data-ui-release="complete"] > main *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
+    scroll-behavior: auto;
+    animation-duration: .01ms;
+    animation-iteration-count: 1;
+    transition-duration: .01ms;
   }
-}
-
-@media (forced-colors: active) {
+}@media (forced-colors: active) {
   body[data-ui-release="complete"] > main :where(button, a, input, select, textarea):focus-visible {
-    outline: 3px solid Highlight !important;
+    outline: 3px solid Highlight;
   }
 
   body[data-ui-release="complete"] :where(.mobile-dock, .qivaya-theme-toggle, [role="dialog"]) {
-    border: 1px solid CanvasText !important;
+    border: 1px solid CanvasText;
   }
+}
 }

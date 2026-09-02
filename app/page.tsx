@@ -134,13 +134,18 @@ export default function Home() {
 
   const displayName = user?.displayName || (ar ? "عضو كيفايا" : "Qivaya member");
 
+  const greetingName = user?.displayName?.trim();
+  const greeting = !greetingName || greetingName.includes("@") || greetingName.length > 40
+    ? (ar ? "مرحباً بك" : "Welcome back")
+    : (ar ? `مرحباً، ${greetingName}` : `Welcome, ${greetingName}`);
+
   return <main id="main-content" className={`home-experience${ar ? " arabic" : ""}`} dir={ar ? "rtl" : "ltr"}>
     <PatientHeader ar={ar} displayName={displayName} onLocaleChange={() => setLang(ar ? "en" : "ar")} active="home" />
 
     <section className="home-hero-v2">
       <div className="home-hero-copy">
         <p className="home-kicker">{ar ? "رعاية مترابطة بذكاء" : "CARE, INTELLIGENTLY CONNECTED"}</p>
-        <h1>{loading ? (ar ? "مرحباً بك في كيفايا" : "Welcome to Qivaya") : (ar ? `مرحباً، ${displayName}` : `Welcome, ${displayName}`)}</h1>
+        <h1>{loading ? (ar ? "مرحباً بك في كيفايا" : "Welcome to Qivaya") : greeting}</h1>
         <p className="home-lead">{ar ? "رعايتك ومواعيدك وسجلاتك في مساحة آمنة وواضحة، مصممة لتساعدك على معرفة الخطوة التالية." : "Your care, appointments, and records in one secure, clear workspace—designed to make the next step easy to understand."}</p>
         <div className="home-primary-actions">
           <a className="home-button primary" href="/providers">{ar ? "ابحث عن رعاية" : "Find care"}</a>
