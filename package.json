@@ -6,6 +6,11 @@
     "node": ">=22.13.0"
   },
   "scripts": {
+    "postinstall": "node scripts/image-size-security.mjs --apply",
+    "predev": "node scripts/image-size-security.mjs --verify",
+    "prebuild": "node scripts/image-size-security.mjs --verify",
+    "prestart": "node scripts/image-size-security.mjs --verify",
+    "prebuild:vercel": "node scripts/image-size-security.mjs --verify",
     "dev": "vinext dev",
     "dev:vercel": "next dev",
     "build": "vinext build",
