@@ -1,8 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
+import Icon from "@/app/ui/Icon";
+import { ActionLink, PageHeading, Workspace as QivayaWorkspace } from "@/app/ui/Workspace";
+import ui from "@/app/ui/operations.module.css";
 import styles from "@/app/appointment-journey.module.css";
 
 type Module = "document_capture" | "record_index" | "sharing_directives" | "access_history" | "data_quality";
@@ -15,49 +17,6 @@ const info = {
   sharing_directives: { path: "sharing-directives", en: "Sharing directives", ar: "توجيهات المشاركة", intro: "Record a future sharing preference without granting access to anyone." },
   access_history: { path: "access-history", en: "Wallet access history", ar: "سجل الوصول للمحفظة", intro: "Review account-owned Qivaya wallet activity and its recorded outcome." },
   data_quality: { path: "data-quality", en: "Data quality concerns", ar: "ملاحظات جودة البيانات", intro: "Flag a record detail for human review without altering a clinical source record." },
-} as const;
-
-const heroDetails = {
-  document_capture: {
-    badgeEn: "Draft review",
-    badgeAr: "مراجعة المسودة",
-    chipsEn: ["Human checked", "Metadata only", "No OCR import"],
-    chipsAr: ["بمراجعة بشرية", "بيانات وصفية فقط", "بدون OCR"],
-    summaryEn: "Check a draft before it becomes part of your wallet metadata, keeping the source record untouched.",
-    summaryAr: "راجع المسودة قبل أن تصبح جزءاً من بيانات المحفظة، مع إبقاء السجل الأصلي دون لمس.",
-  },
-  record_index: {
-    badgeEn: "Private index",
-    badgeAr: "فهرس خاص",
-    chipsEn: ["Searchable", "Source-labelled", "Personal reference"],
-    chipsAr: ["قابل للبحث", "موضح المصدر", "مرجع شخصي"],
-    summaryEn: "Create a clean map of where your records came from without duplicating the actual medical content.",
-    summaryAr: "أنشئ خريطة واضحة لمصادر سجلاتك دون نسخ المحتوى الطبي نفسه.",
-  },
-  sharing_directives: {
-    badgeEn: "Preference only",
-    badgeAr: "تفضيل فقط",
-    chipsEn: ["Future use", "No access grant", "Revocable"],
-    chipsAr: ["لاستخدام مستقبلي", "لا يمنح وصولاً", "قابل للسحب"],
-    summaryEn: "Set a sharing preference in advance while keeping control with you until a real request appears.",
-    summaryAr: "اضبط تفضيل المشاركة مسبقاً مع بقاء التحكم بيدك حتى يظهر طلب حقيقي.",
-  },
-  access_history: {
-    badgeEn: "Account-owned trace",
-    badgeAr: "أثر مملوك للحساب",
-    chipsEn: ["Recorded activity", "No extra disclosure", "Outcome visible"],
-    chipsAr: ["نشاط مسجل", "لا إفصاح إضافي", "النتيجة ظاهرة"],
-    summaryEn: "See the Qivaya wallet actions tied to your account and the outcome that was recorded.",
-    summaryAr: "اعرض أفعال محفظة كيفايا المرتبطة بحسابك والنتيجة التي تم تسجيلها.",
-  },
-  data_quality: {
-    badgeEn: "Human review",
-    badgeAr: "مراجعة بشرية",
-    chipsEn: ["Detail only", "No overwrite", "Issue tracking"],
-    chipsAr: ["تفصيل فقط", "لا استبدال", "تتبع المشكلة"],
-    summaryEn: "Flag something that looks off without editing or overwriting the source record itself.",
-    summaryAr: "أشر إلى شيء يبدو غير صحيح دون تعديل السجل الأصلي أو استبداله.",
-  },
 } as const;
 
 const displayLabel = (value: unknown) => String(value).replace(/^reyati(?=_|$)/i, "Qivaya").replaceAll("_", " ");
@@ -88,8 +47,7 @@ function details(row: Row) {
 
 export default function HealthWalletOperationsWorkspace({ module }: { module: Module }) {
   const c = info[module];
-  const hero = heroDetails[module];
-  const [lang, setLang] = useReyatiLocale();
+  const [lang] = useReyatiLocale();
   const ar = lang === "ar";
   const [data, setData] = useState<Data | null>(null);
   const [loading, setLoading] = useState(true);
@@ -161,47 +119,17 @@ export default function HealthWalletOperationsWorkspace({ module }: { module: Mo
   const recordCount = data?.records.length ?? 0;
 
   return (
-    <main id="main-content" className={`${styles.shell} health-hub-shell wallet-operations-experience ${module.replaceAll("_", "-")}-experience`} dir={ar ? "rtl" : "ltr"}>
-      <header className={styles.top}>
-        <a href="/" aria-label={ar ? "العودة إلى كيفايا" : "Back to Qivaya"}><Image src="/brand/qivaya-logo-primary.png" alt="Qivaya" width={112} height={38} priority /></a>
-        <div className={styles.topActions}>
-          <button className={styles.lang} onClick={() => setLang(ar ? "en" : "ar")}>{ar ? "EN" : "العربية"}</button>
-          <a href="/wallet">{ar ? "السجلات الصحية" : "Health records"}</a>
-        </div>
-      </header>
+    <main id="main-content" className={ui.page} dir={ar ? "rtl" : "ltr"}>
+      <QivayaWorkspace><div className={ui.stack}>
+      <PageHeading eyebrow={ar ? "عمليات المحفظة الصحية" : "Health wallet operations"} title={ar ? c.ar : c.en} description={ar ? "مساحة خاصة مملوكة للحساب مع مصدر واضح وتحكم بشري." : c.intro} actions={<><ActionLink href="/wallet" icon="records">{ar ? "السجلات الصحية" : "Health records"}</ActionLink><ActionLink href="/documents" variant="quiet" icon="shield">{ar ? "المستندات" : "Documents"}</ActionLink></>} />
 
-      <section className={styles.hero} data-ui-page-heading>
-        <div className={styles.heroCopy}>
-          <span>{ar ? "عمليات المحفظة الصحية" : "HEALTH WALLET OPERATIONS"}</span>
-          <h1>{ar ? c.ar : c.en}</h1>
-          <p>{ar ? "مساحة خاصة مملوكة للحساب مع مصدر واضح وتحكم بشري." : c.intro}</p>
-          <div className={styles.heroChips}>{(ar ? hero.chipsAr : hero.chipsEn).map((chip) => <span key={chip}>{chip}</span>)}</div>
-        </div>
-        <aside className={styles.heroCard} data-ui-summary>
-          <small>{ar ? hero.badgeAr : hero.badgeEn}</small>
-          <h2>{ar ? "نظرة سريعة" : "At a glance"}</h2>
-          <p>{ar ? hero.summaryAr : hero.summaryEn}</p>
-          <dl className={styles.heroStats}>
-            <div>
-              <dt>{ar ? "السجلات" : "Records"}</dt>
-              <dd>{recordCount}</dd>
-            </div>
-            <div>
-              <dt>{ar ? "المصدر" : "Source"}</dt>
-              <dd>{data?.source ?? "Qivaya"}</dd>
-            </div>
-            <div>
-              <dt>{ar ? "الحدود" : "Boundary"}</dt>
-              <dd>{ar ? "مملوك للحساب" : "Account owned"}</dd>
-            </div>
-          </dl>
-        </aside>
-      </section>
+      <div className={ui.statGrid}>
+        <div className={ui.statCard}><span className={ui.statIcon}><Icon name="records" /></span><div><b>{recordCount}</b><p>{ar ? "السجلات" : "Records"}</p></div></div>
+        <div className={ui.statCard}><span className={ui.statIcon}><Icon name="user" /></span><div><b>{data?.source ?? "Qivaya"}</b><p>{ar ? "المصدر" : "Source"}</p></div></div>
+        <div className={ui.statCard}><span className={ui.statIcon}><Icon name="shield" /></span><div><b>{ar ? "خاص" : "Private"}</b><p>{ar ? "نطاق الحساب" : "Account scope"}</p></div></div>
+      </div>
 
-      <section className={styles.boundary}>
-        <b>{ar ? "آمن بالتصميم · تحت سيطرة الإنسان" : "Human-controlled · safely bounded"}</b>
-        <span>{ar ? "لا قبول ملفات، ولا OCR تلقائي، ولا منح وصول، ولا تصحيح سريري، ولا تبادل خارجي." : "No file acceptance, automatic OCR, access grant, clinical correction, or external exchange."}</span>
-      </section>
+      <div className={ui.note}><span className={ui.noteIcon}><Icon name="shield" /></span><div><b>{ar ? "آمن بالتصميم · تحت سيطرة الإنسان" : "Human-controlled · safely bounded"}</b><p>{ar ? "لا قبول ملفات، ولا OCR تلقائي، ولا منح وصول، ولا تصحيح سريري، ولا تبادل خارجي." : "No file acceptance, automatic OCR, access grant, clinical correction, or external exchange."}</p></div></div>
 
       {error && <div className={styles.error} role="alert">{error}<button onClick={() => void load()}>{ar ? "إعادة المحاولة" : "Retry"}</button></div>}
       {notice && <div className={styles.notice}>{notice}</div>}
@@ -296,6 +224,7 @@ export default function HealthWalletOperationsWorkspace({ module }: { module: Mo
           )}
         </section>
       </div>
+      </div></QivayaWorkspace>
     </main>
   );
 }

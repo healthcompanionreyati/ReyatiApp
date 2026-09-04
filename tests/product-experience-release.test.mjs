@@ -104,6 +104,37 @@ test("patient and provider appointment journeys share one compact Qivaya workspa
   assert.doesNotMatch(css, /@layer legacy|#[0-9a-fA-F]{3,8}/);
 });
 
+test("wallet operations and integration assurance share the global Qivaya workspace", async () => {
+  for (const component of ["app/components/HealthWalletOperationsWorkspace.tsx", "app/components/IntegrationAssuranceWorkspace.tsx"]) {
+    const code = await source(component);
+    assert.match(code, /<PageHeading/);
+    assert.match(code, /<QivayaWorkspace>/);
+    assert.match(code, /operations\.module\.css/);
+    assert.doesNotMatch(code, /styles\.(?:shell|top|hero|boundary)|<header className=\{styles\.top\}/);
+  }
+  const wallet = await source("app/components/HealthWalletOperationsWorkspace.tsx");
+  for (const moduleName of ["document_capture", "record_index", "sharing_directives", "access_history", "data_quality"]) assert.match(wallet, new RegExp(moduleName));
+  const assurance = await source("app/components/IntegrationAssuranceWorkspace.tsx");
+  for (const moduleName of ["api_clients", "webhook_endpoints", "partner_conformance", "terminology_sets", "patient_match_exceptions"]) assert.match(assurance, new RegExp(moduleName));
+});
+
+test("readiness lifecycle and integration operations use the global Qivaya workspace", async () => {
+  for (const component of [
+    "app/components/ReleaseTwoReadinessWorkspace.tsx",
+    "app/components/IntegrationLifecycleWorkspace.tsx",
+    "app/components/IntegrationOperationsWorkspace.tsx",
+  ]) {
+    const code = await source(component);
+    assert.match(code, /<PageHeading/);
+    assert.match(code, /<QivayaWorkspace>/);
+    assert.match(code, /operations\.module\.css/);
+    assert.match(code, /id="main-content"/);
+    assert.doesNotMatch(code, /styles\.(?:shell|top|hero|boundary)|<header className=\{styles\.top\}|setLang/);
+  }
+  const css = await source("app/appointment-journey.module.css");
+  assert.doesNotMatch(css, /@layer legacy|#[0-9a-fA-F]{3,8}|\.top\s*\{|\.hero\s*\{|\.shell\s*\{/);
+});
+
 test("all ten experience areas have explicit route-scoped geometry", async () => {
   const css = await source("app/product-experience-release.css");
   for (const selector of [
