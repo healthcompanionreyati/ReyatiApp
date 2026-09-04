@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "./document-preflight-workspace.module.css";
+import styles from "./document-change-control-workspace.module.css";
 
 export type DocumentPreflightMode = "legal" | "safety" | "runtime" | "activation";
 type Hold = { id: string; reference: string; recordClass: string; scopeType: string; reasonCode: string; ownerName: string; reviewDueAt: string; version: number; dueBand: string; canRenew: boolean };

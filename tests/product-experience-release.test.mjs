@@ -135,6 +135,42 @@ test("readiness lifecycle and integration operations use the global Qivaya works
   assert.doesNotMatch(css, /@layer legacy|#[0-9a-fA-F]{3,8}|\.top\s*\{|\.hero\s*\{|\.shell\s*\{/);
 });
 
+test("document governance routes share one complete responsive token contract", async () => {
+  for (const component of [
+    "app/components/DocumentAcceptanceWorkspace.tsx",
+    "app/components/DocumentChangeControlWorkspace.tsx",
+    "app/components/DocumentPreflightWorkspace.tsx",
+    "app/components/DocumentReleaseWorkspace.tsx",
+  ]) {
+    assert.match(await source(component), /document-change-control-workspace\.module\.css/);
+  }
+
+  const css = await source("app/components/document-change-control-workspace.module.css");
+  for (const selector of [
+    ".shell",
+    ".side",
+    ".workspace",
+    ".top",
+    ".hero",
+    ".metrics",
+    ".cards",
+    ".split",
+    ".runtimeSummary",
+    ".checks",
+    ".stageList",
+    ".control",
+    ".queue",
+    ".detail",
+  ]) assert.match(css, new RegExp(`\\${selector}\\b`));
+
+  assert.match(css, /\.side > a \{ display: none; \}/);
+  assert.match(css, /\.side nav \{[\s\S]*?display: flex;[\s\S]*?flex-wrap: wrap;/);
+  assert.match(css, /@media \(max-width: 64rem\)/);
+  assert.match(css, /@media \(max-width: 42rem\)/);
+  assert.match(css, /overflow-x: auto/);
+  assert.doesNotMatch(css, /@layer legacy|#[0-9a-fA-F]{3,8}|grid-template-columns:\s*(?:265|290)px/);
+});
+
 test("all ten experience areas have explicit route-scoped geometry", async () => {
   const css = await source("app/product-experience-release.css");
   for (const selector of [
