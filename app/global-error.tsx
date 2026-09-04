@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import RecoveryScreen from "@/app/components/RecoveryScreen";
-import "./recovery.css";
 
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => { console.error("Qivaya application recovery", error); }, [error]);

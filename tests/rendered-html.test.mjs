@@ -885,27 +885,30 @@ test("keeps the homepage hero lightweight and renderer-safe", async () => {
 });
 
 test("provides branded recovery for route, application, and missing-page failures", async () => {
-  const [screen, routeError, globalError, notFound, recoveryCss, layout] = await Promise.all([
+  const [screen, systemState, routeError, globalError, notFound, stateCss, layout] = await Promise.all([
     readFile(new URL("../app/components/RecoveryScreen.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/ui/SystemState.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/error.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/global-error.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/not-found.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/recovery.css", import.meta.url), "utf8"),
+    readFile(new URL("../app/ui/system-state.module.css", import.meta.url), "utf8"),
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
   ]);
 
   assert.match(screen, /SAFE RECOVERY/);
-  assert.match(screen, /Try again/);
-  assert.match(screen, /Return home/);
-  assert.match(screen, /Contact support/);
   assert.match(screen, /secure Qivaya data is not displayed/);
+  assert.match(systemState, /Try again/);
+  assert.match(systemState, /Return home/);
+  assert.match(systemState, /Contact support/);
+  assert.match(systemState, /aria-live=\{loading \? "polite" : "assertive"\}/);
   assert.match(routeError, /retry=\{reset\}/);
   assert.match(routeError, /has not been changed by this failed view/);
   assert.match(globalError, /<html lang="en" dir="ltr">/);
   assert.match(globalError, /Qivaya needs to reload/);
   assert.match(notFound, /We could not find that page/);
-  assert.match(recoveryCss, /\.recovery-shell/);
-  assert.match(layout, /recovery\.css/);
+  assert.match(stateCss, /container: qv-system-state \/ inline-size/);
+  assert.match(stateCss, /background: var\(--qv-surface\)/);
+  assert.doesNotMatch(layout, /recovery\.css/);
 });
 
 test("reports offline and restored connectivity without claiming workflow success", async () => {
@@ -928,23 +931,23 @@ test("reports offline and restored connectivity without claiming workflow succes
 });
 
 test("provides truthful route loading feedback and workspace-specific document titles", async () => {
-  const [loading, loadingCss, accessibility, layout] = await Promise.all([
+  const [loading, stateCss, accessibility, layout] = await Promise.all([
     readFile(new URL("../app/loading.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/route-loading.css", import.meta.url), "utf8"),
+    readFile(new URL("../app/ui/system-state.module.css", import.meta.url), "utf8"),
     readFile(new URL("../app/components/AccessibilitySync.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
   ]);
 
   assert.match(loading, /Preparing your secure workspace/);
   assert.match(loading, /No care, payment, or access status is assumed/);
-  assert.match(loading, /aria-busy="true"/);
-  assert.match(loadingCss, /@keyframes reyati-loading/);
-  assert.match(loadingCss, /prefers-reduced-motion:reduce/);
+  assert.match(loading, /tone="loading"/);
+  assert.match(stateCss, /@keyframes qv-system-pulse/);
+  assert.match(stateCss, /prefers-reduced-motion: reduce/);
   assert.match(accessibility, /const routeTitles: Record<string, string>/);
   assert.match(accessibility, /document\.title = `\$\{routeTitle\} · Qivaya`/);
   assert.match(accessibility, /"\/admin\/verification": "Provider verification"/);
   assert.match(accessibility, /"\/provider\/encounter": "Encounter workspace"/);
-  assert.match(layout, /route-loading\.css/);
+  assert.doesNotMatch(layout, /route-loading\.css/);
 });
 
 test("coalesces shared accessibility scans during dynamic page updates", async () => {

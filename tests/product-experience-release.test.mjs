@@ -421,6 +421,30 @@ test("connected-care journeys share one responsive layout and state contract", a
   assert.match(css, /@container qv-connected-care \(max-width: 42rem\)/);
 });
 
+test("application states and residual layout spacing use shared scoped contracts", async () => {
+  const [state, stateCss, loading, recovery, layout, carePlan, savedCare, paymentIncidents] = await Promise.all([
+    source("app/ui/SystemState.tsx"),
+    source("app/ui/system-state.module.css"),
+    source("app/loading.tsx"),
+    source("app/components/RecoveryScreen.tsx"),
+    source("app/layout.tsx"),
+    source("app/care-plan/page.tsx"),
+    source("app/saved-care/page.tsx"),
+    source("app/admin/payment-incidents/page.tsx"),
+  ]);
+  assert.match(state, /data-state=\{tone\}/);
+  assert.match(state, /role=\{loading \? "status" : "alert"\}/);
+  assert.match(stateCss, /container: qv-system-state \/ inline-size/);
+  assert.match(stateCss, /@container qv-system-state \(max-width: 30rem\)/);
+  assert.match(stateCss, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(loading, /<SystemState/);
+  assert.match(recovery, /<SystemState/);
+  assert.doesNotMatch(layout, /recovery\.css|route-loading\.css/);
+  assert.doesNotMatch(carePlan, /style=\{\{marginTop:/);
+  assert.doesNotMatch(savedCare, /style=\{\{marginTop:/);
+  assert.doesNotMatch(paymentIncidents, /style=\{\{ gridTemplateColumns:/);
+});
+
 test("all ten experience areas have explicit route-scoped geometry", async () => {
   const css = await source("app/product-experience-release.css");
   for (const selector of [

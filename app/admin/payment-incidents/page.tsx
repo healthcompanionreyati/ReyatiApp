@@ -93,7 +93,7 @@ export default function PaymentIncidentsPage() {
         {notice ? <div className={styles.notice} role="status">{notice}</div> : null}
 
         <section className={styles.collector}><div><p>{workspace?.workflowVersion ?? "payment-incident-recovery-v1"}</p><h2>{t("Open an accountable incident", "فتح حادثة خاضعة للمساءلة")}</h2><span>{t("Only coded operational signals are accepted. Never enter credentials, customer data, or payment details.", "تقبل الإشارات التشغيلية المرمزة فقط. لا تدخل بيانات اعتماد أو عملاء أو تفاصيل دفع.")}</span></div>
-          <form onSubmit={openIncident} style={{ gridTemplateColumns: "repeat(2,minmax(0,1fr))" }}>
+          <form className={styles.form} onSubmit={openIncident}>
             <label>{t("Severity", "الشدة")}<select name="severity" required defaultValue="sev2_high">{["sev1_critical", "sev2_high", "sev3_medium", "sev4_low"].map((value) => <option key={value} value={value}>{label(value)}</option>)}</select></label>
             <label>{t("Signal", "الإشارة")}<select name="signalCode" required defaultValue="checkout_unavailable">{["checkout_unavailable", "webhook_backlog", "processor_failures", "reconciliation_exceptions", "refund_failures", "configuration_drift"].map((value) => <option key={value} value={value}>{label(value)}</option>)}</select></label>
             <label>{t("Incident owner", "مالك الحادثة")}<select name="ownerUserId" required defaultValue=""><option value="" disabled>{t("Select owner", "اختر المالك")}</option>{workspace?.roster.map((person) => <option key={`${person.userId}-${person.role}`} value={person.userId}>{person.displayName} · {person.role}</option>)}</select></label>
