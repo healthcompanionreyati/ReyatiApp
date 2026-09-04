@@ -2,6 +2,29 @@
 .stack { display: grid; gap: var(--qv-space-6); }
 .stack > :global([data-qv-heading]) { margin-block-end: 0; }
 .pageActions, .sectionTools, .rowActions, .drawerActions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--qv-space-2); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--qv-space-3); padding: var(--qv-space-4) var(--qv-space-6); border-block-end: 1px solid var(--qv-border); }
+.searchField { display: flex; align-items: center; gap: var(--qv-space-2); flex: 1 1 18rem; max-width: 26rem; min-height: var(--qv-control); padding-inline: var(--qv-space-3); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-sm); color: var(--qv-text-soft); background: var(--qv-surface); }
+.searchField:focus-within { border-color: var(--qv-primary); box-shadow: 0 0 0 3px var(--qv-primary-soft); }
+.searchField svg { width: 1.125rem; height: 1.125rem; flex: none; }
+.searchField input { width: 100%; min-width: 0; min-height: calc(var(--qv-control) - 2px); padding: 0; border: 0; outline: 0; color: var(--qv-text); background: transparent; font: inherit; }
+.formGrid { display: grid; gap: var(--qv-space-4); }
+.formGrid label, .field { display: grid; gap: var(--qv-space-2); color: var(--qv-text); font-size: var(--qv-font-sm); font-weight: 700; }
+.formGrid :is(input, select, textarea), .field :is(input, select, textarea) { width: 100%; min-width: 0; min-height: var(--qv-control); padding: var(--qv-space-2) var(--qv-space-3); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-sm); outline: 0; color: var(--qv-text); background: var(--qv-surface); font: 400 var(--qv-font-sm)/1.5 var(--qv-font-body); }
+.formGrid textarea, .field textarea { min-height: 8rem; resize: vertical; }
+.formGrid :is(input, select, textarea):focus, .field :is(input, select, textarea):focus { border-color: var(--qv-primary); box-shadow: 0 0 0 3px var(--qv-primary-soft); }
+.formGrid small, .field small { color: var(--qv-text-soft); font-size: var(--qv-font-xs); font-weight: 400; line-height: 1.45; }
+.choiceGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--qv-space-3); }
+.choiceCard { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; align-items: center; gap: var(--qv-space-3); min-width: 0; min-height: 5.5rem; padding: var(--qv-space-4); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-md); color: var(--qv-text); background: var(--qv-surface); text-align: start; font: inherit; cursor: pointer; }
+.choiceCard:hover, .choiceCardActive { border-color: var(--qv-primary); background: var(--qv-primary-soft); }
+.choiceCard > span:first-child { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--qv-radius-sm); color: var(--qv-primary); background: var(--qv-surface); font-size: var(--qv-font-sm); font-weight: 800; }
+.choiceCard b, .choiceCard small { display: block; overflow-wrap: anywhere; }
+.choiceCard b { font-size: var(--qv-font-sm); }
+.choiceCard small { margin-block-start: var(--qv-space-1); color: var(--qv-text-soft); font-size: var(--qv-font-xs); line-height: 1.45; }
+.choiceCard > svg { width: 1.125rem; height: 1.125rem; color: var(--qv-primary); }
+.summaryGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--qv-space-2); }
+.summaryItem { display: grid; gap: var(--qv-space-1); padding: var(--qv-space-3); border-radius: var(--qv-radius-sm); background: var(--qv-surface-soft); }
+.summaryItem b { color: var(--qv-text); font-size: var(--qv-font-sm); }
+.summaryItem small { color: var(--qv-text-soft); font-size: var(--qv-font-xs); }
 .note { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-items: start; gap: var(--qv-space-3); padding: var(--qv-space-4); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-md); background: var(--qv-primary-soft); color: var(--qv-text); }
 .noteIcon, .linkIcon, .statIcon { display: grid; place-items: center; flex: none; color: var(--qv-primary); background: var(--qv-surface); border-radius: var(--qv-radius-sm); }
 .noteIcon { width: 2.5rem; height: 2.5rem; }
@@ -75,7 +98,7 @@ button.row:hover, button.row[aria-current="true"] { background: var(--qv-surface
 .coverageCard a { width: fit-content; color: var(--qv-primary); font-size: var(--qv-font-sm); font-weight: 700; text-decoration: none; }
 .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--qv-space-3); padding: var(--qv-space-4); color: var(--qv-text-soft); border-block-start: 1px solid var(--qv-border); font-size: var(--qv-font-xs); }
 .foot p { margin: 0; }
-.drawer { display: grid; gap: var(--qv-space-5); }
+.drawer { display: grid; gap: var(--qv-space-5); width: min(42rem, calc(100vw - 2rem)); max-height: min(46rem, calc(100dvh - 2rem)); overflow: auto; padding: var(--qv-space-6); color: var(--qv-text); background: var(--qv-surface); border-radius: var(--qv-radius-lg); }
 .drawerEyebrow { margin: 0; color: var(--qv-primary); font-size: var(--qv-font-xs); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .drawer h2 { margin: 0; font-family: var(--qv-font-heading); font-size: var(--qv-heading-2); line-height: 1.35; }
 .drawerPerson { display: grid; grid-template-columns: 3rem minmax(0, 1fr); align-items: center; gap: var(--qv-space-3); padding: var(--qv-space-4); border-radius: var(--qv-radius-md); background: var(--qv-surface-soft); }
@@ -123,6 +146,9 @@ button.row:hover, button.row[aria-current="true"] { background: var(--qv-surface
   .activityItem { grid-template-columns: .625rem minmax(0, 1fr); padding-inline: var(--qv-space-4); }
   .activityItem time { grid-column: 2; text-align: start; }
   .panelBody { padding: var(--qv-space-4); }
+  .drawer { width: min(100%, calc(100vw - 1rem)); max-height: calc(100dvh - 1rem); padding: var(--qv-space-4); }
+  .toolbar { align-items: stretch; padding: var(--qv-space-4); }
+  .searchField { max-width: none; flex-basis: 100%; }
   .lifecycle ol { grid-template-columns: minmax(0, 1fr); }
   .toast { inset-inline: var(--qv-space-3); inset-block-end: calc(var(--qv-dock-height) + var(--qv-space-3)); }
 }

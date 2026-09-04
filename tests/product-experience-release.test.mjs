@@ -30,10 +30,10 @@ test("final route contracts protect the reported patient provider and audit layo
 
 test("patient journeys use one shared responsive navigation contract", async () => {
   assert.match(await source("app/layout.tsx"), /<GlobalChrome\s*\/>/);
-  for (const page of ["app/page.tsx", "app/providers/page.tsx", "app/wallet/page.tsx", "app/notifications/page.tsx"]) {
+  for (const page of ["app/page.tsx", "app/providers/page.tsx", "app/appointments/page.tsx", "app/wallet/page.tsx", "app/family/page.tsx", "app/payments/page.tsx", "app/support/page.tsx", "app/notifications/page.tsx"]) {
     assert.doesNotMatch(await source(page), /PatientHeader/);
   }
-  for (const page of ["app/appointments/page.tsx", "app/documents/page.tsx", "app/family/page.tsx"]) {
+  for (const page of ["app/documents/page.tsx"]) {
     assert.match(await source(page), /PatientHeader/);
   }
   const documents = await source("app/documents/page.tsx");
@@ -43,6 +43,16 @@ test("patient journeys use one shared responsive navigation contract", async () 
   const header = await source("app/components/PatientHeader.tsx");
   assert.match(header, /import Image from "next\/image"/);
   assert.match(header, /active === "account"/);
+});
+
+test("refined care utilities use the owned Qivaya workspace instead of legacy page shells", async () => {
+  for (const page of ["app/wallet/page.tsx", "app/family/page.tsx", "app/payments/page.tsx", "app/support/page.tsx"]) {
+    const code = await source(page);
+    assert.match(code, /<Workspace>/);
+    assert.match(code, /<PageHeading/);
+    assert.match(code, /operations\.module\.css/);
+    assert.doesNotMatch(code, /PatientHeader|payments-header|family-workspace|support-workspace|wallet-live-list/);
+  }
 });
 
 test("all ten experience areas have explicit route-scoped geometry", async () => {
