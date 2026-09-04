@@ -1,7 +1,7 @@
 "use client";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "./insurance.module.css";
+import styles from "@/app/clinical-services.module.css";
 type Policy={id:string;payerName:string;planLabel:string;memberReference:string;status:string;eligibilityStatus:string;eligibilityReasonCode?:string;eligibilityVerifiedAt?:string;version:number};
 type Request={id:string;serviceCode:string;serviceLabel:string;status:string;payerName:string;providerName:string;payerReasonCode?:string;payerMessage?:string;authorizationReference?:string;validFrom?:string;validUntil?:string;updatedAt:string};
 type Data={consentVersion:string;payers:Array<{id:string;name:string}>;policies:Policy[];requests:Request[]};

@@ -1,6 +1,6 @@
 "use client";
 import { FormEvent, useCallback, useEffect, useState } from "react";
-import styles from "../../diagnostic-imaging/diagnostic-imaging.module.css";
+import styles from "@/app/clinical-services.module.css";
 type Data={appointmentOptions:Array<{id:string;patientName:string;scheduledStart:string}>;partnerOptions:Array<{id:string;name:string}>;orders:Array<{id:string;studyType:string;bodyRegion:string;status:string;priority:string;signedAt:string}>;attestationVersion:string};
 async function api(init?:RequestInit){const response=await fetch("/api/provider/diagnostic-imaging",{cache:"no-store",...init});const payload=await response.json();if(response.status===401){location.assign("/sign-in?redirect_url=/provider/diagnostic-imaging");throw new Error("Sign in required")}if(!response.ok)throw new Error(payload.message||payload.error||"Imaging workflow unavailable");return payload.data}
 export default function ProviderDiagnosticImaging(){

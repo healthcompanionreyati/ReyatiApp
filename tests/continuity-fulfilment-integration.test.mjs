@@ -28,14 +28,15 @@ test("runtime schema and migration include the complete continuity and fulfilmen
 });
 
 test("central capability, safety, navigation, and route-title hooks are registered", async () => {
-  const [capabilities, flags, patient, provider, partner, admin, accessibility] = await Promise.all([
+  const [capabilities, flags, patient, provider, partner, admin, accessibility, adminNavigation] = await Promise.all([
     read("lib/capability-registry.ts"),
     read("lib/foundation-flags.ts"),
     read("app/page.tsx"),
-    read("app/provider/page.tsx"),
+    read("lib/ui-navigation-provider.ts"),
     read("app/partner/page.tsx"),
     read("app/admin/page.tsx"),
     read("app/components/AccessibilitySync.tsx"),
+    read("lib/ui-navigation-admin.ts"),
   ]);
 
   for (const id of ["encounter_amendments_follow_up", "controlled_pharmacy_fulfilment", "home_sample_collection"]) {
@@ -55,7 +56,7 @@ test("central capability, safety, navigation, and route-title hooks are register
   for (const route of ["/pharmacy", "/sample-collection", "/encounter-follow-up"]) assert.match(patient, new RegExp(route));
   for (const route of ["/provider/pharmacy", "/provider/encounter-continuity"]) assert.match(provider, new RegExp(route));
   for (const route of ["/partner/pharmacy", "/partner/sample-collection"]) assert.match(partner, new RegExp(route));
-  for (const route of ["/admin/pharmacy", "/admin/sample-collection", "/admin/encounter-continuity"]) assert.match(admin, new RegExp(route));
+  for (const route of ["/admin/pharmacy", "/admin/sample-collection", "/admin/encounter-continuity"]) assert.match(`${admin}\n${adminNavigation}`, new RegExp(route));
   for (const route of ["/pharmacy", "/sample-collection", "/encounter-follow-up", "/provider/pharmacy", "/partner/sample-collection", "/admin/encounter-continuity"]) {
     assert.match(accessibility, new RegExp(route));
   }

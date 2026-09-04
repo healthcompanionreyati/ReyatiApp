@@ -19,6 +19,7 @@ export const groups: NavGroup[] = [
     { href: "/admin/virtual-care", icon: "◉", en: "Virtual care", ar: "الرعاية الافتراضية" },
     { href: "/admin/referrals", icon: "↗", en: "Referrals", ar: "الإحالات" },
     { href: "/admin/care-plans", icon: "✓", en: "Care plans", ar: "خطط الرعاية" },
+    { href: "/admin/encounter-continuity", icon: "∞", en: "Encounter continuity", ar: "استمرارية اللقاء" },
     { href: "/admin/laboratory", icon: "△", en: "Laboratory", ar: "المختبر" },
     { href: "/admin/diagnostic-imaging", icon: "◈", en: "Diagnostic imaging", ar: "التصوير التشخيصي" },
     { href: "/admin/pharmacy", icon: "✚", en: "Pharmacy", ar: "الصيدلية" },

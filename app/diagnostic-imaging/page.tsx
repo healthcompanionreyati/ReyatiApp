@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import styles from "./diagnostic-imaging.module.css";
+import styles from "@/app/clinical-services.module.css";
 type Report={source:string;reportStatus:string;findingsText:string;impressionText:string;recommendationsText:string;urgentFinding:boolean;partnerProtocolAttested:boolean;issuedAt:string};
 type Order={id:string;providerName:string;organizationName:string;studyType:string;bodyRegion:string;priority:string;status:string;preparationInstructions:string;signedAt:string;scheduledAt:string|null;report:Report|null};
 type Data={orders:Order[];boundary:string;urgentProtocol:string};

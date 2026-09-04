@@ -226,6 +226,25 @@ test("provider operations and assurance suites use global chrome and resilient c
   }
 });
 
+test("four clinical-service journeys share one global Qivaya workspace contract", async () => {
+  const services = ["diagnostic-imaging", "insurance", "laboratory", "pharmacy"];
+  const routes = services.flatMap((service) => [
+    `app/${service}/page.tsx`,
+    `app/provider/${service}/page.tsx`,
+    `app/partner/${service}/page.tsx`,
+    `app/admin/${service}/page.tsx`,
+  ]);
+  for (const route of routes) assert.match(await source(route), /@\/app\/clinical-services\.module\.css/);
+
+  const css = await source("app/clinical-services.module.css");
+  assert.match(css, /\.top,\s*\n\.side,\s*\n\.work > header \{ display: none; \}/);
+  assert.match(css, /width: min\(100%, var\(--qv-content\)\)/);
+  assert.match(css, /grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, 18rem\), 1fr\)\)/);
+  assert.match(css, /@media \(max-width: 64rem\)/);
+  assert.match(css, /@media \(max-width: 42rem\)/);
+  assert.doesNotMatch(css, /@layer legacy|#[0-9a-fA-F]{3,8}|font-family:\s*(?:Arial|Manrope)/);
+});
+
 test("all ten experience areas have explicit route-scoped geometry", async () => {
   const css = await source("app/product-experience-release.css");
   for (const selector of [

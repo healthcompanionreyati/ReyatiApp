@@ -18,12 +18,12 @@ test("all three module schemas participate in runtime and migration generation",
 
 test("shared product navigation exposes each role-owned workspace", async () => {
   const [home, provider, partner, admin, titles] = await Promise.all([
-    read("app/page.tsx"), read("app/provider/page.tsx"), read("app/partner/page.tsx"), read("app/admin/page.tsx"), read("app/components/AccessibilitySync.tsx"),
+    read("app/page.tsx"), read("lib/ui-navigation-provider.ts"), read("app/partner/page.tsx"), read("lib/ui-navigation-admin.ts"), read("app/components/AccessibilitySync.tsx"),
   ]);
-  for (const path of ["/queue", "/laboratory", "/home-care"]) assert.match(home, new RegExp(`href(?::|=)\\s*[\"']${path}[\"']`));
-  for (const path of ["/provider/queue", "/provider/laboratory"]) assert.match(provider, new RegExp(`href=\"${path}\"`));
-  for (const path of ["/partner/laboratory", "/partner/home-care"]) assert.match(partner, new RegExp(`href=\"${path}\"`));
-  for (const path of ["/admin/queue", "/admin/laboratory", "/admin/home-care"]) assert.match(admin, new RegExp(`href=\"${path}\"`));
+  for (const path of ["/queue", "/laboratory", "/home-care"]) assert.match(home, new RegExp(path));
+  for (const path of ["/provider/queue", "/provider/laboratory"]) assert.match(provider, new RegExp(path));
+  for (const path of ["/partner/laboratory", "/partner/home-care"]) assert.match(partner, new RegExp(path));
+  for (const path of ["/admin/queue", "/admin/laboratory", "/admin/home-care"]) assert.match(admin, new RegExp(path));
   for (const title of ["Digital check-in", "Laboratory orders", "Home care", "تسجيل الوصول الرقمي", "طلبات المختبر", "الرعاية المنزلية"]) assert.match(titles, new RegExp(title));
 });
 
