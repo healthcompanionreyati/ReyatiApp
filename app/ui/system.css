@@ -300,3 +300,280 @@ body[data-global-ui] main :is(.provider-quick-launch) { grid-template-columns: r
   body[data-global-ui] dialog.qv-modal-layer > :is(aside, section, form, .modal) { padding: var(--qv-space-5); max-height: calc(100dvh - var(--qv-space-4)); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto; animation-duration: .01ms; transition-duration: .01ms; } }
+
+/* Connected care journeys: one token-owned layout across patient, provider, and admin roles. */
+body[data-global-ui] main:is(.virtual-shell, .message-shell, .referral-shell, .wait-shell, .wait-console) {
+  container: qv-connected-care / inline-size;
+  display: block;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  background: var(--qv-bg);
+  color: var(--qv-text);
+  --qv-local-text: var(--qv-text);
+  --qv-local-muted: var(--qv-text-soft);
+}
+body[data-global-ui] main:is(.virtual-shell, .message-shell, .referral-shell, .wait-shell, .wait-console) > header,
+body[data-global-ui] main:is(.provider-virtual, .admin-virtual, .provider-messages, .admin-messages, .provider-referrals, .admin-referrals, .wait-console) > aside,
+body[data-global-ui] main:is(.provider-virtual, .admin-virtual, .provider-messages, .admin-messages, .provider-referrals, .admin-referrals, .wait-console) > section > header {
+  display: none;
+}
+body[data-global-ui] main :is(.virtual-provider-main, .message-provider-main, .referral-main),
+body[data-global-ui] main.wait-console > section {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+body[data-global-ui] main :is(.virtual-hero, .message-hero, .referral-hero, .wait-hero),
+body[data-global-ui] main :is(.virtual-workspace, .virtual-provider-workspace, .message-workspace, .message-provider-workspace, .referral-workspace, .referral-provider-workspace, .wait-body, .wait-work) {
+  width: 100%;
+  max-width: var(--qv-content);
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--qv-space-8) var(--qv-page-gutter);
+}
+body[data-global-ui] main :is(.virtual-hero, .message-hero, .referral-hero) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(16rem, .65fr);
+  gap: var(--qv-space-6);
+  align-items: stretch;
+  border: 0;
+  border-block-end: 1px solid var(--qv-border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body[data-global-ui] main :is(.virtual-hero, .message-hero, .referral-hero, .wait-hero) > div {
+  min-width: 0;
+  align-self: center;
+}
+body[data-global-ui] main :is(.virtual-hero, .message-hero, .referral-hero, .wait-hero) h1,
+body[data-global-ui] main :is(.virtual-heading, .message-heading, .referral-heading, .wait-work) > h1 {
+  max-width: 20ch;
+  margin: var(--qv-space-2) 0 var(--qv-space-3);
+  color: var(--qv-text);
+  font-size: var(--qv-heading-1);
+  line-height: 1.05;
+  letter-spacing: -.035em;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
+}
+body[data-global-ui] main :is(.virtual-hero, .message-hero, .referral-hero, .wait-hero) > aside {
+  display: grid;
+  align-content: center;
+  gap: var(--qv-space-3);
+  min-width: 0;
+  padding: var(--qv-space-5);
+  border: 1px solid var(--qv-border);
+  border-radius: var(--qv-radius-lg);
+  background: var(--qv-surface);
+  color: var(--qv-text);
+  box-shadow: var(--qv-shadow-sm);
+}
+body[data-global-ui] main :is(.virtual-hero, .message-hero, .referral-hero, .wait-hero) > aside :is(p, span) {
+  color: var(--qv-text-soft);
+}
+body[data-global-ui] main :is(.virtual-workspace, .message-workspace, .referral-workspace) {
+  display: grid;
+  grid-template-columns: minmax(16rem, .38fr) minmax(0, .62fr);
+  gap: var(--qv-space-5);
+  align-items: start;
+}
+body[data-global-ui] main .wait-grid {
+  display: grid;
+  grid-template-columns: minmax(18rem, .42fr) minmax(0, .58fr);
+  gap: var(--qv-space-5);
+  align-items: start;
+  min-width: 0;
+}
+body[data-global-ui] main :is(.virtual-heading, .message-heading, .referral-heading) {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--qv-space-4);
+  min-width: 0;
+  margin-block-end: var(--qv-space-6);
+  padding-block-end: var(--qv-space-5);
+  border-block-end: 1px solid var(--qv-border);
+}
+body[data-global-ui] main :is(.virtual-visit-list, .message-list, .referral-list),
+body[data-global-ui] main :is(.virtual-panel, .message-panel, .referral-panel),
+body[data-global-ui] main :is(.virtual-provider-list, .message-provider-list, .referral-provider-list, .wait-provider-list, .wait-list, .wait-ledger),
+body[data-global-ui] main :is(.virtual-governance-grid, .message-governance, .referral-governance, .wait-govern) > article,
+body[data-global-ui] main :is(.referral-create, .message-compose, .wait-grid) > :is(article, form, section) {
+  min-width: 0;
+  border: 1px solid var(--qv-border);
+  border-radius: var(--qv-radius-lg);
+  background: var(--qv-surface);
+  color: var(--qv-text);
+  box-shadow: var(--qv-shadow-sm);
+}
+body[data-global-ui] main :is(.virtual-visit-list, .message-list, .referral-list, .virtual-panel, .message-panel, .referral-panel) {
+  overflow: hidden;
+}
+body[data-global-ui] main :is(.virtual-provider-list, .message-provider-list, .referral-provider-list, .wait-provider-list) {
+  display: grid;
+  gap: var(--qv-space-4);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body[data-global-ui] main :is(.virtual-provider-list, .message-provider-list, .referral-provider-list, .wait-provider-list) > article,
+body[data-global-ui] main :is(.virtual-visit-list, .message-list, .referral-list) > button,
+body[data-global-ui] main :is(.wait-list, .wait-ledger) > :is(article, p) {
+  min-width: 0;
+  padding: var(--qv-space-4);
+  border: 1px solid var(--qv-border);
+  border-radius: var(--qv-radius-md);
+  background: var(--qv-surface);
+}
+body[data-global-ui] main :is(.virtual-provider-metrics, .message-provider-metrics, .message-metrics, .referral-metrics, .wait-metrics) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--qv-space-3);
+  min-width: 0;
+  margin-block: var(--qv-space-5);
+}
+body[data-global-ui] main :is(.virtual-provider-metrics, .message-provider-metrics, .message-metrics, .referral-metrics, .wait-metrics) > article {
+  min-width: 0;
+  min-height: 0;
+  padding: var(--qv-space-4);
+  border: 1px solid var(--qv-border);
+  border-radius: var(--qv-radius-md);
+  background: var(--qv-surface);
+}
+body[data-global-ui] main :is(.virtual-alert, .message-alert, .referral-alert, .experience-alert) {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-block: var(--qv-space-3);
+  padding: var(--qv-space-4);
+  border: 1px solid var(--qv-border);
+  border-radius: var(--qv-radius-md);
+  background: var(--qv-surface-soft);
+  color: var(--qv-text);
+}
+body[data-global-ui] main :is(.virtual-alert, .message-alert, .referral-alert, .experience-alert).error {
+  border-color: var(--qv-danger);
+  background: var(--qv-danger-soft);
+  color: var(--qv-danger);
+}
+body[data-global-ui] main :is(.virtual-alert, .message-alert, .referral-alert, .experience-alert).success {
+  border-color: var(--qv-success);
+  background: var(--qv-success-soft);
+  color: var(--qv-success);
+}
+body[data-global-ui] main :is(.virtual-empty, .message-empty, .referral-empty, .wait-empty, .virtual-fallback, .message-closed) {
+  display: grid;
+  place-content: center;
+  gap: var(--qv-space-2);
+  min-width: 0;
+  min-height: 10rem;
+  padding: var(--qv-space-6);
+  border: 1px dashed var(--qv-border-strong);
+  border-radius: var(--qv-radius-md);
+  background: var(--qv-surface-soft);
+  color: var(--qv-text);
+  text-align: center;
+}
+body[data-global-ui] main :is(.virtual-empty, .message-empty, .referral-empty, .wait-empty, .virtual-fallback, .message-closed) :is(p, small, span) {
+  color: var(--qv-text-soft);
+}
+body[data-global-ui] main :is(.virtual-shell, .message-shell, .referral-shell, .wait-shell, .wait-console) :is(h1, h2, h3, p, span, small, b, strong, em, i, label, li) {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
+}
+body[data-global-ui] main :is(.virtual-shell, .message-shell, .referral-shell, .wait-shell, .wait-console) :is(form, fieldset, label) {
+  min-width: 0;
+}
+body[data-global-ui] main :is(.virtual-shell, .message-shell, .referral-shell, .wait-shell, .wait-console) :is(input, select, textarea) {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: var(--qv-control);
+  border: 1px solid var(--qv-border-strong);
+  border-radius: var(--qv-radius-sm);
+  background: var(--qv-surface);
+  color: var(--qv-text);
+}
+body[data-global-ui] main :is(.virtual-provider-actions, .message-provider-actions, .referral-provider-actions, .wait-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qv-space-3);
+  min-width: 0;
+}
+body[data-global-ui] main :is(.virtual-provider-actions, .message-provider-actions, .referral-provider-actions, .wait-actions) > * {
+  flex: 1 1 11rem;
+  min-width: 0;
+}
+body[data-global-ui] main :is(.virtual-provider-list, .wait-provider-list) > article {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--qv-space-4);
+  align-items: center;
+}
+body[data-global-ui] main :is(.message-provider-layout, .message-overview) {
+  display: grid;
+  grid-template-columns: minmax(16rem, .38fr) minmax(0, .62fr);
+  gap: var(--qv-space-5);
+  min-width: 0;
+  align-items: start;
+}
+body[data-global-ui] main :is(.virtual-governance-grid, .message-governance, .referral-governance, .wait-govern) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: var(--qv-space-4);
+  min-width: 0;
+}
+body[data-global-ui] main :is(.virtual-rehearsals, .message-rehearsals, .referral-rehearsals, .wait-ledger) {
+  min-width: 0;
+  margin-block-start: var(--qv-space-5);
+  padding: var(--qv-space-5);
+  border: 1px solid var(--qv-border);
+  border-radius: var(--qv-radius-lg);
+  background: var(--qv-surface);
+  box-shadow: var(--qv-shadow-sm);
+  overflow-x: auto;
+}
+body[data-global-ui] main :is(.virtual-rehearsals, .message-rehearsals, .referral-rehearsals, .wait-ledger) > article {
+  min-width: min(100%, 36rem);
+}
+@container qv-connected-care (max-width: 64rem) {
+  body[data-global-ui] main :is(.virtual-hero, .message-hero, .referral-hero),
+  body[data-global-ui] main :is(.virtual-workspace, .message-workspace, .referral-workspace),
+  body[data-global-ui] main :is(.message-provider-layout, .message-overview),
+  body[data-global-ui] main .wait-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body[data-global-ui] main :is(.virtual-hero, .message-hero, .referral-hero) > aside,
+  body[data-global-ui] main :is(.virtual-visit-list, .message-list, .referral-list) {
+    position: static;
+    width: 100%;
+  }
+}
+@container qv-connected-care (max-width: 42rem) {
+  body[data-global-ui] main :is(.virtual-hero, .message-hero, .referral-hero, .wait-hero),
+  body[data-global-ui] main :is(.virtual-workspace, .virtual-provider-workspace, .message-workspace, .message-provider-workspace, .referral-workspace, .referral-provider-workspace, .wait-body, .wait-work) {
+    padding: var(--qv-space-5) var(--qv-page-gutter);
+  }
+  body[data-global-ui] main :is(.virtual-heading, .message-heading, .referral-heading) {
+    align-items: stretch;
+  }
+  body[data-global-ui] main :is(.virtual-provider-actions, .message-provider-actions, .referral-provider-actions, .wait-actions) > *,
+  body[data-global-ui] main :is(.virtual-shell, .message-shell, .referral-shell, .wait-shell, .wait-console) form > button {
+    flex-basis: 100%;
+    width: 100%;
+  }
+}

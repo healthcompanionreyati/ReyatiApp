@@ -378,6 +378,49 @@ test("core platform consoles share the global admin layout without collapsed tex
   assert.match(css, /@media \(max-width: 42rem\)/);
 });
 
+test("connected-care journeys share one responsive layout and state contract", async () => {
+  const routes = {
+    virtual: [
+      "app/virtual-care/page.tsx",
+      "app/provider/virtual-care/page.tsx",
+      "app/admin/virtual-care/page.tsx",
+    ],
+    message: [
+      "app/messages/page.tsx",
+      "app/provider/messages/page.tsx",
+      "app/admin/messaging/page.tsx",
+    ],
+    referral: [
+      "app/referrals/page.tsx",
+      "app/provider/referrals/page.tsx",
+      "app/admin/referrals/page.tsx",
+    ],
+    wait: [
+      "app/waitlist/page.tsx",
+      "app/provider/waitlist/page.tsx",
+      "app/admin/waitlist/page.tsx",
+    ],
+  };
+  for (const [family, paths] of Object.entries(routes)) {
+    for (const route of paths) assert.match(await source(route), new RegExp(`className="${family}`));
+  }
+
+  const css = await source("app/ui/system.css");
+  assert.match(css, /Connected care journeys: one token-owned layout/);
+  assert.match(css, /container: qv-connected-care \/ inline-size/);
+  for (const selector of [".virtual-shell", ".message-shell", ".referral-shell", ".wait-shell", ".wait-console"]) {
+    assert.match(css, new RegExp(selector.replaceAll(".", "\\.")));
+  }
+  assert.match(css, /max-width: var\(--qv-content\)/);
+  assert.match(css, /grid-template-columns: minmax\(16rem, \.38fr\) minmax\(0, \.62fr\)/);
+  assert.match(css, /background: var\(--qv-danger-soft\)/);
+  assert.match(css, /background: var\(--qv-success-soft\)/);
+  assert.match(css, /overflow-wrap: break-word/);
+  assert.match(css, /word-break: normal/);
+  assert.match(css, /@container qv-connected-care \(max-width: 64rem\)/);
+  assert.match(css, /@container qv-connected-care \(max-width: 42rem\)/);
+});
+
 test("all ten experience areas have explicit route-scoped geometry", async () => {
   const css = await source("app/product-experience-release.css");
   for (const selector of [
