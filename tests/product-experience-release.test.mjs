@@ -87,6 +87,23 @@ test("patient health-information workspaces share one responsive Qivaya foundati
   assert.doesNotMatch(await source("app/emergency-profile/page.tsx"), /ريّاتي|رياتي/);
 });
 
+test("patient and provider appointment journeys share one compact Qivaya workspace", async () => {
+  const journey = await source("app/components/AppointmentJourneyWorkspace.tsx");
+  const css = await source("app/appointment-journey.module.css");
+  assert.match(journey, /<PageHeading/);
+  assert.match(journey, /<QivayaWorkspace>/);
+  assert.match(journey, /operations\.module\.css/);
+  assert.doesNotMatch(journey, /styles\.(?:shell|top|hero|boundary)|<header className=\{styles\.top\}/);
+  assert.doesNotMatch(journey, /ريّاتي|رياتي/);
+  for (const moduleName of ["pre_visit_intake", "preparation_guides", "accommodation_requests", "post_visit_actions", "care_timeline"]) {
+    assert.match(journey, new RegExp(moduleName));
+  }
+  assert.match(css, /grid-template-columns: minmax\(18rem, \.82fr\) minmax\(0, 1\.18fr\)/);
+  assert.match(css, /@media \(max-width: 64rem\)/);
+  assert.match(css, /@media \(max-width: 42rem\)/);
+  assert.doesNotMatch(css, /@layer legacy|#[0-9a-fA-F]{3,8}/);
+});
+
 test("all ten experience areas have explicit route-scoped geometry", async () => {
   const css = await source("app/product-experience-release.css");
   for (const selector of [
