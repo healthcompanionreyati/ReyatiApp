@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "./payment-lifecycle-rehearsal.module.css";
+import styles from "@/app/payment-operations.module.css";
 
 type Scenario = { id: string; stage: string; title: string; titleAr: string; assertion: string; assertionAr: string; passed: boolean };
 type Run = { id: string; suiteVersion: string; scenarioCount: number; passedScenarios: number; failedScenarios: number; result: string; dataMode: string; stripeCallsMade: number; r2ObjectsWritten: number; emailsSent: number; moneyMovementMinor: number; customerRecordsCreated: number; operationalRecordsCreated: number; executedAt: string; scenarios: Scenario[] };

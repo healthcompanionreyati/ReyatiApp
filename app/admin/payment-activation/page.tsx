@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "./payment-activation.module.css";
+import styles from "@/app/payment-operations.module.css";
 
 type Provider = { enabled: boolean; mode: string | null; checkoutReady: boolean; webhookReady: boolean; refundsReady: boolean; reconciliationReady: boolean };
 type GoReview = { id: string; version: number; reviewedAt: string; passedChecks: number; checkCount: number };

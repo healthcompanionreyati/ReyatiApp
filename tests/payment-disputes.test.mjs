@@ -39,10 +39,10 @@ test("patient dispute visibility is account scoped and admin access is role scop
 });
 
 test("admin dispute workspace is bilingual, responsive, and read only", async () => {
-  const [page, css] = await Promise.all([source("app/admin/payment-disputes/page.tsx"), source("app/admin/payment-disputes/payment-disputes.module.css")]);
+  const [page, css] = await Promise.all([source("app/admin/payment-disputes/page.tsx"), source("app/payment-operations.module.css")]);
   assert.match(page, /Disputes & chargebacks/);
   assert.match(page, /النزاعات واسترداد المبالغ/);
   assert.match(page, /does not accept the dispute, submit evidence, or change payment or refund status/);
   assert.doesNotMatch(page, /method:\s*["']POST|method:\s*["']PATCH|method:\s*["']DELETE/);
-  assert.match(css, /@media\(max-width:900px\)/);
+  assert.match(css, /@media \(max-width: 42rem\)/);
 });

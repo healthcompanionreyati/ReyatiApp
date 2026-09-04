@@ -211,12 +211,12 @@ test("provider operations and assurance suites use global chrome and resilient c
     "app/admin/payment-incidents/page.tsx",
   ];
   for (const route of providerRoutes) assert.match(await source(route), /provider-operations\.module\.css/);
-  for (const route of assuranceRoutes) assert.match(await source(route), /payment-assurance\.module\.css/);
+  for (const route of assuranceRoutes) assert.match(await source(route), /@\/app\/payment-operations\.module\.css/);
 
   const providerCss = await source("app/provider/team-access/provider-operations.module.css");
-  const assuranceCss = await source("app/admin/payment-assurance/payment-assurance.module.css");
+  const assuranceCss = await source("app/payment-operations.module.css");
   assert.match(providerCss, /\.top \{ display: none; \}/);
-  assert.match(assuranceCss, /\.side,\s*\n\.topbar \{ display: none; \}/);
+  assert.match(assuranceCss, /\.top,\s*\n\.topbar,\s*\n\.side \{ display: none; \}/);
   for (const css of [providerCss, assuranceCss]) {
     assert.match(css, /width: min\(100%, var\(--qv-content\)\)/);
     assert.match(css, /@media \(max-width: 64rem\)/);
@@ -265,6 +265,38 @@ test("care operations share one responsive Qivaya workspace across every role", 
   assert.match(css, /\.top,\s*\n\.topbar,\s*\n\.side,\s*\n\.work > header \{ display: none; \}/);
   assert.match(css, /width: min\(100%, var\(--qv-content\)\)/);
   assert.match(css, /grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, 18rem\), 1fr\)\)/);
+  assert.match(css, /@media \(max-width: 64rem\)/);
+  assert.match(css, /@media \(max-width: 42rem\)/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.doesNotMatch(css, /@layer legacy|#[0-9a-fA-F]{3,8}|font-family:\s*(?:Arial|Manrope)/);
+});
+
+test("payment lifecycle routes share one responsive Qivaya control system", async () => {
+  const routes = [
+    "app/admin/document-activation/page.tsx",
+    "app/admin/document-assurance/page.tsx",
+    "app/admin/document-incidents/page.tsx",
+    "app/admin/document-release/page.tsx",
+    "app/admin/finance-controls/page.tsx",
+    "app/admin/payment-acceptance/page.tsx",
+    "app/admin/payment-activation/page.tsx",
+    "app/admin/payment-assurance/page.tsx",
+    "app/admin/payment-disputes/page.tsx",
+    "app/admin/payment-go-live/page.tsx",
+    "app/admin/payment-incidents/page.tsx",
+    "app/admin/payment-lifecycle-rehearsal/page.tsx",
+    "app/admin/payment-receipts/page.tsx",
+    "app/admin/payment-reconciliation/page.tsx",
+    "app/payment-receipts/page.tsx",
+    "app/payment-support/page.tsx",
+  ];
+  for (const route of routes) assert.match(await source(route), /@\/app\/payment-operations\.module\.css/);
+
+  const css = await source("app/payment-operations.module.css");
+  assert.match(css, /\.top,\s*\n\.topbar,\s*\n\.side \{ display: none; \}/);
+  assert.match(css, /width: min\(100%, var\(--qv-content\)\)/);
+  assert.match(css, /grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, 18rem\), 1fr\)\)/);
+  assert.match(css, /overflow-x: auto/);
   assert.match(css, /@media \(max-width: 64rem\)/);
   assert.match(css, /@media \(max-width: 42rem\)/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);

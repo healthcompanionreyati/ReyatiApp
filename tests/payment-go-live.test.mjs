@@ -33,7 +33,7 @@ test("payment go-live API is protected, bounded, rate limited, and no-store", as
 
 test("payment go-live has bilingual UI, navigation, capability, and activation documentation", async () => {
   const [page, navigation, accessibility, registry, runbook] = await Promise.all([
-    read("app/admin/payment-go-live/page.tsx"), read("app/components/AdminNavigation.tsx"), read("app/components/AccessibilitySync.tsx"), read("lib/capability-registry.ts"), read("docs/runbooks/stripe-payments-activation.md"),
+    read("app/admin/payment-go-live/page.tsx"), read("lib/ui-navigation-admin.ts"), read("app/components/AccessibilitySync.tsx"), read("lib/capability-registry.ts"), read("docs/runbooks/stripe-payments-activation.md"),
   ]);
   assert.match(page, /Payment go-live readiness/);
   assert.match(page, /مركز قرار جاهزية الدفع/);

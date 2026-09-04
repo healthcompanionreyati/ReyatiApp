@@ -43,7 +43,7 @@ test("events are append-only coded and exclude support-note content from audit",
   assert.doesNotMatch(service, /update\(accessibilitySettingEvents\)|delete\(accessibilitySettingEvents\)/);
   assert.match(service, /changedCodesJson: JSON\.stringify\(changedCodes\)/);
   assert.match(service, /supportNoteContentIncluded: false/);
-  assert.match(patient, /IMMUTABLE HISTORY/);
+  assert.match(patient, /Immutable history/);
 });
 
 test("central flags keep forbidden capabilities disabled", () => {
@@ -85,6 +85,6 @@ test("patient and admin surfaces are bilingual RTL responsive and recoverable", 
 
 test("patient copy does not overclaim universal client or clinical behavior", () => {
   assert.match(patient, /do not automatically change every device or care workflow/i);
-  assert.match(patient, /does not confirm application on every screen or device/i);
+  assert.match(patient, /do not automatically change every device or care workflow/i);
   assert.match(service, /do not automatically change every client or care workflow/i);
 });

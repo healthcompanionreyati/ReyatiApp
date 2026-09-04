@@ -1,6 +1,6 @@
 "use client";
 import { FormEvent, useCallback, useEffect, useState } from "react";
-import styles from "./finance-controls.module.css";
+import styles from "@/app/payment-operations.module.css";
 
 type Ledger={id:string;appointmentId:string;amountQar:number;currency:string;status:string;refundAmountQar:number|null;statusUpdatedAt:string};
 type FinanceCase={id:string;ledgerEntryId:string;requestType:string;reasonCode:string;requestedAmountQar:number|null;status:string;patientStatusNote:string;version:number;createdAt:string;updatedAt:string};

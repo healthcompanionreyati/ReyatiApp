@@ -1,6 +1,6 @@
 "use client";
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
-import styles from "../../payment-support/finance-controls.module.css";
+import styles from "@/app/payment-operations.module.css";
 
 type FinanceCase={id:string;patientName:string;ledgerAmountQar:number;ledgerCurrency:string;ledgerStatus:string;requestType:string;reasonCode:string;patientSummary:string;requestedAmountQar:number|null;status:string;patientStatusNote:string;version:number;updatedAt:string};
 type Decision={id:string;caseId:string;makerUserId:string;decisionType:string;approvedAmountQar:number|null;status:string;preparedAt:string};

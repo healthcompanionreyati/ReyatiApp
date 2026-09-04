@@ -57,9 +57,9 @@ test("delivery visibility stays patient-owned and admin privacy-minimized", asyn
 
 test("patient and admin receipt delivery UX is bilingual, linked, responsive, and authority-safe", async () => {
   const [patient, patientCss, admin, adminCss, deliveryCss] = await Promise.all([
-    source("app/payment-receipts/page.tsx"), source("app/payment-receipts/payment-receipts.module.css"),
-    source("app/admin/payment-receipts/page.tsx"), source("app/admin/payment-receipts/payment-receipts.module.css"),
-    source("app/admin/payment-receipts/payment-delivery.module.css"),
+    source("app/payment-receipts/page.tsx"), source("app/payment-operations.module.css"),
+    source("app/admin/payment-receipts/page.tsx"), source("app/payment-operations.module.css"),
+    source("app/payment-operations.module.css"),
   ]);
   assert.match(patient, /The in-app Qivaya record is authoritative/);
   assert.match(patient, /سجل كيفايا داخل التطبيق هو المرجع/);
@@ -68,7 +68,7 @@ test("patient and admin receipt delivery UX is bilingual, linked, responsive, an
   assert.match(admin, /Payment-document delivery/);
   assert.match(admin, /تسليم مستندات الدفع/);
   assert.match(admin, /\/admin\/communications/);
-  assert.match(patientCss, /@media\(max-width:900px\)/);
-  assert.match(adminCss, /@media\(max-width:900px\)/);
-  assert.match(deliveryCss, /@media \(max-width: 850px\)/);
+  assert.match(patientCss, /@media \(max-width: 42rem\)/);
+  assert.match(adminCss, /@media \(max-width: 42rem\)/);
+  assert.match(deliveryCss, /@media \(max-width: 64rem\)/);
 });

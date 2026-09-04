@@ -1,7 +1,7 @@
 "use client";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "./reconciliation.module.css";
+import styles from "@/app/payment-operations.module.css";
 
 type Run={id:string;status:string;windowStart:string;windowEnd:string;providerItemCount:number;matchedItemCount:number;exceptionItemCount:number;informationalItemCount:number;grossMinor:number;feeMinor:number;netMinor:number;currency:string;failureCode:string|null;createdAt:string};
 type Item={id:string;runId:string;ledgerEntryId:string|null;providerBalanceTransactionId:string;providerType:string;amountMinor:number;feeMinor:number;netMinor:number;expectedAmountMinor:number|null;currency:string;matchStatus:string;reasonCode:string|null;providerCreatedAt:string;providerAvailableOn:string};

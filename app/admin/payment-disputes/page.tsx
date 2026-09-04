@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "./payment-disputes.module.css";
+import styles from "@/app/payment-operations.module.css";
 
 type DisputeEvent = { id:string; eventType:string; previousStatus:string|null; nextStatus:string; receivedAt:string };
 type Dispute = { id:string; ledgerEntryId:string|null; providerDisputeId:string; providerChargeId:string|null; amountMinor:number; currency:string; reasonCode:string; status:string; evidenceDueAt:string|null; providerCreatedAt:string; updatedAt:string; closedAt:string|null; paymentStatus:string|null; patientName:string|null; events:DisputeEvent[] };

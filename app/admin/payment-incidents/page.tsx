@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { FormEvent, useCallback, useEffect, useState } from "react";
-import styles from "../payment-assurance/payment-assurance.module.css";
+import styles from "@/app/payment-operations.module.css";
 
 type Person = { userId: string; displayName: string; role: string };
 type Assurance = { id: string; status: string; decision: string; collectedAt: string };

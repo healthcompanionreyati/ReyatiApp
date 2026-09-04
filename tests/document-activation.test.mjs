@@ -25,7 +25,7 @@ test("document activation only observes configuration and cannot perform the cha
 });
 
 test("protected API, bilingual workspace, navigation, runbook, and capability are integrated", async () => {
-  const [route, page, nav, titles, runbook, registry] = await Promise.all([read("app/api/admin/document-activation/route.ts"), read("app/admin/document-activation/page.tsx"), read("app/components/AdminNavigation.tsx"), read("app/components/AccessibilitySync.tsx"), read("docs/runbooks/medical-document-production-activation.md"), read("lib/capability-registry.ts")]);
+  const [route, page, nav, titles, runbook, registry] = await Promise.all([read("app/api/admin/document-activation/route.ts"), read("app/admin/document-activation/page.tsx"), read("lib/ui-navigation-admin.ts"), read("app/components/AccessibilitySync.tsx"), read("docs/runbooks/medical-document-production-activation.md"), read("lib/capability-registry.ts")]);
   assert.match(route, /private, no-store/); assert.match(route, /enforceWriteRateLimit/); assert.match(route, /size > 8192/); assert.match(route, /status: 409/); assert.match(route, /reportOperationalError\("admin\.document_activation\.failed"/);
   assert.match(page, /Medical document activation/); assert.match(page, /تفعيل خزنة المستندات/); assert.match(nav, /\/admin\/document-activation/); assert.match(titles, /Medical document activation/);
   assert.match(runbook, /Rollback containment/); assert.match(registry, /medical_document_activation_governance/);

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "./payment-go-live.module.css";
+import styles from "@/app/payment-operations.module.css";
 
 type Check = { id: string; group: string; title: string; titleAr: string; detail: string; detailAr: string; passed: boolean };
 type Review = { id: string; preparedByUserId: string; providerMode: string; status: string; checkCount: number; passedChecks: number; failedChecks: number; decision: string; reviewedByUserId: string | null; reviewNote: string | null; reviewedAt: string | null; moneyMovementMinor: number; operationalChangesExecuted: boolean; version: number; preparedAt: string; checks: Check[] };

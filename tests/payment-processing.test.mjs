@@ -47,8 +47,8 @@ test("payment capability is explicitly gated and preserves financial boundaries"
   assert.match(service, /sk_live_/);
   assert.match(service, /sk_test_/);
   assert.match(patientRoute, /getPaymentProviderStatus/);
-  assert.match(patientPage, /Card details are handled on Stripe’s hosted checkout and are never stored by Qivaya/);
-  assert.match(patientPage, /Waiting for signed provider confirmation/);
+  assert.match(patientPage, /Card details are handled on Stripe’s hosted checkout; status changes only after signed provider confirmation/);
+  assert.match(patientPage, /Waiting for signed provider confirmation\./);
   assert.match(finance, /paymentProcessorEvents/);
   assert.match(email, /payment_update/);
   assert.doesNotMatch(service, /refunds\.create|payouts\.create|transfers\.create|paymentMethods\.attach/);

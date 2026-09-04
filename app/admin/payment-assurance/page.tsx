@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import { FormEvent, useCallback, useEffect, useState } from "react";
-import styles from "./payment-assurance.module.css";
+import styles from "@/app/payment-operations.module.css";
 
 type Check = { id: string; group: string; title: string; titleAr: string; detail: string; detailAr: string; passed: boolean };
 type WindowOption = { id: string; closedAt: string | null; monitoringMinutes: number; version: number };

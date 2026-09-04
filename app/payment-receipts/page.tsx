@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import artifactStyles from "./payment-artifact.module.css";
-import styles from "./payment-receipts.module.css";
+import artifactStyles from "@/app/payment-operations.module.css";
+import styles from "@/app/payment-operations.module.css";
 
 type Delivery = { status: string; reason: string | null; sentAt: string | null; updatedAt: string };
 type Artifact = { documentId: string; status: string; sizeBytes: number; checksumSha256: string; generatedAt: string };

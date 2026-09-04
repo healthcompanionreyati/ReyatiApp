@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "./payment-acceptance.module.css";
+import styles from "@/app/payment-operations.module.css";
 
 type Check = { id: string; stage: string; title: string; titleAr: string; detail: string; detailAr: string; passed: boolean };
 type Run = { id: string; requestedByUserId: string; providerPaymentIntentId: string; providerCheckoutSessionId: string | null; providerRefundId: string; status: string; checkCount: number; passedChecks: number; failedChecks: number; providerReadCount: number; moneyMovementMinor: number; sideEffectsExecuted: boolean; reviewStatus: string; reviewedByUserId: string | null; reviewNote: string | null; reviewedAt: string | null; version: number; collectedAt: string; checks: Check[] };

@@ -56,9 +56,9 @@ test("patient receipt access is care-subject scoped and admin access is role sco
 test("receipt workspaces are bilingual, responsive, printable, and cannot mutate payment state", async () => {
   const [patient, patientCss, admin, adminCss] = await Promise.all([
     source("app/payment-receipts/page.tsx"),
-    source("app/payment-receipts/payment-receipts.module.css"),
+    source("app/payment-operations.module.css"),
     source("app/admin/payment-receipts/page.tsx"),
-    source("app/admin/payment-receipts/payment-receipts.module.css"),
+    source("app/payment-operations.module.css"),
   ]);
   assert.match(patient, /Payment receipts/);
   assert.match(patient, /إيصالات الدفع/);
@@ -68,6 +68,6 @@ test("receipt workspaces are bilingual, responsive, printable, and cannot mutate
   assert.match(admin, /Patient identity/);
   assert.doesNotMatch(`${patient}\n${admin}`, /\/api\/(?:payments\/checkout|admin\/finance-controls\/refunds)/);
   assert.match(patientCss, /@media print/);
-  assert.match(patientCss, /@media\(max-width:760px\)/);
-  assert.match(adminCss, /@media\(max-width:900px\)/);
+  assert.match(patientCss, /@media \(max-width: 42rem\)/);
+  assert.match(adminCss, /@media \(max-width: 42rem\)/);
 });

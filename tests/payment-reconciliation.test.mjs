@@ -47,9 +47,9 @@ test("reconciliation API is private, rate limited, idempotent, and conflict awar
 
 test("admin workspace is bilingual, responsive, and states the no-movement boundary", async () => {
   const page = await source("app/admin/payment-reconciliation/page.tsx");
-  const css = await source("app/admin/payment-reconciliation/reconciliation.module.css");
+  const css = await source("app/payment-operations.module.css");
   assert.match(page, /Stripe payment reconciliation/);
   assert.match(page, /مطابقة مدفوعات Stripe/);
   assert.match(page, /creates no payouts, settlements, or automatic corrections/);
-  assert.match(css, /@media\(max-width:900px\)/);
+  assert.match(css, /@media \(max-width: 42rem\)/);
 });

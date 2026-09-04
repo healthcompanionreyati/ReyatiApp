@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "../payment-assurance/payment-assurance.module.css";
+import styles from "@/app/payment-operations.module.css";
 
 type Person = { userId: string; displayName: string; role: string };
 type Operational = { reference: string; severity: string; status: string; assignedToUserId: string; responseDueAt: string };

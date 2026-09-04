@@ -30,7 +30,7 @@ test("payment activation only observes configuration and has no operational muta
 });
 
 test("payment activation API and bilingual workspace are protected and integrated", async () => {
-  const [route, page, nav, titles, runbook, registry] = await Promise.all([read("app/api/admin/payment-activation/route.ts"), read("app/admin/payment-activation/page.tsx"), read("app/components/AdminNavigation.tsx"), read("app/components/AccessibilitySync.tsx"), read("docs/runbooks/stripe-payments-activation.md"), read("lib/capability-registry.ts")]);
+  const [route, page, nav, titles, runbook, registry] = await Promise.all([read("app/api/admin/payment-activation/route.ts"), read("app/admin/payment-activation/page.tsx"), read("lib/ui-navigation-admin.ts"), read("app/components/AccessibilitySync.tsx"), read("docs/runbooks/stripe-payments-activation.md"), read("lib/capability-registry.ts")]);
   assert.match(route, /getOrCreateCurrentUser/); assert.match(route, /enforceWriteRateLimit/); assert.match(route, /private, no-store/); assert.match(route, /size > 8192/);
   assert.match(page, /Payment activation window/); assert.match(page, /نافذة تفعيل الدفع/);
   assert.match(nav, /\/admin\/payment-activation/); assert.match(titles, /Payment activation window/);

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "../payment-activation/payment-activation.module.css";
+import styles from "@/app/payment-operations.module.css";
 
 type Posture = { productionEnvironment: boolean; protectedStorageConfigured: boolean; privateScannerConfigured: boolean; cleanupEnabled: boolean; scanRecoveryEnabled: boolean; scanDispatchEnabled: boolean; scanPollingEnabled: boolean; retentionExecutionEnabled: boolean; deletionProcessorEnabled: boolean; allRuntimeControlsEnabled: boolean };
 type Prerequisites = { approvedPolicyCount: number; requiredPolicyCount: number; approvedRetentionPlan: boolean; freshSafetyRehearsal: boolean; safetyScenarioCount: number; overdueLegalHoldCount: number; activeDocumentIncidentCount: number; governanceReady: boolean; posture: Posture };
