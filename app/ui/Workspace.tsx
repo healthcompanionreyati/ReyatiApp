@@ -26,3 +26,18 @@ export function EmptyState({ icon = "records", title, description, children, bus
 export function InlineNote({ children, icon = "shield" }: { children: ReactNode; icon?: IconName }) {
   return <div className={styles.note}><Icon name={icon} /><div>{children}</div></div>;
 }
+
+export function Surface({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <section className={`${styles.surface} ${className}`} data-qv-surface>{children}</section>;
+}
+
+export function SectionHeading({ title, description, action }: { title: string; description?: string; action?: ReactNode }) {
+  return <header className={styles.sectionHeading}>
+    <div><h2>{title}</h2>{description && <p>{description}</p>}</div>
+    {action && <div className={styles.actions}>{action}</div>}
+  </header>;
+}
+
+export function StatusBadge({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "success" | "warning" | "danger" }) {
+  return <span className={`${styles.status} ${styles[`status_${tone}`]}`}>{children}</span>;
+}

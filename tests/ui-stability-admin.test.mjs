@@ -5,10 +5,17 @@ import test from "node:test";
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
 test("shared operations shells keep navigation and content in one fluid grid", () => {
-  const css = read("app/ui-stability.css");
-  assert.match(css, /\.admin-shell\.live-admin-shell,[\s\S]*?\.ops-health-shell,[\s\S]*?\.orgops-shell \{[\s\S]*?grid-template-columns: 280px minmax\(0, 1fr\) !important/);
-  assert.match(css, /\.live-admin-shell \.admin-main,[\s\S]*?\.ops-health-shell \.ops-health-main,[\s\S]*?\.orgops-shell \.orgops-main \{[\s\S]*?margin-inline-start: 0 !important/);
-  assert.match(css, /@media \(max-width: 900px\)[\s\S]*?\.admin-shell\.live-admin-shell,[\s\S]*?\.orgops-shell \{ display: block !important/);
+  const css = read("app/ui/operations.module.css");
+  const admin = read("app/admin/page.tsx");
+  const provider = read("app/provider/page.tsx");
+  assert.match(css, /\.page \{[\s\S]*?min-height: calc\(100dvh - var\(--qv-header-height\)\)/);
+  assert.match(css, /\.twoColumn \{[\s\S]*?grid-template-columns: minmax\(0, 1\.25fr\) minmax\(18rem, \.75fr\)/);
+  assert.match(css, /@media \(max-width: 64rem\)[\s\S]*?\.twoColumn \{ grid-template-columns: minmax\(0, 1fr\); \}/);
+  for (const page of [admin, provider]) {
+    assert.match(page, /operations\.module\.css/);
+    assert.match(page, /<Workspace>/);
+    assert.doesNotMatch(page, /admin-shell|provider-shell|provider-sidebar/);
+  }
 });
 
 test("system health route keeps a real bilingual document title", () => {
@@ -18,10 +25,12 @@ test("system health route keeps a real bilingual document title", () => {
 });
 
 test("operations workspaces enforce readable headings and responsive metric grids", () => {
-  const css = read("app/ui-stability.css");
-  assert.match(css, /\.live-admin-shell \.admin-heading h1,[\s\S]*?font-size: clamp\(34px, 4vw, 56px\) !important/);
-  assert.match(css, /\.live-admin-shell :is\(\.admin-metrics, \.live-admin-metrics\),[\s\S]*?grid-template-columns: repeat\(4, minmax\(0, 1fr\)\) !important/);
-  assert.match(css, /@media \(max-width: 640px\)[\s\S]*?\.ops-health-shell \.ops-health-metrics \{ grid-template-columns: 1fr !important/);
+  const css = read("app/ui/operations.module.css");
+  const primitives = read("app/ui/workspace.module.css");
+  assert.match(css, /\.statGrid \{[\s\S]*?repeat\(auto-fit, minmax\(min\(100%, 12rem\), 1fr\)\)/);
+  assert.match(css, /\.linkGrid \{[\s\S]*?repeat\(auto-fit, minmax\(min\(100%, 14rem\), 1fr\)\)/);
+  assert.match(css, /@media \(max-width: 42rem\)[\s\S]*?\.row \{ grid-template-columns: auto minmax\(0, 1fr\)/);
+  assert.match(primitives, /\.sectionHeading h2 \{[\s\S]*?font-size: var\(--qv-heading-3\)/);
 });
 
 test("account profile has a skip-link target, optimized logo, and dark surfaces", () => {

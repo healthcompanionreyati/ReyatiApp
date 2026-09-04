@@ -42,6 +42,18 @@ function harness(locale = "en") {
       if (name.endsWith("/ModalLayer")) return { default: ({ children }) => React.createElement("dialog", { open: true }, children) };
       if (name.endsWith("/ConfirmActionDialog")) return { default: () => null };
       if (name.endsWith("/useReyatiLocale")) return { useReyatiLocale: () => [locale, () => {}] };
+      if (name.endsWith("/Icon")) return { default: () => React.createElement("svg"), navigationIcon: () => "records" };
+      if (name.endsWith("/Workspace")) return {
+        Action: ({ children, variant, icon, ...props }) => React.createElement("button", props, children),
+        ActionLink: ({ children, variant, icon, ...props }) => React.createElement("a", props, children),
+        EmptyState: ({ title, description, children, busy }) => React.createElement("div", { role: "status", "aria-busy": busy }, title, description, children),
+        PageHeading: ({ title, description, actions }) => React.createElement("header", null, title, description, actions),
+        SectionHeading: ({ title, description, action }) => React.createElement("header", null, title, description, action),
+        StatusBadge: ({ children }) => React.createElement("span", null, children),
+        Surface: ({ children }) => React.createElement("section", null, children),
+        Workspace: ({ children }) => React.createElement("div", null, children),
+      };
+      if (name.endsWith("/operations.module.css")) return { default: new Proxy({}, { get: (_, property) => String(property) }) };
       if (name.endsWith("/reyati-i18n")) return {
         reyatiLabel: (value) => value, reyatiNumber: (value) => String(value), reyatiDate: (value) => value,
       };
@@ -73,7 +85,7 @@ function find(element, predicate) {
 }
 
 function noScheduleData(html) {
-  assert.doesNotMatch(html, /class="metric-grid"|class="provider-live-tabs"|class="appointment-list"|class="appointment-drawer"/);
+  assert.doesNotMatch(html, /class="statGrid"|class="tabList"|class="list"|class="drawer modal"/);
   assert.doesNotMatch(html, /Nothing needs a decision|No appointments here yet/);
 }
 
@@ -88,7 +100,7 @@ test("initial loading has no invented zero counts or empty success state", () =>
   const html = page.html();
   assert.match(html, /Loading your schedule/);
   noScheduleData(html);
-  assert.equal(find(page.tree(), (node) => node.type === "button" && node.props.children === "Refresh").props.disabled, true);
+  assert.match(html, /<button disabled="">Refresh<\/button>/);
 });
 
 test("pending-provider denial presents setup recovery instead of an empty schedule", async () => {
@@ -136,7 +148,7 @@ test("network failure can recover to a genuine successful empty schedule", async
   noScheduleData(page.html());
   page.respond(200, { appointments: [] });
   await page.load();
-  assert.match(page.html(), /class="metric-grid"/);
+  assert.match(page.html(), /class="statGrid"/);
   assert.match(page.html(), /Nothing needs a decision/);
   assert.doesNotMatch(page.html(), /Schedule unavailable|Provider setup required/);
 });
@@ -145,8 +157,8 @@ test("a denied refresh clears previously visible patient rows and the drawer", a
   const page = harness();
   page.respond(200, { appointments: [appointment] });
   await page.load();
-  find(page.tree(), (node) => node.props?.className?.startsWith("appointment-row ")).props.onClick();
-  assert.match(page.html(), /class="appointment-drawer"/);
+  find(page.tree(), (node) => node.props?.className === "row").props.onClick();
+  assert.match(page.html(), /class="drawer modal"/);
   page.respond(403, { error: "forbidden" });
   await page.load();
   noScheduleData(page.html());
@@ -166,15 +178,15 @@ for (const status of [401, 403, 409]) {
     const page = harness();
     page.respond(200, { appointments: [appointment] });
     await page.load();
-    find(page.tree(), (node) => node.props?.className?.startsWith("appointment-row ")).props.onClick();
+    find(page.tree(), (node) => node.props?.className === "row").props.onClick();
     page.respond(status, { error: "test_failure", message: "Refresh this appointment." });
-    find(page.tree(), (node) => node.type === "button" && node.props.children === "Confirm request").props.onClick();
+    find(page.tree(), (node) => node.props?.children === "Confirm request").props.onClick();
     await setImmediate();
     const html = page.html();
     if (status === 409) {
       assert.match(html, /Refresh this appointment/);
       assert.match(html, /Synthetic Test Patient/);
-      assert.match(html, /class="metric-grid"/);
+      assert.match(html, /class="statGrid"/);
     } else {
       noScheduleData(html);
       assert.doesNotMatch(html, /Synthetic Test Patient/);
