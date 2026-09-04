@@ -60,24 +60,28 @@ test("four protected routes share fail-closed response handling", async () => {
 });
 
 test("the suite is bilingual, themed, responsive, discoverable, and registered", async () => {
-  const [workspace, css, nav, titles, registry, dashboard, runbook] = await Promise.all([
+  const [workspace, css, nav, titles, registry, runbook] = await Promise.all([
     read("app/components/GovernanceLaunchWorkspace.tsx"),
     read("app/components/governance-launch-workspace.module.css"),
-    read("app/components/AdminNavigation.tsx"),
+    read("lib/ui-navigation-admin.ts"),
     read("app/components/AccessibilitySync.tsx"),
     read("lib/capability-registry.ts"),
-    read("app/admin/page.tsx"),
     read("docs/runbooks/governance-launch-accelerator.md"),
   ]);
   for (const route of ["ownership-setup", "lifecycle-submission", "lifecycle-review", "governance-handoff"]) {
     assert.match(nav, new RegExp(`/admin/${route}`));
     assert.match(titles, new RegExp(`/admin/${route}`));
-    assert.match(dashboard, new RegExp(`/admin/${route}`));
   }
   assert.match(workspace, /تسريع الحوكمة/);
-  assert.match(workspace, /GOVERNANCE ACCELERATOR/);
-  assert.match(css, /data-theme="dark"/);
-  assert.match(css, /@media\(max-width:720px\)/);
+  assert.match(workspace, /Governance accelerator/i);
+  assert.match(workspace, /<Workspace>/);
+  assert.match(workspace, /<PageHeading/);
+  assert.doesNotMatch(workspace, /next\/image|data-ui-locale|setLang/);
+  assert.match(css, /var\(--qv-bg\)/);
+  assert.match(css, /@media \(max-width: 64rem\)/);
+  assert.match(css, /@media \(max-width: 42rem\)/);
+  assert.match(css, /grid-auto-flow: column/);
+  assert.doesNotMatch(css, /@layer legacy|#[0-9a-fA-F]{3,8}|grid-template-columns:\s*264px/);
   for (const capability of ["governance_ownership_setup", "governance_lifecycle_submission", "governance_lifecycle_review", "governance_live_handoff"]) assert.match(registry, new RegExp(capability));
   assert.match(runbook, /four protected workspaces/);
 });

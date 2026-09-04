@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
+import { Action, PageHeading, Workspace } from "@/app/ui/Workspace";
 import styles from "./governance-launch-workspace.module.css";
 
 export type GovernanceMode = "ownership" | "submission" | "review" | "handoff";
@@ -27,7 +27,7 @@ async function api(endpoint: string, init?: RequestInit) {
 }
 
 export default function GovernanceLaunchWorkspace({ mode }: { mode: GovernanceMode }) {
-  const [lang, setLang] = useReyatiLocale(); const ar = lang === "ar"; const cfg = configuration[mode];
+  const [lang] = useReyatiLocale(); const ar = lang === "ar"; const cfg = configuration[mode];
   const [data, setData] = useState<Data | null>(null); const [loading, setLoading] = useState(true); const [busy, setBusy] = useState(false); const [error, setError] = useState(""); const [notice, setNotice] = useState(""); const [selected, setSelected] = useState<string[]>([]);
   const t = (pair: readonly [string, string]) => ar ? pair[1] : pair[0];
   const load = useCallback(async () => { try { const next = await api(cfg.endpoint) as Data; setData(next); setError(""); setSelected((current) => current.filter((key) => next.items?.some((item) => item.key === key) ?? false)); } catch (reason) { setError(reason instanceof Error ? reason.message : "Governance workspace unavailable"); } finally { setLoading(false); } }, [cfg.endpoint]);
@@ -45,16 +45,16 @@ export default function GovernanceLaunchWorkspace({ mode }: { mode: GovernanceMo
   function reviewItem(itemKey: string, action: "approve" | "reject", event: FormEvent<HTMLFormElement>) { event.preventDefault(); const form = new FormData(event.currentTarget); void mutate({ itemKey, action, note: form.get("note") }, action === "approve" ? ["Governance item independently approved.", "تم اعتماد عنصر الحوكمة بشكل مستقل."] : ["Governance item rejected with evidence.", "تم رفض عنصر الحوكمة مع الدليل."]); }
 
   return <main className={styles.shell} dir={ar ? "rtl" : "ltr"} id="main-content">
-    <aside className={styles.side}><a className={styles.brand} href="/admin"><Image src="/brand/qivaya-logo-reversed.png" alt="Qivaya" width={142} height={53}/></a><p>{ar ? "تسريع الحوكمة" : "GOVERNANCE ACCELERATOR"}</p><nav aria-label={ar ? "تنقل تسريع الحوكمة" : "Governance accelerator navigation"}><a href="/admin/document-governance-setup">{ar ? "مسودات السياسات" : "Policy setup"}</a><a className={mode === "ownership" ? styles.active : ""} href="/admin/ownership-setup">{ar ? "إعداد الملكية" : "Ownership setup"}</a><a className={mode === "submission" ? styles.active : ""} href="/admin/lifecycle-submission">{ar ? "مكتب الإرسال" : "Submission desk"}</a><a className={mode === "review" ? styles.active : ""} href="/admin/lifecycle-review">{ar ? "قائمة المراجعة" : "Review queue"}</a><a className={mode === "handoff" ? styles.active : ""} href="/admin/governance-handoff">{ar ? "لوحة التسليم" : "Handoff board"}</a><a href="/admin/document-launch">{ar ? "قيادة الإطلاق" : "Launch command"}</a></nav><div className={styles.sideBoundary}><b>{ar ? "لا يوجد تجاوز" : "No bypass"}</b><span>{ar ? "تبقى الموافقة المستقلة وأدلة البروفة وتفعيل الإنتاج بوابات منفصلة مغلقة افتراضياً." : "Independent approval, rehearsal evidence, and production activation remain separate fail-closed gates."}</span></div></aside>
-    <section className={styles.workspace}><header className={styles.topbar}><div><span/><b>{ar ? "تدفق حوكمة محمي" : "Protected governance flow"}</b></div><div><button type="button" onClick={() => void load()} disabled={loading}>{ar ? "تحديث" : "Refresh"}</button><button type="button" onClick={() => setLang(ar ? "en" : "ar")}>{ar ? "EN" : "العربية"}</button></div></header><div className={styles.content}>
-      <section className={styles.hero}><span>{cfg.icon}</span><div><p>{t(cfg.eyebrow)}</p><h1>{t(cfg.title)}</h1><strong>{t(cfg.detail)}</strong></div>{mode === "handoff" ? <div className={styles.completion}><b>{data?.completion ?? 0}%</b><small>{ar ? "اكتمال الأساس" : "foundation complete"}</small></div> : null}</section>
+    <Workspace><div className={styles.content}>
+      <section className={styles.side}><div><p>{ar ? "تسريع الحوكمة" : "Governance accelerator"}</p><strong>{ar ? "تدفق حوكمة محمي" : "Protected governance flow"}</strong></div><nav aria-label={ar ? "تنقل تسريع الحوكمة" : "Governance accelerator navigation"}><a href="/admin/document-governance-setup">{ar ? "مسودات السياسات" : "Policy setup"}</a><a className={mode === "ownership" ? styles.active : ""} href="/admin/ownership-setup">{ar ? "إعداد الملكية" : "Ownership setup"}</a><a className={mode === "submission" ? styles.active : ""} href="/admin/lifecycle-submission">{ar ? "مكتب الإرسال" : "Submission desk"}</a><a className={mode === "review" ? styles.active : ""} href="/admin/lifecycle-review">{ar ? "قائمة المراجعة" : "Review queue"}</a><a className={mode === "handoff" ? styles.active : ""} href="/admin/governance-handoff">{ar ? "لوحة التسليم" : "Handoff board"}</a><a href="/admin/document-launch">{ar ? "قيادة الإطلاق" : "Launch command"}</a></nav><div className={styles.sideBoundary}><b>{ar ? "لا يوجد تجاوز" : "No bypass"}</b><span>{ar ? "تبقى الموافقة المستقلة وأدلة البروفة وتفعيل الإنتاج بوابات منفصلة مغلقة افتراضياً." : "Independent approval, rehearsal evidence, and production activation remain separate fail-closed gates."}</span></div></section>
+      <PageHeading eyebrow={t(cfg.eyebrow)} title={t(cfg.title)} description={t(cfg.detail)} actions={<div className={styles.heroActions}><Action icon="refresh" onClick={() => void load()} disabled={loading}>{ar ? "تحديث" : "Refresh"}</Action>{mode === "handoff" ? <div className={styles.completion}><b>{data?.completion ?? 0}%</b><small>{ar ? "اكتمال الأساس" : "Foundation complete"}</small></div> : null}</div>}/>
       {error ? <div className={styles.alert} data-kind="error" role="alert"><span>{error}</span><button type="button" onClick={() => setError("")}>×</button></div> : null}{notice ? <div className={styles.alert} data-kind="success" role="status"><span>✓ {notice}</span><button type="button" onClick={() => setNotice("")}>×</button></div> : null}
       {loading ? <div className={styles.loading}>{ar ? "جارٍ قراءة الأدلة المباشرة…" : "Reading live governance evidence…"}</div> : null}
       {!loading && mode === "ownership" && data ? <OwnershipModule ar={ar} data={data} busy={busy} onSubmit={prepareOwnership}/> : null}
       {!loading && mode === "submission" && data ? <SubmissionModule ar={ar} data={data} busy={busy} selected={selected} setSelected={setSelected} onSubmit={submitItems}/> : null}
       {!loading && mode === "review" && data ? <ReviewModule ar={ar} data={data} busy={busy} onReview={reviewItem}/> : null}
       {!loading && mode === "handoff" && data ? <HandoffModule ar={ar} data={data}/> : null}
-    </div></section>
+    </div></Workspace>
   </main>;
 }
 
