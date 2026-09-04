@@ -171,6 +171,29 @@ test("document governance routes share one complete responsive token contract", 
   assert.doesNotMatch(css, /@layer legacy|#[0-9a-fA-F]{3,8}|grid-template-columns:\s*(?:265|290)px/);
 });
 
+test("verification, workforce and coverage routes share one bounded Qivaya layout", async () => {
+  const routes = [
+    "app/provider/credentials/page.tsx",
+    "app/provider/organization-verification/page.tsx",
+    "app/provider/workforce-credentials/page.tsx",
+    "app/provider/clinical-privileges/page.tsx",
+    "app/provider/leave-planning/page.tsx",
+    "app/provider/coverage-assignments/page.tsx",
+    "app/admin/verification-lifecycle/page.tsx",
+    "app/admin/workforce-governance/page.tsx",
+    "app/admin/coverage-governance/page.tsx",
+  ];
+  for (const route of routes) assert.match(await source(route), /verification-lifecycle\.module\.css/);
+
+  const css = await source("app/provider/credentials/verification-lifecycle.module.css");
+  assert.match(css, /\.top \{ display: none; \}/);
+  assert.match(css, /width: min\(100%, var\(--qv-content\)\)/);
+  assert.match(css, /@media \(max-width: 64rem\)/);
+  assert.match(css, /@media \(max-width: 42rem\)/);
+  assert.match(css, /var\(--qv-inverse-surface\)/);
+  assert.doesNotMatch(css, /@layer legacy|#[0-9a-fA-F]{3,8}|font-family:\s*(?:Arial|Manrope)/);
+});
+
 test("all ten experience areas have explicit route-scoped geometry", async () => {
   const css = await source("app/product-experience-release.css");
   for (const selector of [
