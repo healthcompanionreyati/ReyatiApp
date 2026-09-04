@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "./saved-care.module.css";
+import styles from "@/app/care-operations.module.css";
 
 type Fact = { id:string;name:string;specialty:string;gender:string|null;languages:string[];yearsExperience:number|null;modes:string[];facilities:string[];areas:string[];feeRangeQar:{minimum:number;maximum:number}|null;source:string };
 type Favourite = { id:string;version:number;currentlyPublished:boolean;provider:Fact|null };

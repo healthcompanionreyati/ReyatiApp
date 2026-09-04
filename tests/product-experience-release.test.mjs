@@ -245,6 +245,32 @@ test("four clinical-service journeys share one global Qivaya workspace contract"
   assert.doesNotMatch(css, /@layer legacy|#[0-9a-fA-F]{3,8}|font-family:\s*(?:Arial|Manrope)/);
 });
 
+test("care operations share one responsive Qivaya workspace across every role", async () => {
+  const routes = [
+    "app/benefits/page.tsx", "app/partner/benefits/page.tsx", "app/admin/benefits/page.tsx",
+    "app/care-plan/page.tsx", "app/provider/care-plans/page.tsx", "app/admin/care-plans/page.tsx",
+    "app/complaints/page.tsx", "app/admin/complaints/page.tsx",
+    "app/encounter-follow-up/page.tsx", "app/provider/encounter-continuity/page.tsx", "app/admin/encounter-continuity/page.tsx",
+    "app/facilities/page.tsx", "app/provider/facility-profile/page.tsx", "app/admin/facility-directory/page.tsx",
+    "app/home-care/page.tsx", "app/partner/home-care/page.tsx", "app/admin/home-care/page.tsx",
+    "app/queue/page.tsx", "app/provider/queue/page.tsx", "app/admin/queue/page.tsx",
+    "app/reviews/page.tsx", "app/provider/reviews/page.tsx", "app/admin/reviews/page.tsx",
+    "app/sample-collection/page.tsx", "app/partner/sample-collection/page.tsx", "app/admin/sample-collection/page.tsx",
+    "app/saved-care/page.tsx", "app/admin/saved-care/page.tsx",
+    "app/service-status/page.tsx", "app/admin/service-status/page.tsx",
+  ];
+  for (const route of routes) assert.match(await source(route), /@\/app\/care-operations\.module\.css/);
+
+  const css = await source("app/care-operations.module.css");
+  assert.match(css, /\.top,\s*\n\.topbar,\s*\n\.side,\s*\n\.work > header \{ display: none; \}/);
+  assert.match(css, /width: min\(100%, var\(--qv-content\)\)/);
+  assert.match(css, /grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, 18rem\), 1fr\)\)/);
+  assert.match(css, /@media \(max-width: 64rem\)/);
+  assert.match(css, /@media \(max-width: 42rem\)/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.doesNotMatch(css, /@layer legacy|#[0-9a-fA-F]{3,8}|font-family:\s*(?:Arial|Manrope)/);
+});
+
 test("all ten experience areas have explicit route-scoped geometry", async () => {
   const css = await source("app/product-experience-release.css");
   for (const selector of [

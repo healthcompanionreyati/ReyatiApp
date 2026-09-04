@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/ReyatiLocaleProvider";
 import { reyatiDate } from "@/lib/reyati-i18n";
-import styles from "../../queue/queue.module.css";
+import styles from "@/app/care-operations.module.css";
 
 type Rehearsal = { id: string; rehearsalVersion: string; scenarioCount: number; passedScenarios: number; entriesCreated: number; appointmentsChanged: number; externalMessagesSent: number; result: string; executedAt: string };
 type Data = { role: string; metrics: { enabledLocations: number; activeEntries: number; staleEntries: number }; rehearsals: Rehearsal[]; contentVisibility: string; staleFallback: string };

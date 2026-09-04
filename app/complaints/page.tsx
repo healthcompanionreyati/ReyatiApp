@@ -2,7 +2,7 @@
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "./complaints.module.css";
+import styles from "@/app/care-operations.module.css";
 
 type Context = { appointments: Array<{ id: string; status: string; scheduledStart: string }>; supportCases: Array<{ id: string; reference: string; status: string; category: string }> };
 type Complaint = { id: string; reference: string; category: string; subject: string; narrative: string; desiredOutcome: string; status: string; severity: string; resolutionReasonCode: string | null; resolutionSummary: string | null; version: number; submittedAt: string; submissions: Array<{ id: string; kind: string; details: string; createdAt: string }>; events: Array<{ id: string; action: string; nextStatus: string; reasonCode: string | null; createdAt: string }> };

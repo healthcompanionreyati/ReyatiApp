@@ -136,6 +136,7 @@ export const groups: NavGroup[] = [
     { href: "/admin/notification-preferences", icon: "◉", en: "Notification preferences", ar: "تفضيلات الإشعارات" },
     { href: "/admin/experience", icon: "◎", en: "Experience governance", ar: "حوكمة التجربة" },
     { href: "/admin/reviews", icon: "☆", en: "Review moderation", ar: "إشراف المراجعات" },
+    { href: "/admin/saved-care", icon: "♡", en: "Saved care", ar: "الرعاية المحفوظة" },
     { href: "/admin/health-content", icon: "▤", en: "Health content", ar: "المحتوى الصحي" },
     { href: "/admin/policy-templates", icon: "▤", en: "Policy templates", ar: "قوالب السياسات" },
     { href: "/admin/accessibility-settings", icon: "◐", en: "Accessibility", ar: "إمكانية الوصول" },

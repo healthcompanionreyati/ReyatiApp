@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/ReyatiLocaleProvider";
 import { reyatiDate } from "@/lib/reyati-i18n";
-import styles from "../../queue/queue.module.css";
+import styles from "@/app/care-operations.module.css";
 
 type Entry = { id: string; patientName: string; facilityName: string; appointmentStart: string; status: string; queuePosition: number | null; delayMinutes: number | null; sourceLabel: string; sourceUpdatedAt: string; freshness: string; version: number };
 type Location = { id: string | null; serviceLocationId: string; facilityName: string; enabled: boolean | null; sourceLabel: string | null; staleAfterSeconds: number | null };

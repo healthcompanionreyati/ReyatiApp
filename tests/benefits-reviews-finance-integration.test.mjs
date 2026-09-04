@@ -13,7 +13,7 @@ test("benefits, reviews, and finance controls are registered in runtime schema a
 
 test("shared navigation, route titles, capabilities, and disabled external boundaries are coherent", async () => {
   const [patient, provider, partner, admin, titles, capabilities, flags, benefitsService, reviewService, financeService] = await Promise.all([
-    read("app/page.tsx"), read("app/provider/page.tsx"), read("app/partner/page.tsx"), read("app/admin/page.tsx"),
+    read("app/page.tsx"), read("lib/ui-navigation-provider.ts"), read("app/partner/page.tsx"), read("lib/ui-navigation-admin.ts"),
     read("app/components/AccessibilitySync.tsx"), read("lib/capability-registry.ts"), read("lib/foundation-flags.ts"),
     read("lib/employer-benefits.ts"), read("lib/patient-reviews.ts"), read("lib/finance-controls.ts"),
   ]);

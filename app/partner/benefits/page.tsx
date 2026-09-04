@@ -2,7 +2,7 @@
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "../../benefits/benefits.module.css";
+import styles from "@/app/care-operations.module.css";
 
 type Programme = { id: string; nameEn: string; nameAr: string; descriptionEn: string; descriptionAr: string; currency: string; memberLimitMinor: number; startsAt: string; endsAt: string; eligibilityMode: string; status: string; rosterSummary: Record<string, number>; fundingBalanceMinor: number; fundingEntries: Array<{ id: string; entryType: string; direction: string; amountMinor: number; sourceReference: string }> };
 type Data = { partner: { organizationName: string; role: string }; programmes: Programme[]; boundaries: Record<string, boolean> };

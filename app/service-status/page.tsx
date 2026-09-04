@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "./service-status.module.css";
+import styles from "@/app/care-operations.module.css";
 
 type Notice={id:string;component:string;severity:string;status:string;titleEn:string;titleAr:string;summaryEn:string;summaryAr:string;impactEn:string;impactAr:string;guidanceEn:string;guidanceAr:string;startedAt:string;nextUpdateAt:string|null;resolvedAt:string|null};
 type Data={overallStatus:string;active:Notice[];history:Notice[];components:string[];checkedAt:string;source:string;disclaimer:string};

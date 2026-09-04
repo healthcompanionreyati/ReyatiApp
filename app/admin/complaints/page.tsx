@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "@/app/complaints/complaints.module.css";
+import styles from "@/app/care-operations.module.css";
 
 type Submission = { id: string; kind: string; details: string; createdAt: string };
 type QueueItem = { id: string; reference: string; category: string; queue: string; subject: string; narrative: string; desiredOutcome: string; status: string; severity: string; assignedToCurrentUser: boolean; assigned: boolean; version: number; submittedAt: string; submissions: Submission[] };

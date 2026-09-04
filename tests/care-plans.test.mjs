@@ -11,7 +11,7 @@ const files = {
   patientPage: await readFile(new URL("../app/care-plan/page.tsx", import.meta.url), "utf8"),
   providerPage: await readFile(new URL("../app/provider/care-plans/page.tsx", import.meta.url), "utf8"),
   adminPage: await readFile(new URL("../app/admin/care-plans/page.tsx", import.meta.url), "utf8"),
-  styles: await readFile(new URL("../app/care-plan/care-plans.module.css", import.meta.url), "utf8"),
+  styles: await readFile(new URL("../app/care-operations.module.css", import.meta.url), "utf8"),
 };
 
 test("schema preserves immutable plan snapshots and accountable work", () => {
@@ -103,5 +103,6 @@ test("all APIs require active identity no-store and safe errors", () => {
     assert.match(source, /AuthorizationDeniedError/);
     assert.match(source, /reportOperationalError/);
   }
-  assert.match(files.styles, /@media\(max-width:620px\)/);
+  assert.match(files.styles, /@media \(max-width: 42rem\)/);
+  assert.doesNotMatch(files.styles, /@layer legacy|#[0-9a-fA-F]{3,8}/);
 });

@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import styles from "../../care-plan/care-plans.module.css";
+import styles from "@/app/care-operations.module.css";
 
 type Rehearsal={id:string;scenarioCount:number;passedScenarios:number;failedScenarios:number;plansCreated:number;clinicalInstructionsChanged:number;externalMessagesSent:number;deviceActionsTriggered:number;result:string;executedAt:string};
 type Data={role:string;metrics:Record<string,number>;rehearsals:Rehearsal[];contentVisibility:string};

@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import styles from "../../encounter-follow-up/encounter-continuity.module.css";
+import styles from "@/app/care-operations.module.css";
 
 type Rehearsal={id:string;rehearsalVersion:string;scenarioCount:number;passedScenarios:number;failedScenarios:number;amendmentsCreated:number;notesOverwritten:number;tasksCreated:number;externalMessagesSent:number;result:string;executedAt:string};
 type Data={role:string;metrics:{amendments:number;pendingAuthorizations:number;followUpRecommendations:number;patientAcknowledgements:number};rehearsals:Rehearsal[];contentVisibility:string};

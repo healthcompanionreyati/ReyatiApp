@@ -1,6 +1,6 @@
 "use client";
 import { FormEvent, useCallback, useEffect, useState } from "react";
-import styles from "../../encounter-follow-up/encounter-continuity.module.css";
+import styles from "@/app/care-operations.module.css";
 
 type Amendment={id:string;amendmentType:string;patientSummary:string;clinicalContent:string;reasonCode:string;reasonText:string;createdAt:string};
 type Correction={id:string;requestType:string;reasonCode:string;reasonText:string;proposedPatientSummary:string;status:string;version:number;createdAt:string};

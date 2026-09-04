@@ -2,7 +2,7 @@
 /* eslint-disable react-hooks/set-state-in-effect -- initial request resolves asynchronously */
 import { FormEvent, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "../../facilities/facilities.module.css";
+import styles from "@/app/care-operations.module.css";
 type Setup={memberships:{organizationId:string;organizationName:string;role:string}[];facilities:{id:string;organizationId:string;name:string;area:string|null}[];profiles:{id:string;organizationId:string;facilityId:string;nameEn:string;nameAr:string;status:string;version:number}[]};
 const initial={organizationId:"",facilityId:"",nameEn:"",nameAr:"",descriptionEn:"",descriptionAr:"",addressEn:"",addressAr:"",departments:"",openingHours:"0,08:00,17:00",accessibility:"",parkingEn:"Contact the facility for parking details",parkingAr:"يرجى التواصل مع المنشأة لمعرفة تفاصيل المواقف",contactPhone:"",contactEmail:"",services:"",modes:["in_person"]};
 async function call(body?:unknown){const response=await fetch("/api/provider/facility-profile",body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{cache:"no-store"});if(response.status===401){window.location.assign("/sign-in?redirect_url=/provider/facility-profile");throw new Error("Authentication required")}const value=await response.json() as {data?:unknown;message?:string;error?:string};if(!response.ok||!value.data)throw new Error(value.message||value.error||"Request failed");return value.data}

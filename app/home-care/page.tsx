@@ -2,7 +2,7 @@
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/ReyatiLocaleProvider";
 import { reyatiDate } from "@/lib/reyati-i18n";
-import s from "./home-care.module.css";
+import s from "@/app/care-operations.module.css";
 
 type Catalog = { id:string; organizationName:string; nameEn:string; nameAr:string; descriptionEn:string; descriptionAr:string; durationMinutes:number; feeQar:number };
 type Worker = { displayName:string; roleLabelEn:string; roleLabelAr:string; credentialType:string; credentialReference:string; credentialStatus:string };

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import styles from "./encounter-continuity.module.css";
+import styles from "@/app/care-operations.module.css";
 
 type Amendment = {
   id: string;

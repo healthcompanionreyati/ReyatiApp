@@ -1,7 +1,7 @@
 "use client";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "../../service-status/service-status.module.css";
+import styles from "@/app/care-operations.module.css";
 type Notice={id:string;component:string;severity:string;status:string;titleEn:string;titleAr:string;summaryEn:string;summaryAr:string;impactEn:string;impactAr:string;guidanceEn:string;guidanceAr:string;startedAt:string;nextUpdateAt:string|null;version:number;preparedByUserId:string};
 type Data={role:string;aggregateOnly:boolean;metrics:Record<string,number>;notices:Notice[];components:string[];severities:string[];rehearsals:Array<{id:string;result:string;scenarioCount:number;executedAt:string}>};
 const initial={component:"appointments",severity:"degraded",titleEn:"",titleAr:"",summaryEn:"",summaryAr:"",impactEn:"",impactAr:"",guidanceEn:"",guidanceAr:"",startedAt:"",nextUpdateAt:""}; const label=(v:string)=>v.replaceAll("_"," ");

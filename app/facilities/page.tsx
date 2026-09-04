@@ -2,7 +2,7 @@
 /* eslint-disable react-hooks/set-state-in-effect -- initial request resolves asynchronously */
 import { useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "./facilities.module.css";
+import styles from "@/app/care-operations.module.css";
 type Facility = { id:string; organizationName:string; nameEn:string; nameAr:string; descriptionEn:string; descriptionAr:string; addressEn:string; addressAr:string; area:string|null; departments:string[]; openingHours:{day:number;open:string;close:string}[]; accessibility:string[]; parkingEn:string; parkingAr:string; contactPhone:string; contactEmail:string; services:string[]; modes:string[]; sourceLabel:string; freshness:"current"|"stale"; sourceUpdatedAt:string };
 const daysEn=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], daysAr=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 export default function FacilitiesPage(){const[lang,setLang]=useReyatiLocale(),ar=lang==="ar",[items,setItems]=useState<Facility[]>([]),[query,setQuery]=useState(""),[loading,setLoading]=useState(true),[error,setError]=useState("");

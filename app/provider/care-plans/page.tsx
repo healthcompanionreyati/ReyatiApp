@@ -1,6 +1,6 @@
 "use client";
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
-import styles from "../../care-plan/care-plans.module.css";
+import styles from "@/app/care-operations.module.css";
 
 type Plan={id:string;appointmentId:string;status:string;currentVersion:number;currentVersionId:string;patientAcknowledgedAt:string|null};
 type Version={id:string;planId:string;version:number;titleEn:string;titleAr:string;patientInstructionsEn:string;patientInstructionsAr:string;changeReason:string;authoredAt:string};

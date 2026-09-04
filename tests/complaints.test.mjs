@@ -9,7 +9,7 @@ const patient = read("app/complaints/page.tsx");
 const admin = read("app/admin/complaints/page.tsx");
 const patientApi = read("app/api/complaints/route.ts");
 const adminApi = read("app/api/admin/complaints/route.ts");
-const css = read("app/complaints/complaints.module.css");
+const css = read("app/care-operations.module.css");
 const flags = read("lib/foundation-flags.ts");
 
 test("complaints submissions events and rehearsals are durable and indexed", () => {
@@ -107,5 +107,6 @@ test("patient and admin workspaces are bilingual responsive and human centered",
   }
   assert.match(patient, /human review/);
   assert.match(admin, /accountable human review/);
-  assert.match(css, /@media\(max-width:640px\)/);
+  assert.match(css, /@media \(max-width: 42rem\)/);
+  assert.doesNotMatch(css, /@layer legacy|#[0-9a-fA-F]{3,8}/);
 });

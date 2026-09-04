@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "./benefits.module.css";
+import styles from "@/app/care-operations.module.css";
 
 type Offer = { id: string; status: string; visibilityStatus: string; version: number; sponsorName: string; programme: { nameEn: string; nameAr: string; descriptionEn?: string; descriptionAr?: string; currency: string; memberLimitMinor?: number; startsAt?: string; endsAt?: string }; ledger: Array<{ id: string; entryType: string; direction: string; amountMinor: number; currency: string; createdAt: string }>; balanceMinor: number | null };
 type Data = { consentVersion: string; offers: Offer[]; boundaries: Record<string, boolean> };

@@ -1,6 +1,6 @@
 "use client";
 import { FormEvent, useCallback, useEffect, useState } from "react";
-import styles from "./sample-collection.module.css";
+import styles from "@/app/care-operations.module.css";
 
 type Order={id:string;tests:string[];organizationName:string;status:string;signedAt:string};
 type Collection={id:string;tests:string[];organizationName:string;status:string;version:number;requestedWindowStart:string;requestedWindowEnd:string;arrivalWindowStart:string|null;arrivalWindowEnd:string|null;accessibilityNeeds:string;holdReasonCode:string|null;collector:null|{displayName:string;roleLabel:string}};

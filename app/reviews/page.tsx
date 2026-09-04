@@ -1,6 +1,6 @@
 "use client";
 import { FormEvent, useCallback, useEffect, useState } from "react";
-import styles from "./reviews.module.css";
+import styles from "@/app/care-operations.module.css";
 type Opportunity={appointmentId:string;providerName:string;specialty:string;scheduledStart:string};type Review={id:string;appointmentId:string;overallRating:number;communicationRating:number;timelinessRating:number;clarityRating:number;wouldRecommend:boolean;reviewText:string;locale:string;status:string;contentVersion:number;canEditOrWithdraw:boolean};type Data={opportunities:Opportunity[];reviews:Review[];policyVersion:string;editWindowDays:number};
 async function api(init?:RequestInit){const r=await fetch("/api/reviews",{cache:"no-store",...init}),p=await r.json();if(r.status===401){location.assign("/sign-in?redirect_url=/reviews");throw new Error("Sign in required")};if(!r.ok)throw new Error(p.message||p.error||"Reviews are unavailable");return p.data}
 const ratingOptions=[1,2,3,4,5];

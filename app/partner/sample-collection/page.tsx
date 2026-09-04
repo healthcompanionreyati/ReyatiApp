@@ -1,6 +1,6 @@
 "use client";
 import { FormEvent, useCallback, useEffect, useState } from "react";
-import styles from "../../sample-collection/sample-collection.module.css";
+import styles from "@/app/care-operations.module.css";
 
 type Collector={id:string;displayName:string;roleLabel:string};type Request={id:string;patientName:string;tests:string[];status:string;version:number;addressLine:string;area:string;accessInstructions:string;accessibilityNeeds:string;requestedWindowStart:string;requestedWindowEnd:string;arrivalWindowStart:string|null;arrivalWindowEnd:string|null;collectorName:string|null;collectorRole:string|null};type Data={partner:{organizationName:string};collectors:Collector[];requests:Request[];boundaries:Record<string,boolean>;minimumNecessary:boolean};
 async function api(init?:RequestInit){const response=await fetch("/api/partner/sample-collection",{cache:"no-store",...init});const payload=await response.json();if(response.status===401){location.assign("/sign-in?redirect_url=/partner/sample-collection");throw new Error("Sign in required")}if(!response.ok)throw new Error(payload.message||payload.error||"Collection workspace unavailable");return payload.data}
