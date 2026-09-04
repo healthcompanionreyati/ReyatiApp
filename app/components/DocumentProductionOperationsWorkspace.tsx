@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
@@ -150,7 +149,7 @@ function formatStatus(value: string) {
 }
 
 export default function DocumentProductionOperationsWorkspace({ stage }: { stage: DocumentOperationsStage }) {
-  const [lang, setLang] = useReyatiLocale();
+  const [lang] = useReyatiLocale();
   const ar = lang === "ar";
   const definition = STAGES.find((item) => item.mode === stage) ?? STAGES[9];
   const [data, setData] = useState<WorkspaceData | null>(null);
@@ -187,9 +186,6 @@ export default function DocumentProductionOperationsWorkspace({ stage }: { stage
   return (
     <main className={styles.shell} dir={ar ? "rtl" : "ltr"} id="main-content">
       <aside className={styles.sidebar}>
-        <Link className={styles.brand} href="/admin" aria-label={ar ? "العودة إلى إدارة Qivaya" : "Back to Qivaya administration"}>
-          <Image src="/brand/qivaya-logo-reversed.png" alt="Qivaya" width={142} height={53} priority />
-        </Link>
         <div className={styles.sidebarIntro}>
           <span>{ar ? "مساحة تشغيل محمية" : "PROTECTED OPERATIONS"}</span>
           <strong>{ar ? "ضمان مستندات الإنتاج" : "Production document assurance"}</strong>
@@ -233,7 +229,6 @@ export default function DocumentProductionOperationsWorkspace({ stage }: { stage
               {postureClear ? (ar ? "الوضع واضح" : "Posture clear") : (ar ? "يتطلب الانتباه" : "Attention required")}
             </span>
             <button type="button" onClick={() => void load()} disabled={loading}>{loading ? (ar ? "جارٍ التحديث" : "Refreshing") : (ar ? "تحديث" : "Refresh")}</button>
-            <button type="button" data-ui-locale onClick={() => setLang(ar ? "en" : "ar")} aria-label={ar ? "Switch to English" : "التبديل إلى العربية"}>{ar ? "EN" : "العربية"}</button>
           </div>
         </header>
 

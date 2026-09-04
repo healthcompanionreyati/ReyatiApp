@@ -33,13 +33,13 @@ test("operations workspaces enforce readable headings and responsive metric grid
   assert.match(primitives, /\.sectionHeading h2 \{[\s\S]*?font-size: var\(--qv-heading-3\)/);
 });
 
-test("account profile has a skip-link target, optimized logo, and dark surfaces", () => {
+test("account profile has a skip-link target and shared theme-aware workspace", () => {
   const page = read("app/account/profile/page.tsx");
-  const css = read("app/account/profile/patient-profile.module.css");
-  assert.match(page, /import Image from "next\/image"/);
   assert.match(page, /<main id="main-content"/);
-  assert.match(page, /<Image src="\/brand\/qivaya-logo-primary\.png"/);
-  assert.match(css, /:global\(:root\[data-theme="dark"\]\) \.shell/);
+  assert.match(page, /<Workspace>/);
+  assert.match(page, /<PageHeading/);
+  assert.match(page, /operations\.module\.css/);
+  assert.doesNotMatch(page, /next\/image|patient-profile\.module\.css/);
 });
 
 test("shared document operations workspace remains responsive and theme-aware", () => {
@@ -50,7 +50,9 @@ test("shared document operations workspace remains responsive and theme-aware", 
     "app/admin/document-runtime-controls/page.tsx",
     "app/admin/document-executive-assurance/page.tsx",
   ];
-  assert.match(css, /@media \(max-width: 1080px\)[\s\S]*?\.shell \{ grid-template-columns: 1fr; \}/);
-  assert.match(css, /:global\(html\[data-theme="dark"\]\) \.shell/);
+  assert.match(css, /@media \(max-width: 64rem\)[\s\S]*?\.hero, \.mainGrid \{ grid-template-columns: minmax\(0, 1fr\); \}/);
+  assert.match(css, /@media \(max-width: 42rem\)/);
+  assert.match(css, /var\(--qv-bg\)/);
+  assert.doesNotMatch(css, /@layer legacy|#[0-9a-fA-F]{3,8}/);
   for (const route of routes) assert.match(read(route), /DocumentProductionOperationsWorkspace/);
 });

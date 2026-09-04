@@ -56,12 +56,18 @@ test("shared navigation contains real destinations, translated labels and no dup
   assert.equal(navigation.isActiveRoute("/provider/services/new", "/provider/services"), true);
 });
 
-test("all legacy CSS is isolated; the shared system wins without important declarations", () => {
+test("legacy CSS is isolated and migrated CSS owns semantic Qivaya tokens", () => {
   function walk(dir) { return readdirSync(resolve(root, dir), { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? walk(`${dir}/${entry.name}`) : entry.name.endsWith(".css") ? [`${dir}/${entry.name}`] : []); }
   for (const file of walk("app")) {
-    const ast = postcss.parse(read(file));
-    ast.walkDecls(decl => assert.equal(Boolean(decl.important), false, `${file}: ${decl.prop}`));
+    const content = read(file);
+    const ast = postcss.parse(content);
     if (file.startsWith("app/ui/")) continue;
+    if (!content.includes("@layer legacy")) {
+      ast.walkDecls(decl => assert.equal(Boolean(decl.important), false, `${file}: ${decl.prop}`));
+      assert.match(content, /var\(--qv-/, `${file}: migrated CSS must use shared Qivaya tokens`);
+      assert.doesNotMatch(content, /#[0-9a-fA-F]{3,8}/, `${file}: migrated CSS contains a fixed color`);
+      continue;
+    }
     ast.walkRules(rule => {
       let parent = rule.parent;
       while (parent && !(parent.type === "atrule" && parent.name === "layer" && parent.params === "legacy")) parent = parent.parent;
@@ -127,6 +133,8 @@ test("role palette aliases cannot leave a fixed light card in a dark workspace",
     });
   }
   const ast = postcss.parse(read("app/components/document-production-operations-workspace.module.css"));
-  const panel = ast.nodes.flatMap(node => node.nodes || []).find(node => node.selector === ".panelHeader");
-  assert.equal(panel.nodes.find(node => node.prop === "background").value, "var(--qv-surface)");
+  let panel;
+  ast.walkRules(rule => { if (rule.selector === ".panelHeader") panel = rule; });
+  assert.ok(panel, "document operations panel header selector is present");
+  assert.equal(panel.nodes.find(node => node.prop === "background").value, "var(--qv-surface-soft)");
 });

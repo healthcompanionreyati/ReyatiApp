@@ -199,6 +199,7 @@ Vercel's CLI created an existing **staging-project automation bypass credential*
 - [x] **DONE — QV-QA-03: accessibility regression expansion** — automated focus order, dialog containment and return, field-error semantics, mixed direction, reflow, readable type, and reduced-motion contracts now cover shared patient, provider, and platform surfaces.
 - [x] **DONE — QV-OPS-01: release evidence automation** — a fail-closed collector retains build, migration, runtime-error scan, health, release identity, security-header, and protected-route evidence without sensitive payloads.
 - [x] **DONE — QV-DOCS-01: documentation reconciliation** — README and readiness reporting now describe the current Qivaya/Vercel/Clerk/D1/R2/Resend architecture and point to this tracker.
+- [x] **DONE — QV-UX-04J: document-production operations UI refinement** — one semantic, bilingual and responsive Qivaya workspace now serves all 60 document monitoring, control, resilience, governance and service-management routes; the fixed local rail, duplicate logo/locale chrome and hardcoded presentation values were removed without changing live evidence or authorization behavior. [Evidence](evidence/document-production-operations-ui-refinement-2026-09-04.md).
 
 ## Completed investor-demo batch
 
@@ -246,6 +247,7 @@ External activation and final acceptance tasks below remain blocked independentl
 
 | Date | Batch | Result | Release |
 | --- | --- | --- | --- |
+| 2026-09-04 | Document-production operations refinement | Sixty admin routes moved from a fixed local rail to one responsive token-owned workspace with bounded group navigation, readable evidence/status layouts and no duplicate local chrome; 44 focused checks, typecheck, lint and the 373-page hosted build passed | Local staging only; protected staging publication pending; production unchanged |
 | 2026-09-04 | Wallet and integration refinement | Twenty-five routes moved from stale legacy shell references to the shared Qivaya workspace; duplicate route chrome and transitional containment were removed; 28 focused checks, typecheck, lint and the 373-page hosted build passed | Local staging only; protected staging publication pending; production unchanged |
 | 2026-09-04 | Appointment-journey refinement | Five patient and four provider appointment journeys moved to one shared Qivaya workspace; 26 focused checks, typecheck, lint and the 373-page hosted build passed | Local staging only; protected staging publication pending; production unchanged |
 | 2026-08-28 | Staging storage and gateway credentials | Approved R2 object-only token scoped to the staging bucket, expiry 2026-09-27; S3 pair and gateway secret saved in both staging Vercel scopes | Configuration only; no app deployment or production change |

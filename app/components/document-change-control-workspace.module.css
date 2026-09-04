@@ -269,8 +269,8 @@
 .actions button:disabled,
 .primary:disabled,
 .cards button:disabled { opacity: .5; cursor: not-allowed; }
-.secondary { color: var(--qv-text) !important; border-color: var(--qv-border) !important; background: var(--qv-surface) !important; }
-.danger { color: var(--qv-danger) !important; border-color: color-mix(in srgb, var(--qv-danger) 35%, var(--qv-border)) !important; background: var(--qv-danger-soft) !important; }
+.secondary { color: var(--qv-text); border-color: var(--qv-border); background: var(--qv-surface); }
+.danger { color: var(--qv-danger); border-color: color-mix(in srgb, var(--qv-danger) 35%, var(--qv-border)); background: var(--qv-danger-soft); }
 
 .state,
 .empty { display: grid; place-items: center; gap: var(--qv-space-2); min-height: 10rem; padding: var(--qv-space-6); color: var(--qv-text-soft); text-align: center; }
