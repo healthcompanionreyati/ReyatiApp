@@ -80,7 +80,11 @@
   [data-route="/emergency-profile"],
   [data-route="/account/security"],
   [data-route="/health-library"]
-) > main :where([class*="content"], [class*="workspace"], [class*="library"]) {
+) > main :where(
+  :is([class$="-content"], [class$="__content"]),
+  :is([data-qv-workspace], [class$="-workspace"], [class$="__workspace"]),
+  :is([class$="-library"], [class$="__library"])
+) {
   width: min(100%, 1280px);
   margin-inline: auto;
 }:root[data-theme="dark"] body:is(
@@ -213,7 +217,11 @@
     [data-route="/emergency-profile"],
     [data-route="/account/security"],
     [data-route="/health-library"]
-  ) > main :where([class*="content"], [class*="workspace"], [class*="library"]) {
+  ) > main :where(
+    :is([class$="-content"], [class$="__content"]),
+    :is([data-qv-workspace], [class$="-workspace"], [class$="__workspace"]),
+    :is([class$="-library"], [class$="__library"])
+  ) {
     padding-inline: 14px;
     padding-block-end: 96px;
   }

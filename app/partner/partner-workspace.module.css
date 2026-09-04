@@ -1,0 +1,218 @@
+.page {
+  min-height: 100vh;
+  color: var(--qv-text);
+  background: var(--qv-bg);
+}
+
+.stack {
+  display: grid;
+  gap: var(--qv-space-6);
+  min-width: 0;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--qv-space-4);
+  min-width: 0;
+}
+
+.metrics article {
+  display: grid;
+  gap: var(--qv-space-1);
+  min-width: 0;
+  padding: var(--qv-space-5);
+  border: 1px solid var(--qv-border);
+  border-radius: var(--qv-radius-lg);
+  background: var(--qv-surface);
+  box-shadow: var(--qv-shadow-sm);
+}
+
+.metrics span,
+.metrics small {
+  color: var(--qv-text-soft);
+  font-size: var(--qv-font-xs);
+  line-height: 1.4;
+}
+
+.metrics strong {
+  overflow-wrap: break-word;
+  font-family: var(--qv-font-heading);
+  font-size: var(--qv-heading-3);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.sourceGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--qv-space-3);
+  padding: var(--qv-space-5);
+}
+
+.sourceCard {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--qv-space-3);
+  min-width: 0;
+  padding: var(--qv-space-4);
+  border: 1px solid var(--qv-border);
+  border-radius: var(--qv-radius-md);
+  background: var(--qv-surface-strong);
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--qv-radius-sm);
+  color: var(--qv-primary);
+  background: var(--qv-primary-soft);
+  font-size: var(--qv-font-xs);
+  font-weight: 700;
+}
+
+.sourceCard div {
+  min-width: 0;
+}
+
+.sourceCard h3,
+.workflow h3 {
+  margin: 0;
+  font-family: var(--qv-font-heading);
+  font-size: var(--qv-font-md);
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.sourceCard p,
+.workflow p,
+.requirements p {
+  margin: var(--qv-space-1) 0 0;
+  color: var(--qv-text-soft);
+  font-size: var(--qv-font-sm);
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+.requirements,
+.workflow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--qv-space-6);
+  margin: 0;
+  padding: var(--qv-space-3) var(--qv-space-6) var(--qv-space-6);
+  list-style: none;
+}
+
+.requirements li,
+.workflow li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: var(--qv-space-3);
+  min-width: 0;
+  padding-block: var(--qv-space-4);
+  border-block-end: 1px solid var(--qv-border);
+}
+
+.requirements li > span,
+.workflow li > span {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--qv-radius-sm);
+  color: var(--qv-primary);
+  background: var(--qv-primary-soft);
+  font-size: var(--qv-font-xs);
+  font-weight: 700;
+}
+
+.requirements p {
+  margin: 0;
+}
+
+.boundary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qv-space-5);
+  padding: var(--qv-space-6);
+  color: var(--qv-inverse-text);
+  background: var(--qv-inverse-surface);
+}
+
+.boundary > div {
+  flex: 1 1 32rem;
+  min-width: 0;
+}
+
+.boundary p {
+  margin: 0 0 var(--qv-space-2);
+  color: var(--qv-brand-cyan);
+  font-size: var(--qv-font-xs);
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+.boundary h2 {
+  margin: 0;
+  color: var(--qv-inverse-text);
+  font-family: var(--qv-font-heading);
+  font-size: var(--qv-heading-2);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.boundary span {
+  display: block;
+  max-width: var(--qv-reading);
+  margin-block-start: var(--qv-space-2);
+  color: var(--qv-inverse-muted);
+  font-size: var(--qv-font-sm);
+  line-height: 1.6;
+}
+
+@media (max-width: 56rem) {
+  .metrics,
+  .sourceGrid,
+  .requirements,
+  .workflow {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .metrics {
+    gap: var(--qv-space-3);
+  }
+
+  .metrics article,
+  .sourceGrid,
+  .requirements,
+  .workflow,
+  .boundary {
+    padding: var(--qv-space-4);
+  }
+
+  .sourceCard {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+  }
+
+  .sourceCard > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .mark {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .boundary > [data-qv-action] {
+    width: 100%;
+  }
+}

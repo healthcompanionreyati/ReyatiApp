@@ -14,8 +14,8 @@ body[data-dense-route-group="care-journey"] > main *::after {
 }body[data-dense-route-group="care-journey"] > main :where(input, select, textarea, button) {
   max-width: 100%;
 }body[data-dense-route-group="care-journey"] > main :where(
-  [class*="content"],
-  [class*="workspace"],
+  :is([class$="-content"], [class$="__content"]),
+  :is([data-qv-workspace], [class$="-workspace"], [class$="__workspace"]),
   [class*="body"]
 ) {
   width: min(100%, 1280px);
@@ -66,7 +66,7 @@ body[data-dense-route-group="care-journey"] > main *::after {
   color: var(--qv-text);
 }@media (max-width: 1040px) {
   body[data-dense-route-group="care-journey"] > main :where(
-    [class*="workspace"],
+    :is([data-qv-workspace], [class$="-workspace"], [class$="__workspace"]),
     [class*="grid"],
     [class*="split"]
   ) {
@@ -102,8 +102,8 @@ body[data-dense-route-group="care-journey"] > main *::after {
   }
 
   body[data-dense-route-group="care-journey"] > main :where(
-    [class*="content"],
-    [class*="workspace"],
+    :is([class$="-content"], [class$="__content"]),
+    :is([data-qv-workspace], [class$="-workspace"], [class$="__workspace"]),
     [class*="body"]
   ) {
     padding-inline: 14px;

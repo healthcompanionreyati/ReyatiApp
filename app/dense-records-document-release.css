@@ -15,8 +15,8 @@ body[data-dense-route-group="records-document"] > main *::after {
 }body[data-dense-route-group="records-document"] > main :where(input, select, textarea, button) {
   max-width: 100%;
 }body[data-dense-route-group="records-document"] > main :where(
-  [class*="content"],
-  [class*="workspace"],
+  :is([class$="-content"], [class$="__content"]),
+  :is([data-qv-workspace], [class$="-workspace"], [class$="__workspace"]),
   [class*="documents-grid"],
   [class*="provider-workspace"]
 ) {
@@ -108,8 +108,8 @@ body[data-dense-route-group="records-document"] > main *::after {
   }
 
   body[data-dense-route-group="records-document"] > main :where(
-    [class*="content"],
-    [class*="workspace"],
+    :is([class$="-content"], [class$="__content"]),
+    :is([data-qv-workspace], [class$="-workspace"], [class$="__workspace"]),
     [class*="documents-grid"],
     [class*="provider-workspace"]
   ) {

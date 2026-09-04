@@ -1,8 +1,18 @@
 "use client";
 
-import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-
 import { useEffect, useState } from "react";
+import { useReyatiLocale } from "@/app/components/useReyatiLocale";
+import {
+  ActionLink,
+  InlineNote,
+  PageHeading,
+  SectionHeading,
+  StatusBadge,
+  Surface,
+  Workspace,
+  WorkspaceState,
+} from "@/app/ui/Workspace";
+import styles from "../partner-workspace.module.css";
 
 type ProgrammeBoundary = {
   operatorName: string;
@@ -19,8 +29,25 @@ const foundations = [
   { id: "invoice_store", mark: "AP", en: "Approval evidence", ar: "أدلة الاعتماد", detailEn: "Signed approvals, effective dates, and accountable owners must be recorded.", detailAr: "يجب تسجيل الاعتمادات الموقعة وتواريخ السريان والمالكين المسؤولين." },
 ];
 
+const workflow = {
+  en: [
+    ["Versioned draft", "Explicit effective dates, benefits, and allowances."],
+    ["Eligibility validation", "Employment data only; no health or individual utilization data."],
+    ["Funding validation", "Recorded funds match the plan obligation."],
+    ["Dual approval", "Independent programme-owner and finance approval."],
+    ["Immutable publication", "Complete audit record, with a new version for every change."],
+  ],
+  ar: [
+    ["مسودة ذات إصدار", "تواريخ سريان واضحة ومزايا ومخصصات محددة."],
+    ["تحقق الأهلية", "بيانات عمل فقط؛ لا بيانات صحية أو استخدام فردي."],
+    ["تحقق التمويل", "الرصيد المثبت يطابق التزامات الخطة."],
+    ["موافقة مزدوجة", "اعتماد منفصل من مالك البرنامج ومسؤول التمويل."],
+    ["نشر غير قابل للتغيير", "سجل تدقيق كامل مع نسخة جديدة لأي تعديل."],
+  ],
+};
+
 export default function PartnerProgramme() {
-  const [lang, setLang] = useReyatiLocale();
+  const [lang] = useReyatiLocale();
   const [data, setData] = useState<ProgrammeBoundary | null>(null);
   const [error, setError] = useState(false);
   const [refresh, setRefresh] = useState(0);
@@ -36,39 +63,67 @@ export default function PartnerProgramme() {
         if (!payload.data || !Array.isArray(payload.data.sources)) throw new Error("unavailable");
         return payload.data;
       })
-      .then((payload) => active && setData(payload))
-      .catch((reason) => { if (active && !(reason instanceof DOMException && reason.name === "AbortError")) setError(true); });
+      .then((payload) => { if (active) setData(payload); })
+      .catch((reason) => {
+        if (active && !(reason instanceof DOMException && reason.name === "AbortError")) setError(true);
+      });
     return () => { active = false; controller.abort(); };
   }, [refresh]);
 
-  return <main className={`program-shell live-program-shell ${ar ? "arabic" : ""}`} dir={ar ? "rtl" : "ltr"}>
-    <aside className="program-sidebar">
-      <a className="partner-brand" href="/"><img src="/brand/qivaya-logo-reversed.png" alt="Qivaya"/><span>{ar ? "مساحة الشركاء" : "Partner workspace"}</span></a>
-      <div className="program-org inactive-program-org"><span>—</span><div><b>{ar ? "لا يوجد برنامج متصل" : "No programme connected"}</b><small>{ar ? "الإعداد غير مفعّل" : "Setup is not enabled"}</small></div></div>
-      <nav><a href="/partner"><span>◇</span>{ar ? "حالة المساحة" : "Workspace status"}</a><a className="active" href="/partner/program"><span>⚙</span>{ar ? "إعداد البرنامج" : "Programme setup"}</a><span className="disabled-program-nav"><i>○</i>{ar ? "الخطط والمزايا" : "Plans & benefits"}</span><span className="disabled-program-nav"><i>○</i>{ar ? "قواعد الأهلية" : "Eligibility rules"}</span><span className="disabled-program-nav"><i>○</i>{ar ? "التسجيل والقائمة" : "Enrollment & roster"}</span></nav>
-      <div className="program-privacy"><span>♙</span><p><b>{ar ? "بيانات صحية ممنوعة" : "Health data is prohibited"}</b>{ar ? "لا يجوز استخدام التشخيص أو الزيارة أو المزود أو المطالبة لتحديد أهلية العمل أو المزايا." : "Diagnosis, visit, provider, and claim data must never determine employment or benefit eligibility."}</p></div>
-      <div className="program-links"><a href="/support">? {ar ? "مناقشة التفعيل" : "Discuss activation"}</a><a href="/journeys">◇ {ar ? "جميع المسارات" : "All journeys"}</a><a href="/">← {ar ? "العودة إلى ريّاتي" : "Back to Qivaya"}</a></div>
-    </aside>
+  const retry = () => {
+    setData(null);
+    setError(false);
+    setRefresh((value) => value + 1);
+  };
 
-    <section className="program-main">
-      <header className="program-top"><div><span>{ar ? "حدود القدرة" : "CAPABILITY BOUNDARY"}</span><b>{ar ? "إعداد آمن للإنتاج" : "Production-safe setup"}</b></div><div><button onClick={() => setLang(ar ? "en" : "ar")}>{ar ? "English" : "العربية"}</button><a href="/support">{ar ? "الدعم" : "Support"}</a><span>{data?.operatorName?.slice(0, 2).toUpperCase() || "R"}</span></div></header>
-      <div className="program-workspace live-program-workspace">
-        <div className="program-heading"><div><p>{ar ? "تصميم البرنامج وضوابطه" : "PROGRAMME DESIGN & CONTROL"}</p><h1>{ar ? "إعداد البرنامج غير متاح" : "Programme setup is not available"}</h1><span>{ar ? "لم تُنفّذ بعد مصادر البيانات والموافقات اللازمة لإنشاء خطة مزايا حقيقية أو نشرها." : "The data sources and approvals required to create or publish a real benefit programme are not implemented yet."}</span></div><a href="/partner">{ar ? "عرض حالة المساحة" : "View workspace status"}</a></div>
+  const connected = data?.sources.filter((source) => source.connected).length ?? 0;
 
-        {!data && !error && <div className="programme-live-state"><span/><p>{ar ? "جارٍ التحقق من القدرة…" : "Checking capability…"}</p></div>}
-        {error && <div className="programme-live-state error"><h2>{ar ? "تعذر تحميل حالة الإعداد" : "Unable to load setup status"}</h2><p>{ar ? "لم يتم عرض أو تعديل أي برنامج. حاول مرة أخرى أو تواصل مع الدعم." : "No programme was shown or changed. Try again or contact support."}</p><button type="button" onClick={() => { setData(null); setError(false); setRefresh((value) => value + 1); }}>{ar ? "حاول مرة أخرى" : "Try again"}</button><a href="/support">{ar ? "طلب الدعم" : "Request support"}</a></div>}
-        {data && <>
-          <section className="programme-boundary-banner"><span>!</span><div><b>{ar ? "الإنشاء والتعديل والنشر معطّلة" : "Create, edit, and publish are disabled"}</b><p>{ar ? "لا تعرض هذه الصفحة خططاً أو قواعد أو موظفين افتراضيين. لن تُفعّل إجراءات البرنامج حتى توجد سجلات دائمة وصلاحيات وموافقات قابلة للتدقيق." : "This page does not show placeholder plans, rules, or employees. Programme actions will remain unavailable until durable records, permissions, and auditable approvals exist."}</p></div><i>{ar ? "غير نشط" : "NOT ACTIVE"}</i></section>
+  return <main className={styles.page} dir={ar ? "rtl" : "ltr"}>
+    <Workspace>
+      <PageHeading
+        eyebrow={ar ? "تصميم البرنامج وضوابطه" : "PROGRAMME DESIGN & CONTROL"}
+        title={ar ? "جاهزية برنامج المزايا" : "Benefits programme readiness"}
+        description={ar ? "خطوات واضحة وقابلة للتدقيق تسبق إنشاء أي خطة حقيقية أو نشرها." : "Clear, auditable foundations that must exist before a real benefit programme can be created or published."}
+        actions={<><ActionLink href="/partner">{ar ? "حالة مساحة الشركاء" : "Partner status"}</ActionLink><ActionLink href="/partner/benefits" variant="primary">{ar ? "مساحة المزايا" : "Benefits workspace"}</ActionLink></>}
+      />
 
-          <section className="programme-summary"><article><span>{ar ? "الخطط المنشورة" : "Published plans"}</span><b>0</b><small>{ar ? "لا يوجد مخزن خطط" : "No plan store"}</small></article><article><span>{ar ? "قواعد الأهلية" : "Eligibility rules"}</span><b>0</b><small>{ar ? "لا يوجد محرك قواعد" : "No rules engine"}</small></article><article><span>{ar ? "الموظفون المسجلون" : "Enrolled employees"}</span><b>0</b><small>{ar ? "لا توجد قائمة متصلة" : "No connected roster"}</small></article><article><span>{ar ? "التغييرات المسموحة" : "Allowed changes"}</span><b>{ar ? "لا شيء" : "None"}</b><small>{ar ? "الكتابة معطّلة" : "Writes disabled"}</small></article></section>
+      {!data && !error && <WorkspaceState tone="loading" title={ar ? "جارٍ التحقق من القدرة" : "Checking programme capability"} description={ar ? "نتحقق من المصادر وسجل الموافقات." : "Verifying sources and approval records."} />}
 
-          <section className="programme-foundations"><div className="programme-panel-head"><div><h2>{ar ? "أسس التفعيل" : "Activation foundations"}</h2><p>{ar ? "يجب اتصال كل أساس والتحقق منه قبل فتح محرر البرنامج." : "Every foundation must be connected and verified before the programme editor can open."}</p></div><span>0 / {foundations.length} {ar ? "جاهزة" : "ready"}</span></div><div className="programme-foundation-grid">{foundations.map((foundation) => <article key={foundation.id}><span>{foundation.mark}</span><div><b>{ar ? foundation.ar : foundation.en}</b><small>{ar ? foundation.detailAr : foundation.detailEn}</small></div><i>{ar ? "غير جاهز" : "NOT READY"}</i></article>)}</div></section>
+      {error && <WorkspaceState tone="error" title={ar ? "تعذر تحميل حالة البرنامج" : "Unable to load programme status"} description={ar ? "لم يتم عرض أو تعديل أي برنامج." : "No programme was displayed or changed."} onAction={retry} actionLabel={ar ? "حاول مرة أخرى" : "Try again"} />}
 
-          <section className="programme-workflow"><h2>{ar ? "سير عمل النشر المطلوب" : "Required publication workflow"}</h2><p>{ar ? "لن تُنشر خطة مستقبلية إلا بعد إكمال هذه المراحل على الخادم." : "A future plan must not publish until these server-enforced stages complete."}</p><ol><li><b>{ar ? "مسودة ذات إصدار" : "Versioned draft"}</b><span>{ar ? "تواريخ سريان واضحة ومزايا ومخصصات محددة." : "Explicit effective dates, benefits, and allowances."}</span></li><li><b>{ar ? "تحقق الأهلية" : "Eligibility validation"}</b><span>{ar ? "بيانات عمل فقط؛ لا بيانات صحية أو استخدام فردي." : "Employment data only; no health or individual utilization data."}</span></li><li><b>{ar ? "تحقق التمويل" : "Funding validation"}</b><span>{ar ? "الرصيد المثبت يطابق التزامات الخطة." : "Recorded funds match the plan obligation."}</span></li><li><b>{ar ? "موافقة مزدوجة" : "Dual approval"}</b><span>{ar ? "اعتماد منفصل من مالك البرنامج ومسؤول التمويل." : "Independent programme-owner and finance approval."}</span></li><li><b>{ar ? "نشر غير قابل للتغيير" : "Immutable publication"}</b><span>{ar ? "سجل تدقيق كامل مع نسخة جديدة لأي تعديل." : "Complete audit record, with a new version for every change."}</span></li></ol></section>
+      {data && <div className={styles.stack}>
+        <InlineNote>{ar ? "المواعيد ومقدمو الرعاية والتشخيصات والمطالبات لا تدخل أبداً في أهلية العمل أو قرارات المزايا." : "Appointments, providers, diagnoses, and claims never enter employment eligibility or benefit decisions."}</InlineNote>
 
-          <section className="programme-prohibited"><span>♙</span><div><h2>{ar ? "بيانات لا يجوز استخدامها أبداً" : "Data that must never be used"}</h2><p>{ar ? "المواعيد ومقدمو الرعاية والخدمات والتشخيصات والملاحظات السريرية والأدوية والمطالبات وعلاقات الرعاية الفردية لا تدخل في قواعد الأهلية أو قرارات التوظيف." : "Appointments, providers, services, diagnoses, clinical notes, medications, claims, and individual care relationships must never enter eligibility rules or employment decisions."}</p></div></section>
-        </>}
-      </div>
-    </section>
+        <section className={styles.metrics} aria-label={ar ? "ملخص البرنامج" : "Programme summary"}>
+          <article><span>{ar ? "أسس جاهزة" : "Ready foundations"}</span><strong>{connected} / {foundations.length}</strong><small>{ar ? "ضوابط موثوقة" : "verified controls"}</small></article>
+          <article><span>{ar ? "محرر البرنامج" : "Programme editor"}</span><strong>{data.workspaceEnabled ? (ar ? "مفعّل" : "Enabled") : (ar ? "مغلق" : "Closed")}</strong><small>{ar ? "من الخادم" : "server controlled"}</small></article>
+          <article><span>{ar ? "حركة الأموال" : "Money movement"}</span><strong>{data.financialActionsEnabled ? (ar ? "مفعّلة" : "Enabled") : (ar ? "معطّلة" : "Disabled")}</strong><small>{ar ? "حدود مالية" : "financial boundary"}</small></article>
+        </section>
+
+        <Surface>
+          <SectionHeading title={ar ? "أسس التفعيل" : "Activation foundations"} description={ar ? "يجب اتصال كل أساس والتحقق منه قبل فتح محرر البرنامج." : "Every foundation must be connected and verified before the programme editor can open."} action={<StatusBadge tone={connected === foundations.length ? "success" : "warning"}>{connected} / {foundations.length} {ar ? "جاهزة" : "ready"}</StatusBadge>} />
+          <div className={styles.sourceGrid}>
+            {foundations.map((foundation) => {
+              const ready = data.sources.some((source) => source.id === foundation.id && source.connected);
+              return <article className={styles.sourceCard} key={foundation.id}>
+                <span className={styles.mark} aria-hidden="true">{foundation.mark}</span>
+                <div><h3>{ar ? foundation.ar : foundation.en}</h3><p>{ar ? foundation.detailAr : foundation.detailEn}</p></div>
+                <StatusBadge tone={ready ? "success" : "warning"}>{ready ? (ar ? "جاهز" : "Ready") : (ar ? "غير جاهز" : "Not ready")}</StatusBadge>
+              </article>;
+            })}
+          </div>
+        </Surface>
+
+        <Surface>
+          <SectionHeading title={ar ? "سير عمل النشر المطلوب" : "Required publication workflow"} description={ar ? "لن تُنشر خطة مستقبلية إلا بعد إكمال هذه المراحل على الخادم." : "A future plan must not publish until these server-enforced stages complete."} />
+          <ol className={styles.workflow}>{workflow[ar ? "ar" : "en"].map(([title, detail], index) => <li key={title}><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{title}</h3><p>{detail}</p></div></li>)}</ol>
+        </Surface>
+
+        <Surface className={styles.boundary}>
+          <div><p>{ar ? "حدود قرار الأهلية" : "ELIGIBILITY DECISION BOUNDARY"}</p><h2>{ar ? "البيانات الصحية محظورة" : "Health data is prohibited"}</h2><span>{ar ? "لا يجوز استخدام التشخيص أو الزيارة أو مقدم الرعاية أو الدواء أو المطالبة لتحديد الأهلية أو اتخاذ قرار توظيف." : "Diagnoses, visits, providers, medications, and claims cannot determine eligibility or employment decisions."}</span></div>
+          <ActionLink href="/support" variant="primary">{ar ? "مناقشة التفعيل" : "Discuss activation"}</ActionLink>
+        </Surface>
+      </div>}
+    </Workspace>
   </main>;
 }

@@ -15,10 +15,10 @@ body[data-dense-route-group="partner-admin-operations"] > main *::after {
 }body[data-dense-route-group="partner-admin-operations"] > main :where(input, select, textarea, button) {
   max-width: 100%;
 }body[data-dense-route-group="partner-admin-operations"] > main :where(
-  [class*="main"],
-  [class*="workspace"],
-  [class*="content"],
-  [class*="console"]
+  :is([class$="-main"], [class$="__main"]),
+  :is([data-qv-workspace], [class$="-workspace"], [class$="__workspace"]),
+  :is([class$="-content"], [class$="__content"]),
+  :is([class$="-console"], [class$="__console"])
 ) {
   min-width: 0;
   max-width: 100%;
@@ -91,7 +91,7 @@ body[data-dense-route-group="partner-admin-operations"] > main *::after {
   }
 
   body[data-dense-route-group="partner-admin-operations"] > main :where(
-    [class*="workspace"],
+    :is([data-qv-workspace], [class$="-workspace"], [class$="__workspace"]),
     [class*="layout"],
     [class*="split"],
     [class*="adminGrid"],
@@ -129,10 +129,10 @@ body[data-dense-route-group="partner-admin-operations"] > main *::after {
   }
 
   body[data-dense-route-group="partner-admin-operations"] > main :where(
-    [class*="main"],
-    [class*="workspace"],
-    [class*="content"],
-    [class*="console"]
+    :is([class$="-main"], [class$="__main"]),
+    :is([data-qv-workspace], [class$="-workspace"], [class$="__workspace"]),
+    :is([class$="-content"], [class$="__content"]),
+    :is([class$="-console"], [class$="__console"])
   ) {
     padding-inline: 14px;
     padding-block-end: 96px;

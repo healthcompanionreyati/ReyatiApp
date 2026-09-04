@@ -319,7 +319,7 @@ export default function AccessibilitySync() {
         }
       });
 
-      document.querySelectorAll<HTMLElement>('[class*="-error"], [class*="-alert"]:not(.success), .moderation-live-state.error, .partner-live-state.error, .programme-live-state.error').forEach((message) => {
+      document.querySelectorAll<HTMLElement>('[class*="-error"], [class*="-alert"]:not(.success), .moderation-live-state.error').forEach((message) => {
         message.setAttribute("role", "alert");
         message.setAttribute("aria-live", "assertive");
         message.setAttribute("aria-atomic", "true");

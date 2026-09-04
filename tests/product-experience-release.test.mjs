@@ -473,6 +473,48 @@ test("provider and platform access states share one zoom-safe bilingual boundary
   for (const route of routes) assert.match(route, /<WorkspaceState/);
 });
 
+test("partner entry and programme readiness use the global workspace contract", async () => {
+  const [entry, programme, css, accessibility] = await Promise.all([
+    source("app/partner/page.tsx"),
+    source("app/partner/program/page.tsx"),
+    source("app/partner/partner-workspace.module.css"),
+    source("app/components/AccessibilitySync.tsx"),
+  ]);
+  for (const route of [entry, programme]) {
+    assert.match(route, /<Workspace>/);
+    assert.match(route, /<PageHeading/);
+    assert.match(route, /<WorkspaceState/);
+    assert.match(route, /<Surface/);
+    assert.match(route, /<StatusBadge/);
+    assert.doesNotMatch(route, /qivaya-logo|partner-sidebar|program-sidebar|partner-top|program-top/);
+    assert.doesNotMatch(route, /style=\{\{/);
+  }
+  assert.match(entry, /data\.workspaceEnabled/);
+  assert.match(entry, /data\.financialActionsEnabled/);
+  assert.match(programme, /data\.sources\.some/);
+  assert.match(css, /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.match(css, /@media \(max-width: 56rem\)/);
+  assert.match(css, /@media \(max-width: 40rem\)/);
+  assert.doesNotMatch(css, /#[0-9a-f]{3,8}|rgba?\(/i);
+  assert.doesNotMatch(accessibility, /partner-live-state|programme-live-state/);
+});
+
+test("dense route selectors cannot collide with generated workspace module names", async () => {
+  const stylesheets = await Promise.all([
+    "app/dense-care-journey-release.css",
+    "app/dense-clinical-services-release.css",
+    "app/dense-finance-provider-release.css",
+    "app/dense-partner-admin-operations-release.css",
+    "app/dense-provider-care-delivery-release.css",
+    "app/dense-records-document-release.css",
+    "app/dense-route-release.css",
+  ].map(source));
+  const unsafeGeneratedNameMatch = /\[class\*="(?:workspace|main|content|console|library)"\]/;
+  for (const css of stylesheets) assert.doesNotMatch(css, unsafeGeneratedNameMatch);
+  assert.ok(stylesheets.some((css) => css.includes("[data-qv-workspace]")));
+  assert.ok(stylesheets.some((css) => css.includes('[class$="__workspace"]')));
+});
+
 test("all ten experience areas have explicit route-scoped geometry", async () => {
   const css = await source("app/product-experience-release.css");
   for (const selector of [
