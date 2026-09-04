@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { FormEvent, useCallback, useEffect, useState } from "react";
-import type { CSSProperties } from "react";
 import AdminNavigation from "@/app/components/AdminNavigation";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
+import { ProgressMeter } from "@/app/ui/Workspace";
 import styles from "@/app/admin-governance.module.css";
 
 type StageStatus = "complete" | "action" | "waiting" | "blocked";
@@ -171,7 +171,7 @@ export default function PilotActivationPage() {
             <p>{ar ? "اجمع النطاق والمشاركين والموافقة والتشغيل والجاهزية في مسار واحد مستمد بالكامل من أدلة الخادم." : "Move from approved scope to day-zero readiness through one server-derived path across all ten pilot workspaces."}</p>
           </div>
           <div className={styles.heroStatus} aria-label={ar ? "نسبة اكتمال المسار" : "Activation path completion"}>
-            <div className={styles.progressRing} style={{ "--progress": `${completion * 3.6}deg` } as CSSProperties}><span><b>{completion}%</b><small>{ar ? "مكتمل" : "complete"}</small></span></div>
+            <div className={styles.progressSummary}><b>{completion}%</b><small>{ar ? "مكتمل" : "complete"}</small><ProgressMeter value={completion} label={ar ? "نسبة اكتمال المسار" : "Activation path completion"} /></div>
             <div><b>{data ? `${data.completedStageCount}/${data.totalStageCount}` : "—"}</b><span>{ar ? "مراحل موثقة" : "evidenced stages"}</span></div>
           </div>
         </section>
@@ -220,7 +220,7 @@ export default function PilotActivationPage() {
               return <article className={`${styles.stageCard} ${styles[item.status]}`} key={item.id}>
                 <header><span className={styles.stageNumber}>{String(item.order).padStart(2, "0")}</span><span className={styles.status}>{ar ? statusCopy[item.status][1] : statusCopy[item.status][0]}</span></header>
                 <h3>{ar ? copy?.[0] ?? item.name : item.name}</h3><p>{ar ? copy?.[1] ?? item.summary : item.summary}</p>
-                <div className={styles.progress}><span style={{ width: `${Math.min(percent, 100)}%` }} /></div>
+                <div className={styles.stageProgress}><ProgressMeter value={percent} label={`${ar ? copy?.[0] ?? item.name : item.name}: ${percent}%`} /></div>
                 <div className={styles.evidence}><b>{item.progress}/{item.total}</b><span>{item.evidence}</span></div>
                 {item.dependency && <small className={styles.dependency}>! {item.dependency}</small>}
                 <a href={item.href}>{item.status === "complete" ? (ar ? "عرض الدليل" : "View evidence") : (ar ? "متابعة المرحلة" : "Continue stage")} <span aria-hidden="true">→</span></a>

@@ -49,6 +49,11 @@
 .status_success { color: var(--qv-success); background: var(--qv-success-soft); }
 .status_warning { color: var(--qv-warning); background: var(--qv-warning-soft); }
 .status_danger { color: var(--qv-danger); background: var(--qv-danger-soft); }
+.meter { display: block; inline-size: 100%; block-size: .5rem; overflow: hidden; appearance: none; border: 0; border-radius: 999px; color: var(--qv-primary); background: var(--qv-surface-strong); }
+.meter::-webkit-progress-bar { border-radius: inherit; background: var(--qv-surface-strong); }
+.meter::-webkit-progress-value { border-radius: inherit; background: var(--qv-primary); }
+.meter::-moz-progress-bar { border-radius: inherit; background: var(--qv-primary); }
+.meter_vertical { inline-size: .5rem; block-size: 100%; min-block-size: 2rem; writing-mode: vertical-rl; direction: rtl; }
 @media (max-width: 40rem) {
   .workspace { padding-block: var(--qv-space-6); }
   .pageHeading { align-items: flex-start; gap: var(--qv-space-4); margin-block-end: var(--qv-space-6); }

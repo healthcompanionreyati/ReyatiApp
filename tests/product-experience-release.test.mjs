@@ -515,6 +515,39 @@ test("dense route selectors cannot collide with generated workspace module names
   assert.ok(stylesheets.some((css) => css.includes('[class$="__workspace"]')));
 });
 
+test("provider analytics and dynamic progress use one accessible global contract", async () => {
+  const [workspace, workspaceCss, analyticsCss, experience, insights, finance, launch, pilot] = await Promise.all([
+    source("app/ui/Workspace.tsx"),
+    source("app/ui/workspace.module.css"),
+    source("app/provider/provider-analytics.module.css"),
+    source("app/provider/experience/page.tsx"),
+    source("app/provider/insights/page.tsx"),
+    source("app/admin/finance/page.tsx"),
+    source("app/admin/document-launch/page.tsx"),
+    source("app/admin/pilot-activation/page.tsx"),
+  ]);
+  assert.match(workspace, /export function ProgressMeter/);
+  assert.match(workspace, /<progress/);
+  assert.match(workspace, /data-qv-progress/);
+  assert.match(workspaceCss, /\.meter::-webkit-progress-value/);
+  assert.match(workspaceCss, /\.meter_vertical/);
+  for (const route of [experience, insights]) {
+    assert.match(route, /<Workspace>/);
+    assert.match(route, /<PageHeading/);
+    assert.match(route, /<WorkspaceState/);
+    assert.match(route, /<ProgressMeter/);
+    assert.doesNotMatch(route, /experience-console|insights-shell|insights-sidebar|insights-top/);
+  }
+  for (const route of [experience, insights, finance, launch, pilot]) {
+    assert.doesNotMatch(route, /style=\{\{/);
+    assert.match(route, /ProgressMeter/);
+  }
+  assert.match(analyticsCss, /grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/);
+  assert.match(analyticsCss, /@media \(max-width: 64rem\)/);
+  assert.match(analyticsCss, /@media \(max-width: 42rem\)/);
+  assert.doesNotMatch(analyticsCss, /#[0-9a-f]{3,8}|rgba?\(/i);
+});
+
 test("all ten experience areas have explicit route-scoped geometry", async () => {
   const css = await source("app/product-experience-release.css");
   for (const selector of [

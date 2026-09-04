@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import type { CSSProperties } from "react";
 import { useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
+import { ProgressMeter } from "@/app/ui/Workspace";
 import styles from "@/app/admin-governance.module.css";
 
 type Stage = {
@@ -108,7 +108,7 @@ export default function DocumentLaunchPage() {
         <section className={styles.hero}>
           <div className={styles.heroCopy}><p>{data?.workflowVersion ?? "medical-document-launch-readiness-v1"}</p><h1>{t("One command centre. One safe path to launch.", "مركز قيادة واحد. مسار آمن واحد للإطلاق.")}</h1><span>{t("Live evidence is ordered into a single operational sequence. Complete the highlighted action, return here, and the next dependency unlocks automatically.", "تم ترتيب الأدلة المباشرة في تسلسل تشغيلي واحد. أكمل الإجراء المحدد ثم عد هنا ليُفتح المتطلب التالي تلقائياً.")}</span></div>
           <div className={styles.progressCard} aria-label={t("Launch completion", "اكتمال الإطلاق")}>
-            <div className={styles.ring} style={{ "--progress": `${data?.completion ?? 0}%` } as CSSProperties}><b>{data?.completion ?? 0}%</b></div>
+            <div className={styles.progressSummary}><b>{data?.completion ?? 0}%</b><ProgressMeter value={data?.completion ?? 0} label={t("Launch completion", "اكتمال الإطلاق")} /></div>
             <div><span>{t("launch evidence", "دليل الإطلاق")}</span><strong>{data?.completed ?? 0} / {data?.total ?? 13}</strong><small>{t("live gates complete", "بوابات مباشرة مكتملة")}</small></div>
           </div>
         </section>

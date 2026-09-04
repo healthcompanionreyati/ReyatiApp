@@ -61,3 +61,15 @@ export function SectionHeading({ title, description, action }: { title: string; 
 export function StatusBadge({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "success" | "warning" | "danger" }) {
   return <span className={`${styles.status} ${styles[`status_${tone}`]}`}>{children}</span>;
 }
+
+export function ProgressMeter({ value, max = 100, label, orientation = "horizontal", className = "" }: { value: number; max?: number; label: string; orientation?: "horizontal" | "vertical"; className?: string }) {
+  const safeMax = Number.isFinite(max) && max > 0 ? max : 100;
+  const safeValue = Number.isFinite(value) ? Math.min(Math.max(value, 0), safeMax) : 0;
+  return <progress
+    className={`${styles.meter} ${styles[`meter_${orientation}`]} ${className}`}
+    value={safeValue}
+    max={safeMax}
+    aria-label={label}
+    data-qv-progress
+  >{Math.round((safeValue / safeMax) * 100)}%</progress>;
+}
