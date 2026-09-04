@@ -1,0 +1,36 @@
+.tracking.tracking {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: minmax(18rem, .85fr) minmax(0, 1.15fr);
+  gap: var(--qv-space-6);
+}
+
+.flow.flow {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--qv-space-4);
+}
+
+.flow > :global(section),
+.flow > :global(div) {
+  min-width: 0;
+}
+
+.tracking > :global(section),
+.tracking > :global(form) {
+  min-width: 0;
+  border-radius: var(--qv-radius-lg);
+}
+
+@media (max-width: 64rem) {
+  .tracking.tracking { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 42rem) {
+  .tracking.tracking { gap: var(--qv-space-4); }
+}

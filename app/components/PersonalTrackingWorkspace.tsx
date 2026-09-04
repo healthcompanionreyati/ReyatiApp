@@ -2,7 +2,11 @@
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
+import Icon from "@/app/ui/Icon";
+import { ActionLink, PageHeading, SectionHeading, Surface, Workspace } from "@/app/ui/Workspace";
+import ui from "@/app/ui/operations.module.css";
 import styles from "@/app/appointment-journey.module.css";
+import health from "@/app/ui/health-workspace.module.css";
 
 type Module = "immunizations" | "screening_history" | "health_measurements" | "symptom_journal" | "wellness_journal";
 type Row = Record<string, unknown>;
@@ -83,7 +87,7 @@ function detail(row: Row) {
 export default function PersonalTrackingWorkspace({ module }: { module: Module }) {
   const c = info[module];
   const hero = heroDetails[module];
-  const [lang, setLang] = useReyatiLocale();
+  const [lang] = useReyatiLocale();
   const ar = lang === "ar";
   const [data, setData] = useState<Data | null>(null);
   const [loading, setLoading] = useState(true);
@@ -153,47 +157,22 @@ export default function PersonalTrackingWorkspace({ module }: { module: Module }
   const activeCount = data?.records.filter((row) => String(row.status) === "active").length ?? 0;
 
   return (
-    <main className={`${styles.shell} health-hub-shell personal-tracking-experience ${module.replaceAll("_", "-")}-experience`} dir={ar ? "rtl" : "ltr"}>
-      <header className={styles.top}>
-        <a href="/"><img src="/brand/qivaya-logo-primary.png" alt="Qivaya" /></a>
-        <div className={styles.topActions}>
-          <button className={styles.lang} type="button" onClick={() => setLang(ar ? "en" : "ar")}>{ar ? "EN" : "العربية"}</button>
-          <a href="/health-profile">{ar ? "الملف الصحي" : "Health profile"}</a>
-        </div>
-      </header>
+    <main id="main-content" className={ui.page} dir={ar ? "rtl" : "ltr"}>
+      <Workspace><div className={ui.stack}>
+      <PageHeading eyebrow={ar ? "سجل شخصي خاص" : "Private personal record"} title={ar ? c.ar : c.en} description={ar ? "سجل خاص تدخله بنفسك، مع مصدر واضح وحدود سلامة ثابتة." : c.intro} actions={<><ActionLink href="/health-profile" icon="records">{ar ? "الملف الصحي" : "Health profile"}</ActionLink><ActionLink href="/emergency-profile" variant="quiet" icon="shield">{ar ? "ملف الطوارئ" : "Emergency profile"}</ActionLink></>} />
 
-      <section className={styles.hero}>
-        <div className={styles.heroCopy}>
-          <span>{ar ? "سجل شخصي خاص" : "PRIVATE PERSONAL RECORD"}</span>
-          <h1>{ar ? c.ar : c.en}</h1>
-          <p>{ar ? "سجل خاص تدخله بنفسك، مع مصدر واضح وحدود سلامة ثابتة." : c.intro}</p>
-          <div className={styles.heroChips}>{(ar ? hero.chipsAr : hero.chipsEn).map((chip) => <span key={chip}>{chip}</span>)}</div>
-        </div>
-        <aside className={styles.heroCard}>
-          <small>{ar ? hero.badgeAr : hero.badgeEn}</small>
-          <h2>{ar ? c.ar : c.en}</h2>
-          <p>{ar ? hero.summaryAr : hero.summaryEn}</p>
-          <dl className={styles.heroStats}>
-            <div>
-              <dt>{ar ? "إدخالات نشطة" : "Active entries"}</dt>
-              <dd>{activeCount}</dd>
-            </div>
-            <div>
-              <dt>{ar ? "المصدر" : "Source"}</dt>
-              <dd>{data?.source ?? "Qivaya"}</dd>
-            </div>
-            <div>
-              <dt>{ar ? "الحدود" : "Boundary"}</dt>
-              <dd>{ar ? "مملوك للمريض" : "Patient owned"}</dd>
-            </div>
-          </dl>
-        </aside>
-      </section>
+      <Surface>
+        <SectionHeading title={ar ? hero.badgeAr : hero.badgeEn} description={ar ? hero.summaryAr : hero.summaryEn} />
+        <div className={`${ui.summaryGrid} ${ui.panelBody}`}>{(ar ? hero.chipsAr : hero.chipsEn).map((chip, index) => <div className={ui.summaryItem} key={chip}><b>{String(index + 1).padStart(2, "0")}</b><small>{chip}</small></div>)}</div>
+      </Surface>
 
-      <section className={styles.boundary}>
-        <b>{ar ? "تدخله أنت · غير متحقق سريرياً" : "Patient entered · not clinically verified"}</b>
-        <span>{ar ? "لا وصول لمقدم الرعاية، ولا تفسير أو توصيات آلية، ولا استيراد أجهزة، ولا مشاركة خارجية." : "No provider access, automated interpretation or recommendations, device import, or external sharing."}</span>
-      </section>
+      <div className={ui.statGrid}>
+        <div className={ui.statCard}><span className={ui.statIcon}><Icon name="records" /></span><div><b>{activeCount}</b><p>{ar ? "إدخالات نشطة" : "Active entries"}</p></div></div>
+        <div className={ui.statCard}><span className={ui.statIcon}><Icon name="user" /></span><div><b>{data?.source ?? "Qivaya"}</b><p>{ar ? "المصدر" : "Source"}</p></div></div>
+        <div className={ui.statCard}><span className={ui.statIcon}><Icon name="shield" /></span><div><b>{ar ? "خاص" : "Private"}</b><p>{ar ? "مملوك للمريض" : "Patient owned"}</p></div></div>
+      </div>
+
+      <div className={ui.note}><span className={ui.noteIcon}><Icon name="info" /></span><div><b>{ar ? "تدخله أنت · غير متحقق سريرياً" : "Patient entered · not clinically verified"}</b><p>{ar ? "لا وصول لمقدم الرعاية، ولا تفسير أو توصيات آلية، ولا استيراد أجهزة، ولا مشاركة خارجية." : "No provider access, automated interpretation or recommendations, device import, or external sharing."}</p></div></div>
 
       {module === "symptom_journal" && (
         <section className={styles.error}>
@@ -205,7 +184,7 @@ export default function PersonalTrackingWorkspace({ module }: { module: Module }
       {error && <div className={styles.error} role="alert">{error}<button type="button" onClick={() => void load()}>{ar ? "إعادة المحاولة" : "Retry"}</button></div>}
       {notice && <div className={styles.notice}>{notice}</div>}
 
-      <div className={styles.grid}>
+      <div className={`${styles.grid} ${ui.twoColumn} ${health.tracking}`}>
         <form className={styles.panel} onSubmit={create}>
           <div className={styles.panelHead}>
             <div>
@@ -302,6 +281,7 @@ export default function PersonalTrackingWorkspace({ module }: { module: Module }
           )}
         </section>
       </div>
+      </div></Workspace>
     </main>
   );
 }

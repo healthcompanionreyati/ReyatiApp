@@ -72,6 +72,21 @@ test("account trust-center routes use the shared Qivaya workspace without duplic
   }
 });
 
+test("patient health-information workspaces share one responsive Qivaya foundation", async () => {
+  for (const page of ["app/health-profile/page.tsx", "app/emergency-profile/page.tsx", "app/components/PersonalTrackingWorkspace.tsx"]) {
+    const code = await source(page);
+    assert.match(code, /<PageHeading/);
+    assert.match(code, /operations\.module\.css/);
+    assert.match(code, /health-workspace\.module\.css/);
+    assert.doesNotMatch(code, /PatientHeader|className=\{styles\.(?:top|hero|shell)\}/);
+  }
+  const tracking = await source("app/components/PersonalTrackingWorkspace.tsx");
+  for (const moduleName of ["immunizations", "screening_history", "health_measurements", "symptom_journal", "wellness_journal"]) {
+    assert.match(tracking, new RegExp(moduleName));
+  }
+  assert.doesNotMatch(await source("app/emergency-profile/page.tsx"), /ريّاتي|رياتي/);
+});
+
 test("all ten experience areas have explicit route-scoped geometry", async () => {
   const css = await source("app/product-experience-release.css");
   for (const selector of [

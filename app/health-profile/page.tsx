@@ -2,7 +2,11 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
+import Icon from "@/app/ui/Icon";
+import { ActionLink, PageHeading, Workspace as QivayaWorkspace } from "@/app/ui/Workspace";
+import ui from "@/app/ui/operations.module.css";
 import styles from "./health-profile.module.css";
+import health from "@/app/ui/health-workspace.module.css";
 
 type Category = "allergy" | "condition" | "medicine" | "accessibility_need";
 type Entry = {
@@ -32,7 +36,7 @@ const copy: Record<Category, { en: string; ar: string; hintEn: string; hintAr: s
 };
 
 export default function HealthProfilePage() {
-  const [lang, setLang] = useReyatiLocale();
+  const [lang] = useReyatiLocale();
   const ar = lang === "ar";
   const [data, setData] = useState<Workspace | null>(null);
   const [selected, setSelected] = useState<Category>("allergy");
@@ -118,57 +122,19 @@ export default function HealthProfilePage() {
   }
 
   return (
-    <main className={`${styles.shell} health-hub-shell health-profile-experience`} dir={ar ? "rtl" : "ltr"}>
-      <header className={styles.top}>
-        <a href="/"><img src="/brand/qivaya-logo-primary.png" alt="Qivaya" /></a>
-        <nav>
-          <a href="/">{ar ? "الرئيسية" : "Home"}</a>
-          <a href="/appointments">{ar ? "المواعيد" : "Appointments"}</a>
-          <button type="button" onClick={() => setLang(ar ? "en" : "ar")}>{ar ? "English" : "العربية"}</button>
-        </nav>
-      </header>
+    <main id="main-content" className={ui.page} dir={ar ? "rtl" : "ltr"}>
+      <QivayaWorkspace><div className={ui.stack}>
+      <PageHeading eyebrow={ar ? "مرجع خاص تديره بنفسك" : "Your private, self-managed reference"} title={ar ? "ملفي الصحي الشخصي" : "My personal health profile"} description={ar ? "احتفظ بقائمة منظمة لما تريد تذكره ومشاركته بنفسك عند الحاجة. أنت وحدك من يضيف المعلومات أو يعدلها أو يزيلها." : "Keep a structured list of what you want to remember and share yourself when needed. Only you can add, edit, remove, or restore these entries."} actions={<><ActionLink href="/emergency-profile" icon="shield">{ar ? "ملف الطوارئ" : "Emergency profile"}</ActionLink><ActionLink href="/documents" variant="quiet" icon="records">{ar ? "المستندات" : "Documents"}</ActionLink></>} />
 
-      <section className={styles.hero}>
-        <div className={styles.heroCopy}>
-          <span className={styles.eyebrow}>{ar ? "مرجع خاص تديره بنفسك" : "Your private, self-managed reference"}</span>
-          <h1>{ar ? "ملفي الصحي الشخصي" : "My personal health profile"}</h1>
-          <p>{ar ? "احتفظ بقائمة منظمة لما تريد تذكره ومشاركته بنفسك عند الحاجة. أنت وحدك من يضيف المعلومات أو يعدلها أو يزيلها." : "Keep a structured list of what you want to remember and share yourself when needed. Only you can add, edit, remove, or restore these entries."}</p>
-          <div className={styles.heroChips}>
-            <span>{ar ? "مدخل من المريض" : "Patient entered"}</span>
-            <span>{ar ? "غير متحقق" : "Unverified"}</span>
-            <span>{ar ? "خاص بالكامل" : "Fully private"}</span>
-          </div>
-        </div>
-        <aside className={styles.heroCard}>
-          <small>{ar ? "ملخص الملف" : "PROFILE SUMMARY"}</small>
-          <h2>{ar ? "سجل شخصي واضح ومتماسك" : "A clear, consistent personal record"}</h2>
-          <p>{ar ? "يظل ما تضيفه هنا مرئياً لك فقط، مع حدود واضحة تمنع الخلط بينه وبين السجل السريري." : "Everything you add here stays visible only to you, with firm boundaries that keep it separate from the clinical record."}</p>
-          <dl className={styles.heroStats}>
-            <div>
-              <dt>{ar ? "نشطة" : "Active"}</dt>
-              <dd>{activeCount}</dd>
-            </div>
-            <div>
-              <dt>{ar ? "محذوفة" : "Removed"}</dt>
-              <dd>{removedCount}</dd>
-            </div>
-            <div>
-              <dt>{ar ? "المصدر" : "Source"}</dt>
-              <dd>{data?.profile?.source.label ?? "Qivaya"}</dd>
-            </div>
-          </dl>
-        </aside>
-      </section>
+      <div className={ui.statGrid}>
+        <div className={ui.statCard}><span className={ui.statIcon}><Icon name="check" /></span><div><b>{activeCount}</b><p>{ar ? "إدخالات نشطة" : "Active entries"}</p></div></div>
+        <div className={ui.statCard}><span className={ui.statIcon}><Icon name="records" /></span><div><b>{removedCount}</b><p>{ar ? "محذوفة" : "Removed"}</p></div></div>
+        <div className={ui.statCard}><span className={ui.statIcon}><Icon name="user" /></span><div><b>{data?.profile?.source.label ?? "Qivaya"}</b><p>{ar ? "المصدر" : "Source"}</p></div></div>
+      </div>
 
-      <div className={styles.content}>
-        <section className={styles.boundary}>
-          <span className={styles.shield}>✓</span>
-          <div>
-            <strong>{ar ? "أدخلتها أنت · لم يتم التحقق منها" : "Entered by you · Unverified"}</strong>
-            <p>{ar ? "هذا ليس سجلاً طبياً. لا يراه مقدم الرعاية ولا يُستخدم تلقائياً لاتخاذ قرار سريري. تحقق من المعلومات مباشرة مع مختص مؤهل." : "This is not a medical record. Providers cannot access it and Qivaya never uses it automatically for clinical decisions. Verify information directly with a qualified professional."}</p>
-          </div>
-          <span className={styles.private}>{ar ? "خاص" : "PRIVATE"}</span>
-        </section>
+      <div className={ui.note}><span className={ui.noteIcon}><Icon name="shield" /></span><div><b>{ar ? "أدخلتها أنت · لم يتم التحقق منها" : "Entered by you · Unverified"}</b><p>{ar ? "هذا ليس سجلاً طبياً. لا يراه مقدم الرعاية ولا يُستخدم تلقائياً لاتخاذ قرار سريري. تحقق من المعلومات مباشرة مع مختص مؤهل." : "This is not a medical record. Providers cannot access it and Qivaya never uses it automatically for clinical decisions. Verify information directly with a qualified professional."}</p></div></div>
+
+      <div className={`${styles.content} ${health.flow}`}>
 
         {message && <p className={styles.status} role="status">{message}</p>}
         {error && <p className={`${styles.status} ${styles.error}`} role="alert">{error}</p>}
@@ -273,6 +239,7 @@ export default function HealthProfilePage() {
           </section>
         </div>
       </div>
+      </div></QivayaWorkspace>
     </main>
   );
 }
