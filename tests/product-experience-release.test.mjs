@@ -62,6 +62,16 @@ test("profile, preference and document workspaces share global chrome and scoped
   }
 });
 
+test("account trust-center routes use the shared Qivaya workspace without duplicate headers", async () => {
+  for (const page of ["app/account/security/page.tsx", "app/settings/communications/page.tsx", "app/privacy-rights/page.tsx", "app/consents/page.tsx"]) {
+    const code = await source(page);
+    assert.match(code, /<PageHeading/);
+    assert.match(code, /operations\.module\.css/);
+    assert.match(code, /trust-center\.module\.css/);
+    assert.doesNotMatch(code, /PatientHeader|communication-settings-header|communication-settings-hero|className=\{styles\.(?:top|hero|shell)\}/);
+  }
+});
+
 test("all ten experience areas have explicit route-scoped geometry", async () => {
   const css = await source("app/product-experience-release.css");
   for (const selector of [

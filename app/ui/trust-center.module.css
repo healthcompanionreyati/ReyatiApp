@@ -1,0 +1,35 @@
+.flow.flow {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--qv-space-4);
+}
+
+.flow > section {
+  margin: 0;
+  border-radius: var(--qv-radius-lg);
+  box-shadow: var(--qv-shadow-sm);
+}
+
+.flow > section:first-child {
+  border-radius: var(--qv-radius-md);
+  background: var(--qv-primary-soft);
+  box-shadow: none;
+}
+
+.flow :is(small, time) {
+  color: var(--qv-text-soft);
+}
+
+.flow :is(input, select, textarea):focus-visible {
+  outline: 3px solid var(--qv-primary-soft);
+  outline-offset: 2px;
+}
+
+@media (max-width: 42rem) {
+  .flow > section {
+    border-radius: var(--qv-radius-md);
+  }
+}

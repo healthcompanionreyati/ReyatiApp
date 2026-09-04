@@ -2,7 +2,10 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
+import { ActionLink, PageHeading, Workspace as QivayaWorkspace } from "@/app/ui/Workspace";
+import ui from "@/app/ui/operations.module.css";
 import styles from "./consents.module.css";
+import trust from "@/app/ui/trust-center.module.css";
 
 type Policy = { id: string; purposeCode: string; policyVersion: number; titleEn: string; titleAr: string; summaryEn: string; summaryAr: string; noticeEn: string; noticeAr: string; effectiveFrom: string; expiresAt: string | null };
 type Consent = { id: string; purposeCode: string; policyId: string; policyVersion: number; status: string; policyIsCurrent: boolean; renewalRequired: boolean; grantedAt: string; withdrawnAt: string | null; withdrawalReasonCode: string | null; version: number };
@@ -15,7 +18,7 @@ const purposeCopy: Record<string, { en: string; ar: string }> = {
 };
 
 export default function ConsentsPage() {
-  const [lang, setLang] = useReyatiLocale(), ar = lang === "ar";
+  const [lang] = useReyatiLocale(), ar = lang === "ar";
   const [data, setData] = useState<Workspace | null>(null), [confirmations, setConfirmations] = useState<Confirmations>({}), [reasons, setReasons] = useState<Record<string, string>>({}), [withdrawChecks, setWithdrawChecks] = useState<Record<string, boolean>>({}), [busy, setBusy] = useState(false), [error, setError] = useState(""), [message, setMessage] = useState("");
   const load = useCallback(async (signal?: AbortSignal) => { try { const response = await fetch("/api/consents", { cache: "no-store", signal }); const payload = await response.json().catch(() => ({})); if (!response.ok) throw new Error(payload.error); setData(payload.data); setError(""); } catch (reason) { if (reason instanceof DOMException && reason.name === "AbortError") return; setError(ar ? "تعذر تحميل مركز الموافقات." : "The Consent Center could not be loaded."); } }, [ar]);
   useEffect(() => { const controller = new AbortController(); queueMicrotask(() => { if (!controller.signal.aborted) void load(controller.signal); }); return () => controller.abort(); }, [load]);
@@ -24,10 +27,10 @@ export default function ConsentsPage() {
   const label = (purpose: string) => purposeCopy[purpose]?.[ar ? "ar" : "en"] ?? purpose.replaceAll("_", " ");
   const activeFor = (purpose: string) => data?.consents.find((item) => item.purposeCode === purpose && item.status === "granted" && item.policyIsCurrent);
   const locale = ar ? "ar-QA" : "en-QA";
-  return <main className={`${styles.shell} trust-center-shell consents-experience`} dir={ar ? "rtl" : "ltr"}>
-    <header className={styles.top}><a href="/"><img src="/brand/qivaya-logo-primary.png" alt="Qivaya" /></a><nav><a href="/privacy-rights">{ar ? "حقوق الخصوصية" : "Privacy rights"}</a><a href="/support">{ar ? "الدعم" : "Support"}</a><button type="button" onClick={() => setLang(ar ? "en" : "ar")}>{ar ? "English" : "العربية"}</button></nav></header>
-    <section className={styles.hero}><span className={styles.eyebrow}>{ar ? "اختيارك، موثق بوضوح" : "Your choice, clearly recorded"}</span><h1>{ar ? "مركز الموافقات" : "Consent Center"}</h1><p>{ar ? "راجع كل غرض على حدة، واختر الموافقة أو الانسحاب، واحتفظ بسجل واضح لقراراتك وإصدار السياسة الذي وافقت عليه." : "Review each purpose separately, choose whether to grant or withdraw, and keep a clear history of your decisions and the exact policy version you acknowledged."}</p></section>
-    <div className={styles.workspace}><div className={styles.boundary}><span className={styles.boundaryIcon}>i</span><div><b>{ar ? "لا موافقة شاملة أو تجديد صامت" : "No blanket consent or silent renewal"}</b><p>{ar ? "كل اختيار لغرض محدد وطوعي. تتطلب السياسة الجديدة أو المنتهية موافقة صريحة جديدة، ولا يستطيع مقدم الخدمة تجاوز قرارك." : "Every choice is voluntary and purpose-specific. A new or expired policy requires a fresh explicit acknowledgement, and a provider cannot override your decision."}</p></div></div>
+  return <main id="main-content" className={ui.page} dir={ar ? "rtl" : "ltr"}>
+    <QivayaWorkspace><div className={ui.stack}>
+    <PageHeading eyebrow={ar ? "اختيارك، موثق بوضوح" : "Your choice, clearly recorded"} title={ar ? "مركز الموافقات" : "Consent Center"} description={ar ? "راجع كل غرض على حدة، واختر الموافقة أو الانسحاب، واحتفظ بسجل واضح لقراراتك وإصدار السياسة الذي وافقت عليه." : "Review each purpose separately, choose whether to grant or withdraw, and keep a clear history of your decisions and the exact policy version you acknowledged."} actions={<><ActionLink href="/privacy-rights" icon="shield">{ar ? "حقوق الخصوصية" : "Privacy rights"}</ActionLink><ActionLink href="/support" variant="quiet" icon="help">{ar ? "الدعم" : "Support"}</ActionLink></>} />
+    <div className={`${styles.workspace} ${trust.flow}`}><div className={styles.boundary}><span className={styles.boundaryIcon}>i</span><div><b>{ar ? "لا موافقة شاملة أو تجديد صامت" : "No blanket consent or silent renewal"}</b><p>{ar ? "كل اختيار لغرض محدد وطوعي. تتطلب السياسة الجديدة أو المنتهية موافقة صريحة جديدة، ولا يستطيع مقدم الخدمة تجاوز قرارك." : "Every choice is voluntary and purpose-specific. A new or expired policy requires a fresh explicit acknowledgement, and a provider cannot override your decision."}</p></div></div>
       {message && <p className={styles.status} role="status">{message}</p>}{error && <p className={`${styles.status} ${styles.error}`} role="alert">{error}</p>}
       <section className={styles.panel}><div className={styles.panelHead}><div><span className={styles.eyebrow}>{ar ? "السياسات الحالية" : "Current policies"}</span><h2>{ar ? "اختر غرضاً واحداً في كل مرة" : "Choose one purpose at a time"}</h2></div><p className={styles.muted}>{ar ? "اقرأ الإشعار الكامل قبل تسجيل اختيارك." : "Read the full notice before recording your choice."}</p></div>
         {!data ? <div className={styles.empty}>{ar ? "جارٍ التحميل…" : "Loading…"}</div> : data.policies.length === 0 ? <div className={styles.empty}>{ar ? "لا توجد سياسات موافقة نشطة حالياً." : "There are no active consent policies right now."}</div> : <div className={styles.grid}>{data.policies.map((policy) => { const granted = activeFor(policy.purposeCode), checks = confirmations[policy.id] ?? {}, ready = checks.acknowledged && checks.purposeUnderstood && checks.voluntaryChoice; return <article className={styles.card} key={policy.id}><div className={styles.cardTop}><div><span className={styles.eyebrow}>{label(policy.purposeCode)}</span><h3>{ar ? policy.titleAr : policy.titleEn}</h3></div><span className={styles.pill}>{ar ? `الإصدار ${policy.policyVersion}` : `Version ${policy.policyVersion}`}</span></div><p className={styles.muted}>{ar ? policy.summaryAr : policy.summaryEn}</p><div className={styles.notice}>{ar ? policy.noticeAr : policy.noticeEn}</div><span className={styles.meta}>{ar ? "سارية من" : "Effective"} {new Date(policy.effectiveFrom).toLocaleDateString(locale)}{policy.expiresAt ? ` · ${ar ? "تنتهي" : "Expires"} ${new Date(policy.expiresAt).toLocaleDateString(locale)}` : ""}</span>
@@ -36,5 +39,6 @@ export default function ConsentsPage() {
       </section>
       <section className={styles.panel}><div className={styles.panelHead}><div><span className={styles.eyebrow}>{ar ? "سجل غير قابل للتغيير" : "Immutable history"}</span><h2>{ar ? "سجل اختياراتك" : "Your consent history"}</h2></div><p className={styles.muted}>{data?.guidance}</p></div>{!data?.history.length ? <div className={styles.empty}>{ar ? "لم تسجل أي اختيارات بعد." : "No choices have been recorded yet."}</div> : <div className={styles.history}>{data.history.map((item) => <div className={styles.historyItem} key={item.id}><span className={styles.dot} /><div><b>{label(item.purposeCode)} · {item.action.replaceAll("_", " ")}</b><div className={styles.meta}>{ar ? "إصدار السياسة" : "Policy version"} {item.policyVersion} · {new Date(item.occurredAt).toLocaleString(locale)}</div></div></div>)}</div>}</section>
     </div>
+    </div></QivayaWorkspace>
   </main>;
 }

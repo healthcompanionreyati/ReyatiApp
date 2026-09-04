@@ -2,6 +2,9 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
+import { ActionLink, PageHeading, Workspace } from "@/app/ui/Workspace";
+import ui from "@/app/ui/operations.module.css";
+import trust from "@/app/ui/trust-center.module.css";
 
 type Settings = {
   contact: { email: string; status: string; independentlyVerified: boolean } | null;
@@ -69,10 +72,10 @@ export default function CommunicationSettingsPage() {
     finally { setSaving(false); }
   }
 
-  return <main className={`communication-settings-shell ${ar ? "arabic" : ""}`} dir={ar ? "rtl" : "ltr"} id="main-content">
-    <header className="communication-settings-header"><a href="/" className="brand"><img src="/brand/qivaya-logo-primary.png" alt="Qivaya"/></a><nav aria-label={ar ? "تنقل المريض" : "Patient navigation"}><a href="/">{ar ? "الرئيسية" : "Home"}</a><a href="/notifications">{ar ? "الإشعارات" : "Notifications"}</a><a href="/notification-preferences">{ar ? "تفضيلات الإشعارات" : "Notification preferences"}</a></nav><a className="communication-back" href="/auth">{ar ? "الحساب الآمن" : "Secure account"}</a></header>
-    <section className="communication-settings-hero"><div><p>{ar ? "إعدادات الحساب" : "ACCOUNT SETTINGS"}</p><h1>{ar ? "الاتصال واللغة" : "Communication & language"}</h1><span>{ar ? "تحقق من بريدك واختر لغة تحديثات الحساب التي ترسلها كيفايا." : "Verify your email and choose the language for account updates delivered by Qivaya."}</span></div><span className="communication-shield">✓</span></section>
-    <form className="communication-settings-content" onSubmit={save}>
+  return <main className={ui.page} dir={ar ? "rtl" : "ltr"} id="main-content">
+    <Workspace><div className={ui.stack}>
+    <PageHeading eyebrow={ar ? "إعدادات الحساب" : "Account settings"} title={ar ? "الاتصال واللغة" : "Communication & language"} description={ar ? "تحقق من بريدك واختر لغة تحديثات الحساب التي ترسلها كيفايا." : "Verify your email and choose the language for account updates delivered by Qivaya."} actions={<><ActionLink href="/notification-preferences" icon="bell">{ar ? "تفضيلات الإشعارات" : "Notification preferences"}</ActionLink><ActionLink href="/auth" variant="quiet" icon="shield">{ar ? "الحساب الآمن" : "Secure account"}</ActionLink></>} />
+    <form className={`communication-settings-content ${trust.flow}`} onSubmit={save}>
       {error && <div className="communication-message error" role="alert"><b>{ar ? "تعذر إكمال الطلب" : "We couldn’t complete that request"}</b><span>{error}</span></div>}
       {notice && <div className="communication-message success" role="status"><b>✓ {notice}</b><span>{ar ? "تظل إشعارات التطبيق نشطة دائماً للتحديثات الأساسية." : "In-app notifications remain active for essential account updates."}</span></div>}
       <section className="communication-panel identity-panel"><div className="panel-heading"><div><p>{ar ? "جهة الاتصال" : "CONTACT"}</p><h2>{ar ? "البريد الإلكتروني الأساسي" : "Primary email"}</h2></div><span className={`contact-status ${data?.contact?.independentlyVerified ? "verified" : "pending"}`}>{data?.contact?.independentlyVerified ? (ar ? "تم التحقق" : "Verified") : (ar ? "مقدم من خدمة الدخول" : "Sign-in provided")}</span></div>
@@ -97,5 +100,6 @@ export default function CommunicationSettingsPage() {
       </section>
       <div className="communication-actions"><a href="/notifications">{ar ? "عرض الإشعارات" : "View notifications"}</a><button type="submit" disabled={saving || loading}>{saving ? (ar ? "جارٍ الحفظ…" : "Saving…") : (ar ? "حفظ التفضيلات" : "Save preferences")}</button></div>
     </form>
+    </div></Workspace>
   </main>;
 }
