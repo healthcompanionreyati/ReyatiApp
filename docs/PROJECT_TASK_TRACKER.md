@@ -231,6 +231,8 @@ Vercel's CLI created an existing **staging-project automation bypass credential*
 
 QV-STG-11 is complete; do not repeat fixture creation, health remediation or authentication setup to resume the remaining acceptance work.
 
+- [x] **DONE — QV-UX-04S: core platform-console UI consolidation** — the operations overview plus organizations, verification, access, audit, finance, moderation, and operational-health workspaces now use one explicit token-owned admin layout contract. Duplicate visible rails/top bars are retired beneath global chrome; content, headings, forms, panels and dense tables remain bounded across desktop, tablet, mobile and RTL without one-character word collapse. Authorization and API behavior are unchanged. [Evidence](evidence/core-platform-console-ui-consolidation-2026-09-04.md).
+
 - [ ] **NEXT — QV-UX-04: remaining UI acceptance and legacy component cleanup** — extend the shared system through the remaining route/state catalogue, including loading/error/denied states and long translated content; retire remaining per-page layout literals as components are replaced. Complete zoom, physical phone/tablet, real keyboard and human screen-reader checks. The core eleven-route layout repair is done, not a claim that every state on every page is visually approved. Do not create another global polish override sheet. [UI ownership contract](ui-system.md).
 
 - [ ] **BLOCKED — QV-DEP-04: upstream image-parser replacement** — no fixed upstream release is available. The suggested Vinext beta bundles `image-size@2.0.2` rather than removing its implementation. Keep the QV-DEP-02 mitigation and visible advisories until an actual corrected parser/framework release passes the bounded regressions and both builds.
@@ -269,6 +271,7 @@ External activation and final acceptance tasks below remain blocked independentl
 
 | Date | Batch | Result | Release |
 | --- | --- | --- | --- |
+| 2026-09-04 | Core platform-console UI consolidation | Eight high-use admin surfaces now share the global Qivaya shell, bounded content, responsive split views, contained dense tables and normal word wrapping; 33 focused checks, typecheck, lint and the 373-page hosted build passed | Local staging only; no staging publication; production unchanged |
 | 2026-09-04 | Care-operations UI consolidation | Thirty patient/provider/partner/admin surfaces across eleven modules moved to one responsive Qivaya contract; 143 focused checks, typecheck, lint and the 373-page hosted build passed | Local staging only; no staging publication; production unchanged |
 | 2026-09-04 | Clinical-service journey UI consolidation | Sixteen patient/provider/partner/admin routes across imaging, insurance, laboratory and pharmacy moved to one global responsive Qivaya contract; 76 focused checks, typecheck, lint and the 373-page hosted build passed | Local staging only; no staging publication; production unchanged |
 | 2026-09-04 | Provider operations and assurance refinement | Eleven provider, partner, payment and document assurance routes moved to global chrome with bounded semantic layouts; 86 focused checks, typecheck, lint and the 373-page hosted build passed | Local staging only; protected staging publication pending; production unchanged |

@@ -65,7 +65,7 @@ export default function Admin() {
   ];
   const dateFormat = new Intl.DateTimeFormat(ar ? "ar-QA" : "en-QA", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Qatar" });
 
-  return <main className={styles.page} dir={ar ? "rtl" : "ltr"} id="main-content">
+  return <main className={styles.page} dir={ar ? "rtl" : "ltr"} id="main-content" data-ui-workspace="admin">
     <Workspace><div className={styles.stack}>
       <PageHeading eyebrow={ar ? "مركز التحكم في المنصة" : "Platform control centre"} title={ar ? "نظرة عامة على العمليات" : "Operations overview"} description={ar ? "إجماليات حقيقية ومسارات مباشرة إلى مساحات العمل المصرّح بها." : "Live totals and direct routes into authorized operational workspaces."} actions={<Action icon="refresh" disabled={loading} onClick={() => void refresh()}>{ar ? "تحديث" : "Refresh"}</Action>} />
       <div className={styles.note}><span className={styles.noteIcon}><Icon name="shield"/></span><p><b>{ar ? "لا توجد قرارات إدارية في هذه الصفحة" : "This overview does not perform administrative decisions"}</b>{ar ? "استخدم مساحة العمل المخصصة لكل مهمة. كل قراءة وتغيير مهم يُسجل في سجل التدقيق." : "Use the dedicated workspace for each task. Material reads and changes are recorded in the audit ledger."}</p></div>

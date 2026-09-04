@@ -348,6 +348,36 @@ test("privacy, profile and content governance use the shared admin workspace", a
   assert.doesNotMatch(css, /@layer legacy|#[0-9a-fA-F]{3,8}|font-family:\s*(?:Arial|Manrope)|!important/);
 });
 
+test("core platform consoles share the global admin layout without collapsed text", async () => {
+  const routes = [
+    "app/admin/page.tsx",
+    "app/admin/organizations/page.tsx",
+    "app/admin/verification/page.tsx",
+    "app/admin/finance/page.tsx",
+    "app/admin/moderation/page.tsx",
+  ];
+  for (const route of routes) assert.match(await source(route), /data-ui-workspace="admin"/);
+
+  const css = await source("app/ui/system.css");
+  for (const selector of [
+    ".orgops-shell",
+    ".verify-shell",
+    ".accessops-shell",
+    ".audit-shell",
+    ".finance-shell",
+    ".moderation-shell",
+    ".ops-health-shell",
+  ]) assert.match(css, new RegExp(selector.replaceAll(".", "\\.")));
+  assert.match(css, /Core platform consoles: one explicit layout owner/);
+  assert.match(css, /\[data-ui-admin-content\]/);
+  assert.match(css, /container-type: inline-size/);
+  assert.match(css, /grid-template-columns: minmax\(0, 1\.4fr\) minmax\(20rem, \.6fr\)/);
+  assert.match(css, /overflow-wrap: break-word/);
+  assert.match(css, /word-break: normal/);
+  assert.match(css, /@container \(max-width: 64rem\)/);
+  assert.match(css, /@media \(max-width: 42rem\)/);
+});
+
 test("all ten experience areas have explicit route-scoped geometry", async () => {
   const css = await source("app/product-experience-release.css");
   for (const selector of [

@@ -111,6 +111,135 @@ body[data-global-ui] .home-emergency span { color: var(--qv-warning); background
 .providers-shell .provider-result { min-width: 0; padding: var(--qv-space-5); background: var(--qv-surface); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-lg); box-shadow: var(--qv-shadow-sm); }
 @container (min-width: 65rem) { .providers-shell .provider-results { grid-template-columns: minmax(0, 1fr) 19rem; } }
 
+/* Core platform consoles: one explicit layout owner replaces seven local rails. */
+body[data-global-ui] main:is(.orgops-shell, .verify-shell, .accessops-shell, .audit-shell, .finance-shell, .moderation-shell, .ops-health-shell) {
+  display: block;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: var(--qv-bg);
+  color: var(--qv-text);
+  --qv-local-text: var(--qv-text);
+  --qv-local-muted: var(--qv-text-soft);
+}
+body[data-global-ui] main:is(.orgops-shell, .verify-shell, .accessops-shell, .audit-shell, .finance-shell, .moderation-shell, .ops-health-shell) > aside:has(nav),
+body[data-global-ui] main:is(.orgops-shell, .verify-shell, .accessops-shell, .audit-shell, .finance-shell, .moderation-shell, .ops-health-shell) > section > header {
+  display: none;
+}
+body[data-global-ui] main:is(.orgops-shell, .verify-shell, .accessops-shell, .audit-shell, .finance-shell, .moderation-shell, .ops-health-shell) > section {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+body[data-global-ui] :is([data-ui-admin-content], .verify-workspace, .accessops-content, .audit-workspace, .finance-workspace, .moderation-workspace, .ops-health-workspace) {
+  container-type: inline-size;
+  width: 100%;
+  max-width: var(--qv-content);
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--qv-space-8) var(--qv-page-gutter);
+}
+body[data-global-ui] :is(.orgops-title, .verify-heading, .accessops-heading, .audit-heading, .finance-heading, .moderation-heading, .ops-health-heading) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--qv-space-5);
+  min-width: 0;
+  min-height: 0;
+  margin: 0 0 var(--qv-space-6);
+  padding: 0 0 var(--qv-space-6);
+  border: 0;
+  border-block-end: 1px solid var(--qv-border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body[data-global-ui] :is(.orgops-title, .verify-heading, .accessops-heading, .audit-heading, .finance-heading, .moderation-heading, .ops-health-heading) > div {
+  flex: 1 1 28rem;
+  min-width: 0;
+  max-width: 52rem;
+}
+body[data-global-ui] :is(.orgops-title, .verify-heading, .accessops-heading, .audit-heading, .finance-heading, .moderation-heading, .ops-health-heading) h1 {
+  max-width: 22ch;
+  margin: var(--qv-space-2) 0;
+  font-size: var(--qv-heading-1);
+  line-height: 1.05;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+body[data-global-ui] :is(.orgops-grid, .accessops-grid, .verify-layout, .audit-layout, .finance-layout, .ops-health-grid) {
+  min-width: 0;
+  gap: var(--qv-space-5);
+}
+body[data-global-ui] :is(.orgops-grid, .accessops-grid) {
+  grid-template-columns: minmax(0, 1.35fr) minmax(17rem, .65fr);
+}
+body[data-global-ui] .verify-layout {
+  grid-template-columns: minmax(0, 1.4fr) minmax(20rem, .6fr);
+}
+body[data-global-ui] :is(.audit-layout, .finance-layout, .ops-health-grid) {
+  grid-template-columns: minmax(0, 1fr);
+}
+body[data-global-ui] :is(.orgops-grid, .accessops-grid, .verify-layout, .audit-layout, .finance-layout, .ops-health-grid) > *,
+body[data-global-ui] :is(.orgops-content, .verify-workspace, .accessops-content, .audit-workspace, .finance-workspace, .moderation-workspace, .ops-health-workspace) :is(article, section, aside, form, div) {
+  min-width: 0;
+}
+body[data-global-ui] :is(.orgops-list, .accessops-panel, .queue-panel, .event-panel, .live-ledger-panel, .moderation-source-panel, .moderation-activation, .ops-health-panel) {
+  border: 1px solid var(--qv-border);
+  border-radius: var(--qv-radius-lg);
+  background: var(--qv-surface);
+  box-shadow: var(--qv-shadow-sm);
+}
+body[data-global-ui] :is(.verify-table, .event-table, .live-ledger-table) {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+body[data-global-ui] :is(.verify-table, .event-table, .live-ledger-table) > * {
+  min-width: 44rem;
+}
+body[data-global-ui] :is(.orgops-content, .verify-workspace, .accessops-content, .audit-workspace, .finance-workspace, .moderation-workspace, .ops-health-workspace) :is(p, span, small, b, strong, h1, h2, h3, label, li, dt, dd) {
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
+}
+body[data-global-ui] :is(.orgops-content, .verify-workspace, .accessops-content, .audit-workspace, .finance-workspace, .moderation-workspace, .ops-health-workspace) :is(code, input, textarea) {
+  overflow-wrap: anywhere;
+}
+body[data-global-ui] :is(.orgops-content, .verify-workspace, .accessops-content, .audit-workspace, .finance-workspace, .moderation-workspace, .ops-health-workspace) :is(input, select, textarea, button) {
+  max-width: 100%;
+}
+@container (max-width: 64rem) {
+  body[data-global-ui] :is(.orgops-grid, .accessops-grid, .verify-layout) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body[data-global-ui] :is(.review-panel, .event-detail) {
+    position: static;
+    width: 100%;
+  }
+}
+@media (max-width: 42rem) {
+  body[data-global-ui] :is([data-ui-admin-content], .verify-workspace, .accessops-content, .audit-workspace, .finance-workspace, .moderation-workspace, .ops-health-workspace) {
+    padding: var(--qv-space-5) var(--qv-page-gutter) calc(var(--qv-dock-height) + var(--qv-space-6));
+  }
+  body[data-global-ui] :is(.orgops-title, .verify-heading, .accessops-heading, .audit-heading, .finance-heading, .moderation-heading, .ops-health-heading) {
+    align-items: stretch;
+  }
+  body[data-global-ui] :is(.orgops-title, .verify-heading, .accessops-heading, .audit-heading, .finance-heading, .moderation-heading, .ops-health-heading) > :is(button, a, .finance-heading-actions) {
+    width: 100%;
+  }
+  body[data-global-ui] :is(.verify-table, .event-table, .live-ledger-table) > * {
+    min-width: 38rem;
+  }
+}
+
 /* Shared task density and mobile data: reflow information instead of hiding it. */
 body[data-global-ui] main :is(.orgops-title, .services-heading, .patient-workspace-heading, .admin-heading, .audit-heading) { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--qv-space-5); padding: var(--qv-space-4) 0 var(--qv-space-6); margin-block-end: var(--qv-space-5); border: 0; border-block-end: 1px solid var(--qv-border); border-radius: 0; background: transparent; box-shadow: none; --qv-local-text: var(--qv-text); --qv-local-muted: var(--qv-text-soft); }
 body[data-global-ui] main :is(.orgops-title, .services-heading, .patient-workspace-heading, .admin-heading, .audit-heading) > div { min-width: 0; flex: 1 1 20rem; }
