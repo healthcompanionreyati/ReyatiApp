@@ -23,6 +23,26 @@ export function EmptyState({ icon = "records", title, description, children, bus
     <span className={styles.emptyIcon}><Icon name={icon} /></span><h3>{title}</h3>{description && <p>{description}</p>}{children && <div className={styles.actions}>{children}</div>}
   </div>;
 }
+
+type WorkspaceStateProps = {
+  tone?: "loading" | "restricted" | "error" | "empty" | "success";
+  title: string;
+  description?: string;
+  actionHref?: string;
+  actionLabel?: string;
+  onAction?: () => void;
+};
+
+export function WorkspaceState({ tone = "empty", title, description, actionHref, actionLabel, onAction }: WorkspaceStateProps) {
+  const urgent = tone === "restricted" || tone === "error";
+  const icon: IconName = tone === "loading" ? "refresh" : tone === "success" ? "check" : tone === "empty" ? "records" : "shield";
+  return <section className={`${styles.workspaceState} ${styles[`workspaceState_${tone}`]}`} data-qv-workspace-state={tone} role={urgent ? "alert" : "status"} aria-live={urgent ? "assertive" : "polite"} aria-busy={tone === "loading" || undefined}>
+    <span className={styles.workspaceStateIcon} aria-hidden="true"><Icon name={icon}/></span>
+    <div><h2>{title}</h2>{description && <p>{description}</p>}</div>
+    {actionLabel && actionHref ? <ActionLink variant={urgent ? "primary" : "secondary"} href={actionHref}>{actionLabel}</ActionLink> : null}
+    {actionLabel && onAction ? <Action variant={urgent ? "primary" : "secondary"} onClick={onAction}>{actionLabel}</Action> : null}
+  </section>;
+}
 export function InlineNote({ children, icon = "shield" }: { children: ReactNode; icon?: IconName }) {
   return <div className={styles.note}><Icon name={icon} /><div>{children}</div></div>;
 }

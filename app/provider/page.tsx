@@ -5,7 +5,7 @@ import ConfirmActionDialog from "@/app/components/ConfirmActionDialog";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
 import Icon, { navigationIcon } from "@/app/ui/Icon";
 import ModalLayer from "@/app/ui/ModalLayer";
-import { Action, ActionLink, EmptyState, PageHeading, SectionHeading, StatusBadge, Surface, Workspace } from "@/app/ui/Workspace";
+import { Action, ActionLink, EmptyState, PageHeading, SectionHeading, StatusBadge, Surface, Workspace, WorkspaceState } from "@/app/ui/Workspace";
 import { reyatiDate, reyatiLabel, reyatiNumber } from "@/lib/reyati-i18n";
 import styles from "@/app/ui/operations.module.css";
 
@@ -128,8 +128,8 @@ export default function ProviderConsole() {
           <button role="tab" aria-selected={filter === "upcoming"} className={`${styles.tab} ${filter === "upcoming" ? styles.tabActive : ""}`} onClick={() => setFilter("upcoming")}>{ar ? "القادمة" : "Upcoming"}</button>
           <button role="tab" aria-selected={filter === "history"} className={`${styles.tab} ${filter === "history" ? styles.tabActive : ""}`} onClick={() => setFilter("history")}>{ar ? "السجل الحديث" : "Recent history"}</button>
         </div></div>}
-        {loading ? <div className={styles.emptyWrap}><EmptyState busy icon="refresh" title={ar ? "جارٍ تحميل جدولك" : "Loading your schedule"} description={ar ? "جارٍ التحقق من أحدث حالة للمواعيد." : "Checking the latest appointment state."}/></div>
-          : scheduleError ? <div className={styles.emptyWrap} role="alert"><EmptyState icon="info" title={accessDenied ? (ar ? "يلزم إكمال إعداد مقدم الرعاية" : "Provider setup required") : (ar ? "تعذر تحميل الجدول" : "Schedule unavailable")} description={scheduleError}>{accessDenied ? <ActionLink variant="primary" href="/provider/services">{ar ? "مراجعة إعداد مقدم الرعاية" : "Review provider setup"}</ActionLink> : <Action onClick={() => void loadAppointments()}>{ar ? "حاول مرة أخرى" : "Try again"}</Action>}</EmptyState></div>
+        {loading ? <WorkspaceState tone="loading" title={ar ? "جارٍ تحميل جدولك" : "Loading your schedule"} description={ar ? "جارٍ التحقق من أحدث حالة للمواعيد." : "Checking the latest appointment state."}/>
+          : scheduleError ? <WorkspaceState tone={accessDenied ? "restricted" : "error"} title={accessDenied ? (ar ? "يلزم إكمال إعداد مقدم الرعاية" : "Provider setup required") : (ar ? "تعذر تحميل الجدول" : "Schedule unavailable")} description={scheduleError} actionHref={accessDenied ? "/provider/services" : undefined} actionLabel={ar ? (accessDenied ? "مراجعة إعداد مقدم الرعاية" : "حاول مرة أخرى") : (accessDenied ? "Review provider setup" : "Try again")} onAction={accessDenied ? undefined : () => void loadAppointments()}/>
           : visible.length === 0 ? <div className={styles.emptyWrap}><EmptyState icon="check" title={filter === "attention" ? (ar ? "لا شيء يحتاج قراراً" : "Nothing needs a decision") : (ar ? "لا توجد مواعيد هنا بعد" : "No appointments here yet")} description={filter === "attention" ? (ar ? "ستظهر طلبات الحجز الجديدة هنا." : "New booking requests will appear here.") : (ar ? "جرّب عامل تصفية آخر للجدول." : "Try another schedule filter.")}/></div>
           : <div className={styles.list}>{visible.map((item) => <button key={item.id} className={styles.row} aria-current={selectedId === item.id} onClick={() => setSelectedId(item.id)}><time className={styles.rowMeta}>{time(item.scheduledStart)}</time><span className={styles.person}><span className={styles.avatar}>{initials(item.patientName)}</span><span className={styles.rowCopy}><b>{item.patientName}</b><small>{dateTime(item.scheduledStart)} · {label(item.mode)}</small></span></span><span data-row-status><StatusBadge tone={statusTone(item.status)}>{label(item.status)}</StatusBadge></span><Icon className={styles.linkArrow} name="chevron"/></button>)}</div>}
       </Surface>

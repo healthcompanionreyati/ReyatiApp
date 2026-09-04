@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
 import Icon, { navigationIcon, type IconName } from "@/app/ui/Icon";
-import { Action, ActionLink, EmptyState, PageHeading, SectionHeading, Surface, Workspace } from "@/app/ui/Workspace";
+import { Action, ActionLink, EmptyState, PageHeading, SectionHeading, Surface, Workspace, WorkspaceState } from "@/app/ui/Workspace";
 import styles from "@/app/ui/operations.module.css";
 
 type Overview = {
@@ -72,8 +72,8 @@ export default function Admin() {
 
       {overview && <section className={styles.linkGrid} aria-label={ar ? "روابط سريعة" : "Quick launch"}>{quickLaunch.map((item) => <a className={styles.linkCard} key={item.href} href={item.href}><span className={styles.linkIcon}><Icon name={navigationIcon(item.href)}/></span><div><b>{ar ? item.ar : item.en}</b><small>{ar ? item.detailAr : item.detailEn}</small></div><Icon className={styles.linkArrow} name="arrow"/></a>)}</section>}
 
-      {loading && !overview ? <Surface><div className={styles.emptyWrap}><EmptyState busy icon="refresh" title={ar ? "جارٍ تحميل العمليات المحمية" : "Loading protected operations"} description={ar ? "يتم التحقق من دور مسؤول المنصة." : "Verifying the platform administrator role."}/></div></Surface>
-        : error ? <Surface><div className={styles.emptyWrap}><EmptyState icon="shield" title={error === "auth" ? (ar ? "يلزم تسجيل الدخول" : "Sign in required") : error === "forbidden" ? (ar ? "دور مسؤول المنصة مطلوب" : "Platform administrator access required") : (ar ? "تعذر تحميل النظرة العامة" : "Overview could not be loaded")} description={error === "forbidden" ? (ar ? "يجب تعيين دور مسؤول منصة نشط لهذا الحساب." : "This account must have an active platform administrator role.") : (ar ? "أعد المحاولة أو افتح الدعم." : "Try again or open support if the problem continues.")}><ActionLink variant="primary" href={error === "auth" ? "/auth" : error === "forbidden" ? "/admin/access" : "/support"}>{error === "auth" ? (ar ? "تسجيل الدخول" : "Sign in") : error === "forbidden" ? (ar ? "مراجعة الوصول" : "Review access") : (ar ? "فتح الدعم" : "Open support")}</ActionLink></EmptyState></div></Surface>
+      {loading && !overview ? <WorkspaceState tone="loading" title={ar ? "جارٍ تحميل العمليات المحمية" : "Loading protected operations"} description={ar ? "يتم التحقق من دور مسؤول المنصة." : "Verifying the platform administrator role."}/>
+        : error ? <WorkspaceState tone={error === "forbidden" ? "restricted" : "error"} title={error === "auth" ? (ar ? "يلزم تسجيل الدخول" : "Sign in required") : error === "forbidden" ? (ar ? "دور مسؤول المنصة مطلوب" : "Platform administrator access required") : (ar ? "تعذر تحميل النظرة العامة" : "Overview could not be loaded")} description={error === "forbidden" ? (ar ? "يجب تعيين دور مسؤول منصة نشط لهذا الحساب." : "This account must have an active platform administrator role.") : (ar ? "أعد المحاولة أو افتح الدعم." : "Try again or open support if the problem continues.")} actionHref={error === "auth" ? "/auth" : error === "forbidden" ? "/admin/access" : "/support"} actionLabel={error === "auth" ? (ar ? "تسجيل الدخول" : "Sign in") : error === "forbidden" ? (ar ? "مراجعة الوصول" : "Review access") : (ar ? "فتح الدعم" : "Open support")}/>
         : overview && <>
           <section className={styles.statGrid} aria-label={ar ? "قوائم العمل" : "Operational queues"}>{queueCards.map((card) => <a className={styles.statCard} href={card.href} key={card.href}><span className={styles.statIcon}><Icon name={card.icon}/></span><div><b>{card.value}</b><p>{card.label}</p><small>{card.detail}</small></div></a>)}</section>
           <section className={styles.twoColumn}>

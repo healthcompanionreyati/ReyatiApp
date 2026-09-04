@@ -445,6 +445,34 @@ test("application states and residual layout spacing use shared scoped contracts
   assert.doesNotMatch(paymentIncidents, /style=\{\{ gridTemplateColumns:/);
 });
 
+test("provider and platform access states share one zoom-safe bilingual boundary", async () => {
+  const [workspace, css, ...routes] = await Promise.all([
+    source("app/ui/Workspace.tsx"),
+    source("app/ui/workspace.module.css"),
+    ...[
+      "app/provider/page.tsx",
+      "app/provider/patients/page.tsx",
+      "app/provider/insights/page.tsx",
+      "app/admin/page.tsx",
+      "app/admin/operations/page.tsx",
+      "app/admin/audit/page.tsx",
+      "app/admin/access/page.tsx",
+      "app/admin/verification/page.tsx",
+      "app/admin/finance/page.tsx",
+      "app/admin/moderation/page.tsx",
+    ].map(source),
+  ]);
+  assert.match(workspace, /export function WorkspaceState/);
+  assert.match(workspace, /role=\{urgent \? "alert" : "status"\}/);
+  assert.match(workspace, /aria-live=\{urgent \? "assertive" : "polite"\}/);
+  assert.match(workspace, /aria-busy=\{tone === "loading" \|\| undefined\}/);
+  assert.match(css, /\.workspace :where\(h1, h2, h3, p, small, label, li, dt, dd\)/);
+  assert.match(css, /\.workspaceState \{[\s\S]*?grid-template-columns: 3rem minmax\(0, 1fr\) auto/);
+  assert.match(css, /@media \(max-width: 40rem\)[\s\S]*?\.workspaceState > \[data-qv-action\]/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+  for (const route of routes) assert.match(route, /<WorkspaceState/);
+});
+
 test("all ten experience areas have explicit route-scoped geometry", async () => {
   const css = await source("app/product-experience-release.css");
   for (const selector of [
