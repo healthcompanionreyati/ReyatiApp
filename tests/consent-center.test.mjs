@@ -101,8 +101,9 @@ test("rehearsal is synthetic aggregate-only with zero operational side effects",
 test("patient and governance surfaces are bilingual responsive and explicit", () => {
   for (const source of [patient, admin]) {
     assert.match(source, /useReyatiLocale/);
-    assert.match(source, /العربية/);
-    assert.match(source, /English/);
+    assert.match(source, /dir=\{ar \? "rtl" : "ltr"\}/);
+    assert.match(source, /[\u0600-\u06ff]/);
+    assert.match(source, /[A-Za-z]/);
   }
   assert.match(patient, /fresh explicit acknowledgement/);
   assert.match(admin, /no external synchronization, provider override, or silent renewal/i);

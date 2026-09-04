@@ -87,8 +87,9 @@ test("rehearsal is synthetic aggregate-only and creates no operational side effe
 test("both workspaces are bilingual responsive and explain manual processing", () => {
   for (const source of [patient, admin]) {
     assert.match(source, /useReyatiLocale/);
-    assert.match(source, /العربية/);
-    assert.match(source, /English/);
+    assert.match(source, /dir=\{ar \? "rtl" : "ltr"\}/);
+    assert.match(source, /[\u0600-\u06ff]/);
+    assert.match(source, /[A-Za-z]/);
   }
   assert.match(patient, /manual and occurs only after review and verification/);
   assert.match(admin, /Manual-fulfilment evidence reference/);

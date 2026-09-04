@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "@/app/emergency-profile/emergency-profile.module.css";
+import styles from "@/app/admin-governance.module.css";
 
 type Governance={visibility:string;metrics:Record<string,number>;privacy:{medicalContentsExposed:boolean;contactDetailsExposed:boolean;patientIdentitiesExposed:boolean};rehearsals:Array<{id:string;result:string;scenarioCount:number;executedAt:string}>};
 

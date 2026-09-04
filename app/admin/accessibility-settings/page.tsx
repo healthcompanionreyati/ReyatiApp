@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "./admin-accessibility-settings.module.css";
+import styles from "@/app/admin-governance.module.css";
 
 type Distribution = { key: string; count: number };
 type Governance = {

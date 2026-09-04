@@ -326,6 +326,28 @@ test("high-density admin governance routes share one resilient Qivaya workspace"
   assert.doesNotMatch(css, /@layer legacy|#[0-9a-fA-F]{3,8}|font-family:\s*(?:Arial|Manrope)/);
 });
 
+test("privacy, profile and content governance use the shared admin workspace", async () => {
+  const routes = [
+    "app/admin/consents/page.tsx",
+    "app/admin/notification-preferences/page.tsx",
+    "app/admin/privacy-rights/page.tsx",
+    "app/admin/health-content/page.tsx",
+    "app/admin/account-security/page.tsx",
+    "app/admin/emergency-profile/page.tsx",
+    "app/admin/accessibility-settings/page.tsx",
+    "app/admin/health-profile/page.tsx",
+  ];
+  for (const route of routes) assert.match(await source(route), /@\/app\/admin-governance\.module\.css/);
+
+  const css = await source("app/admin-governance.module.css");
+  assert.match(css, /\.adminShell \{/);
+  assert.match(css, /\.policyForm,[\s\S]*?\.adminForm \{/);
+  assert.match(css, /\.tableWrap \{[\s\S]*?overflow-x: auto/);
+  assert.match(css, /\.policyCopy \{[\s\S]*?repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(css, /@media \(max-width: 42rem\) \{[\s\S]*?\.policyForm,[\s\S]*?\.adminForm,[\s\S]*?\.policyCopy,[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
+  assert.doesNotMatch(css, /@layer legacy|#[0-9a-fA-F]{3,8}|font-family:\s*(?:Arial|Manrope)|!important/);
+});
+
 test("all ten experience areas have explicit route-scoped geometry", async () => {
   const css = await source("app/product-experience-release.css");
   for (const selector of [

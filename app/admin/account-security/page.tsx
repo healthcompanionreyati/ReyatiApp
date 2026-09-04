@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "@/app/account/security/account-security.module.css";
+import styles from "@/app/admin-governance.module.css";
 
 type Governance={visibility:"aggregate_only";metrics:Record<string,number>;eventAggregates:Array<{eventType:string;outcome:string;count:number}>;privacy:Record<string,boolean>;rehearsals:Array<{id:string;result:string;scenarioCount:number;executedAt:string}>};
 const labels:Record<string,{en:string;ar:string}>={activeSessions:{en:"Active local sessions",ar:"الجلسات المحلية النشطة"},revokedSessions:{en:"Revoked local sessions",ar:"الجلسات المحلية الملغاة"},expiredSessions:{en:"Expired session records",ar:"سجلات الجلسات المنتهية"},recordedSecurityEvents:{en:"Recorded security events",ar:"أحداث الأمان المسجلة"}};

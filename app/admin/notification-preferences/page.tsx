@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "./admin-notification-preferences.module.css";
+import styles from "@/app/admin-governance.module.css";
 
 type Aggregate = { category: string; channel: string; enabledCount: number; disabledCount: number; mandatoryCount: number };
 type Governance = { role: string; visibility: string; metrics: { profiles: number; quietHoursPreferences: number; categoryChannelCombinations: number }; aggregates: Aggregate[]; rehearsals: Array<{ id: string; suiteVersion: string; scenarioCount: number; passedScenarios: number; failedScenarios: number; result: string; executedAt: string }> };

@@ -28,8 +28,8 @@ test("shared accessibility contract covers navigation, dialogs, errors, directio
 
 test("dense governance routes reflow locally and retain dark-theme contrast", () => {
   const routes = [
-    "app/admin/notification-preferences/admin-notification-preferences.module.css",
     "app/admin-governance.module.css",
+    "app/care-operations.module.css",
     "app/provider/team-access/provider-operations.module.css",
   ];
   for (const route of routes) {

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "@/app/privacy-rights/privacy-rights.module.css";
+import styles from "@/app/admin-governance.module.css";
 
 type Submission = { id: string; submissionType: string; details: string; createdAt: string };
 type QueueItem = { id: string; requestType: string; status: string; version: number; submittedAt: string; submissions: Submission[] };

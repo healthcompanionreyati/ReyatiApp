@@ -2,7 +2,7 @@
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "@/app/consents/consents.module.css";
+import styles from "@/app/admin-governance.module.css";
 
 type Policy = { id: string; purposeCode: string; policyVersion: number; titleEn: string; titleAr: string; summaryEn: string; summaryAr: string; noticeEn: string; noticeAr: string; status: string; reviewDecision: string | null; effectiveFrom: string; expiresAt: string | null; activatedAt: string | null; retiredAt: string | null; version: number; makerCheckerSatisfied: boolean };
 type Rehearsal = { id: string; result: string; scenarioCount: number; executedAt: string };

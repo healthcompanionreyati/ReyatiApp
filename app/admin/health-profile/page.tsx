@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "./admin-health-profile.module.css";
+import styles from "@/app/admin-governance.module.css";
 
 type Governance={visibility:"aggregate_only";metrics:Record<string,number>;privacy:{healthContentsExposed:boolean;patientIdentitiesExposed:boolean;providerAccessAvailable:boolean};rehearsals:Array<{id:string;result:string;scenarioCount:number;executedAt:string}>};
 const labels:Record<string,{en:string;ar:string}>={activeProfiles:{en:"Active profiles",ar:"الملفات النشطة"},profilesWithEntries:{en:"Profiles with entries",ar:"ملفات تحتوي معلومات"},activeAllergies:{en:"Active allergy entries",ar:"الحساسيات النشطة"},activeConditions:{en:"Active condition entries",ar:"الحالات النشطة"},activeMedicines:{en:"Active medicine entries",ar:"الأدوية النشطة"},activeAccessibilityNeeds:{en:"Accessibility needs",ar:"احتياجات سهولة الوصول"},removedEntries:{en:"Removed entries",ar:"المعلومات المحذوفة"}};
