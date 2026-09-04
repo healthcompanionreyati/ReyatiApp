@@ -36,12 +36,13 @@ test("dense governance routes reflow locally and retain dark-theme contrast", ()
     const css = read(route);
     assert.match(css, /min-width: 0/);
     assert.match(css, /overflow-wrap: anywhere/);
-    assert.match(css, /:global\(:root\[data-theme="dark"\]\) \.shell/);
-    assert.match(css, /@media\(max-width:/);
+    assert.match(css, /var\(--qv-(?:bg|surface|inverse-surface)\)/);
+    assert.match(css, /@media\s*\(max-width:/);
   }
   assert.match(read(routes[0]), /overflow-x: auto/);
   assert.match(read(routes[1]), /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
-  assert.match(read(routes[2]), /\.form :is\(input, select, textarea\) \{ width: 100%; min-width: 0; \}/);
+  assert.match(read(routes[2]), /\.form input,[\s\S]*?width: 100%; min-height: var\(--qv-control\)/);
+  assert.doesNotMatch(read(routes[2]), /@layer legacy|#[0-9a-fA-F]{3,8}/);
 });
 
 test("ten high-use patient routes consume the shared dense-route release layer", () => {

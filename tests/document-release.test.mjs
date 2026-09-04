@@ -25,7 +25,7 @@ test("release certificate remains aggregate-only and never activates production"
 });
 
 test("release authorization is integrated into protected bilingual operations and readiness", async () => {
-  const [route, page, nav, titles, registry, health, runbook] = await Promise.all([read("app/api/admin/document-release/route.ts"), read("app/admin/document-release/page.tsx"), read("app/components/AdminNavigation.tsx"), read("app/components/AccessibilitySync.tsx"), read("lib/capability-registry.ts"), read("lib/operations-health.ts"), read("docs/runbooks/medical-document-release-authorization.md")]);
+  const [route, page, nav, titles, registry, health, runbook] = await Promise.all([read("app/api/admin/document-release/route.ts"), read("app/admin/document-release/page.tsx"), read("lib/ui-navigation-admin.ts"), read("app/components/AccessibilitySync.tsx"), read("lib/capability-registry.ts"), read("lib/operations-health.ts"), read("docs/runbooks/medical-document-release-authorization.md")]);
   assert.match(route, /private, no-store/); assert.match(route, /enforceWriteRateLimit/); assert.match(route, /contentLength > 8192/); assert.match(route, /status: 409/);
   assert.match(page, /Medical document release authorization/); assert.match(page, /تفويض إطلاق المستندات الطبية/); assert.match(nav, /\/admin\/document-release/); assert.match(titles, /Medical document release authorization/); assert.match(registry, /medical_document_release_authorization/);
   assert.match(health, /hasCurrentDocumentReleaseAuthorization/); assert.match(health, /active bounded document-release authorization/); assert.match(runbook, /Fourteen fail-closed checks/);

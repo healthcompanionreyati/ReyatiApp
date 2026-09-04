@@ -33,7 +33,7 @@ test("incident API is authenticated, bounded, rate limited, and no-store", async
 });
 
 test("bilingual incident workspace, navigation, capability, schema, and runbook are integrated", async () => {
-  const [page, navigation, accessibility, registry, schema, runbook] = await Promise.all([read("app/admin/payment-incidents/page.tsx"), read("app/components/AdminNavigation.tsx"), read("app/components/AccessibilitySync.tsx"), read("lib/capability-registry.ts"), read("db/payment-processing-schema.ts"), read("docs/runbooks/stripe-payments-activation.md")]);
+  const [page, navigation, accessibility, registry, schema, runbook] = await Promise.all([read("app/admin/payment-incidents/page.tsx"), read("lib/ui-navigation-admin.ts"), read("app/components/AccessibilitySync.tsx"), read("lib/capability-registry.ts"), read("db/payment-processing-schema.ts"), read("docs/runbooks/stripe-payments-activation.md")]);
   assert.match(page, /Incident command & recovery/); assert.match(page, /قيادة الحوادث والتعافي/); assert.match(page, /Independent closure/);
   assert.match(navigation, /\/admin\/payment-incidents/); assert.match(accessibility, /Payment incident command and recovery/); assert.match(registry, /payment_incident_recovery/);
   assert.match(schema, /paymentIncidentCases/); assert.match(schema, /paymentIncidentEvents/); assert.match(runbook, /Payment incident command and recovery/);

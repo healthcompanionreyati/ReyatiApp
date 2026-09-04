@@ -44,7 +44,7 @@ test("assurance API, bilingual workspace, navigation, capability, and runbook ar
   const [route, page, navigation, accessibility, registry, runbook, schema] = await Promise.all([
     read("app/api/admin/payment-assurance/route.ts"),
     read("app/admin/payment-assurance/page.tsx"),
-    read("app/components/AdminNavigation.tsx"),
+    read("lib/ui-navigation-admin.ts"),
     read("app/components/AccessibilitySync.tsx"),
     read("lib/capability-registry.ts"),
     read("docs/runbooks/stripe-payments-activation.md"),

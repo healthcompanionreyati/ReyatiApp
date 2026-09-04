@@ -33,7 +33,7 @@ test("document incident API is authenticated, bounded, rate limited, and no-stor
 });
 
 test("bilingual UI, navigation, accessibility, capability, schema, runbook, and readiness gate are integrated", async () => {
-  const [page, navigation, accessibility, registry, schema, runbook, acceptance] = await Promise.all([read("app/admin/document-incidents/page.tsx"), read("app/components/AdminNavigation.tsx"), read("app/components/AccessibilitySync.tsx"), read("lib/capability-registry.ts"), read("db/document-incidents-schema.ts"), read("docs/runbooks/medical-document-incident-command.md"), read("lib/data-lifecycle-acceptance.ts")]);
+  const [page, navigation, accessibility, registry, schema, runbook, acceptance] = await Promise.all([read("app/admin/document-incidents/page.tsx"), read("lib/ui-navigation-admin.ts"), read("app/components/AccessibilitySync.tsx"), read("lib/capability-registry.ts"), read("db/document-incidents-schema.ts"), read("docs/runbooks/medical-document-incident-command.md"), read("lib/data-lifecycle-acceptance.ts")]);
   assert.match(page, /Incident command & recovery/); assert.match(page, /قيادة الحوادث والتعافي/); assert.match(page, /Independent closure/);
   assert.match(navigation, /\/admin\/document-incidents/); assert.match(accessibility, /Medical document incident command and recovery/); assert.match(registry, /medical_document_incident_command/);
   assert.match(schema, /documentIncidentCommands/); assert.match(schema, /documentIncidentEvents/); assert.match(runbook, /Fail-closed launch behavior/);

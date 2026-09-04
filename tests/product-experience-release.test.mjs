@@ -194,6 +194,38 @@ test("verification, workforce and coverage routes share one bounded Qivaya layou
   assert.doesNotMatch(css, /@layer legacy|#[0-9a-fA-F]{3,8}|font-family:\s*(?:Arial|Manrope)/);
 });
 
+test("provider operations and assurance suites use global chrome and resilient content geometry", async () => {
+  const providerRoutes = [
+    "app/partner/settlements/page.tsx",
+    "app/partner/onboarding/page.tsx",
+    "app/provider/schedule-rules/page.tsx",
+    "app/provider/team-access/page.tsx",
+    "app/admin/partner-governance/page.tsx",
+    "app/admin/provider-operations-governance/page.tsx",
+  ];
+  const assuranceRoutes = [
+    "app/admin/document-assurance/page.tsx",
+    "app/admin/document-incidents/page.tsx",
+    "app/admin/document-release/page.tsx",
+    "app/admin/payment-assurance/page.tsx",
+    "app/admin/payment-incidents/page.tsx",
+  ];
+  for (const route of providerRoutes) assert.match(await source(route), /provider-operations\.module\.css/);
+  for (const route of assuranceRoutes) assert.match(await source(route), /payment-assurance\.module\.css/);
+
+  const providerCss = await source("app/provider/team-access/provider-operations.module.css");
+  const assuranceCss = await source("app/admin/payment-assurance/payment-assurance.module.css");
+  assert.match(providerCss, /\.top \{ display: none; \}/);
+  assert.match(assuranceCss, /\.side,\s*\n\.topbar \{ display: none; \}/);
+  for (const css of [providerCss, assuranceCss]) {
+    assert.match(css, /width: min\(100%, var\(--qv-content\)\)/);
+    assert.match(css, /@media \(max-width: 64rem\)/);
+    assert.match(css, /@media \(max-width: 42rem\)/);
+    assert.match(css, /var\(--qv-inverse-surface\)/);
+    assert.doesNotMatch(css, /@layer legacy|#[0-9a-fA-F]{3,8}|font-family:\s*(?:Arial|Manrope)/);
+  }
+});
+
 test("all ten experience areas have explicit route-scoped geometry", async () => {
   const css = await source("app/product-experience-release.css");
   for (const selector of [
