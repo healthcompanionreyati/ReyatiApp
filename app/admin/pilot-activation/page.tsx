@@ -5,7 +5,7 @@ import { FormEvent, useCallback, useEffect, useState } from "react";
 import type { CSSProperties } from "react";
 import AdminNavigation from "@/app/components/AdminNavigation";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "./pilot-activation.module.css";
+import styles from "@/app/admin-governance.module.css";
 
 type StageStatus = "complete" | "action" | "waiting" | "blocked";
 type Stage = { id: string; order: number; name: string; summary: string; href: string; status: StageStatus; progress: number; total: number; evidence: string; dependency?: string };

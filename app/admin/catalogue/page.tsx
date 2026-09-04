@@ -2,7 +2,7 @@
 
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "./catalogue.module.css";
+import styles from "@/app/admin-governance.module.css";
 
 type Category = "specialties" | "services" | "appointment_types" | "document_types" | "languages" | "facility_attributes";
 type Item = { id: string; category: Category; code: string; labelEn: string; labelAr: string; descriptionEn: string; descriptionAr: string; sortOrder: number; status: string; version: number; authoredByUserId: string; reviewedByUserId: string | null; reviewReasonCode: string | null; dependencyCount: number; makerCheckerSatisfied: boolean };

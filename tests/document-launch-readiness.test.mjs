@@ -19,7 +19,7 @@ test("launch readiness is aggregate-only and cannot operate production", async (
 });
 
 test("launch command centre is protected, bilingual, themed, and discoverable", async () => {
-  const [route, page, css, nav, titles, registry, runbook] = await Promise.all([read("app/api/admin/document-launch/route.ts"), read("app/admin/document-launch/page.tsx"), read("app/admin/document-launch/document-launch.module.css"), read("app/components/AdminNavigation.tsx"), read("app/components/AccessibilitySync.tsx"), read("lib/capability-registry.ts"), read("docs/runbooks/medical-document-launch-command-centre.md")]);
+  const [route, page, css, nav, titles, registry, runbook] = await Promise.all([read("app/api/admin/document-launch/route.ts"), read("app/admin/document-launch/page.tsx"), read("app/admin-governance.module.css"), read("lib/ui-navigation-admin.ts"), read("app/components/AccessibilitySync.tsx"), read("lib/capability-registry.ts"), read("docs/runbooks/medical-document-launch-command-centre.md")]);
   assert.match(route, /private, no-store/);
   assert.match(route, /getOrCreateCurrentUser/);
   assert.match(page, /One command centre\. One safe path to launch\./);

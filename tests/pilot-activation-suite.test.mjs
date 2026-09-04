@@ -53,7 +53,7 @@ test("activation API is authenticated, private, rate-limited, and operation-whit
 test("activation UI provides one bilingual, accessible and responsive journey", async () => {
   const [page, css] = await Promise.all([
     read("app/admin/pilot-activation/page.tsx"),
-    read("app/admin/pilot-activation/pilot-activation.module.css"),
+    read("app/admin-governance.module.css"),
   ]);
   assert.match(page, /Pilot Activation Centre/);
   assert.match(page, /مركز تفعيل البرنامج التجريبي/);
@@ -69,10 +69,10 @@ test("activation UI provides one bilingual, accessible and responsive journey", 
   assert.match(page, /missingSyntheticProviders/);
   assert.match(page, /missingSyntheticPatients/);
   assert.match(page, /Download evidence pack/);
-  assert.match(css, /html\[data-theme="dark"\]/);
-  assert.match(css, /@media\(max-width:820px\)/);
-  assert.match(css, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
-  assert.match(css, /overflow-wrap:anywhere/);
+  assert.match(css, /var\(--qv-bg\)/);
+  assert.match(css, /@media \(max-width: 42rem\)/);
+  assert.match(css, /grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(css, /overflow-wrap: anywhere/);
 });
 
 test("activation evidence export is authenticated, aggregate-only, and download safe", async () => {
@@ -92,7 +92,7 @@ test("activation evidence export is authenticated, aggregate-only, and download 
 
 test("activation journey is discoverable and its boundary is documented", async () => {
   const [nav, registry, adr, accessibility] = await Promise.all([
-    read("app/components/AdminNavigation.tsx"),
+    read("lib/ui-navigation-admin.ts"),
     read("lib/capability-registry.ts"),
     read("docs/adr/ADR-031-controlled-pilot-activation-orchestration.md"),
     read("app/components/AccessibilitySync.tsx"),

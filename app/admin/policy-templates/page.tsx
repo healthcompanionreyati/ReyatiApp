@@ -1,7 +1,7 @@
 "use client";
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "./policy-templates.module.css";
+import styles from "@/app/admin-governance.module.css";
 
 type Item = { id:string; templateCode:string; purpose:string; edition:number; titleEn:string; titleAr:string; bodyEn:string; bodyAr:string; effectiveAt:string; expiresAt:string|null; status:string; version:number; placeholderCodes:string[]; makerCheckerSatisfied:boolean };
 type Data = { role:string; visibility:string; purposes:string[]; allowedPlaceholders:string[]; metrics:Record<string,number>; items:Item[]; rehearsals:Array<{id:string;result:string;scenarioCount:number;executedAt:string}> };

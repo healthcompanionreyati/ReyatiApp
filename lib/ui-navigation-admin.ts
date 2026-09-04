@@ -128,7 +128,8 @@ export const groups: NavGroup[] = [
     { href: "/admin/document-service-management-scorecard", icon: "60", en: "Document service-management scorecard", ar: "بطاقة إدارة خدمة المستندات" },
     { href: "/admin/document-release", icon: "◆", en: "Document release", ar: "إطلاق المستندات" },
     { href: "/admin/account-security", icon: "⌾", en: "Account security", ar: "أمان الحساب" },
-    { href: "/admin/release-controls", icon: "⚑", en: "Release controls", ar: "ضوابط الإصدار" },
+        { href: "/admin/release-controls", icon: "⚑", en: "Release controls", ar: "ضوابط الإصدار" },
+        { href: "/admin/release-two-readiness", icon: "02", en: "Release two readiness", ar: "جاهزية الإصدار الثاني" },
   ] },
   { en: "Experience & communications", ar: "التجربة والاتصالات", items: [
     { href: "/admin/communications", icon: "✉", en: "Communications", ar: "الاتصالات" },

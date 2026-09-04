@@ -303,6 +303,29 @@ test("payment lifecycle routes share one responsive Qivaya control system", asyn
   assert.doesNotMatch(css, /@layer legacy|#[0-9a-fA-F]{3,8}|font-family:\s*(?:Arial|Manrope)/);
 });
 
+test("high-density admin governance routes share one resilient Qivaya workspace", async () => {
+  const routes = [
+    "app/admin/document-governance-setup/page.tsx",
+    "app/admin/document-launch/page.tsx",
+    "app/admin/pilot-activation/page.tsx",
+    "app/admin/pilot-participant-rehearsal/page.tsx",
+    "app/admin/patient-profiles/page.tsx",
+    "app/admin/catalogue/page.tsx",
+    "app/admin/release-controls/page.tsx",
+    "app/admin/policy-templates/page.tsx",
+  ];
+  for (const route of routes) assert.match(await source(route), /@\/app\/admin-governance\.module\.css/);
+
+  const css = await source("app/admin-governance.module.css");
+  assert.match(css, /\.side,\s*\n\.sidebar,\s*\n\.top,\s*\n\.topbar,\s*\n\.mobileBrand \{ display: none; \}/);
+  assert.match(css, /width: min\(100%, var\(--qv-content\)\)/);
+  assert.match(css, /grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, 18rem\), 1fr\)\)/);
+  assert.match(css, /@media \(max-width: 64rem\)/);
+  assert.match(css, /@media \(max-width: 42rem\)/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.doesNotMatch(css, /@layer legacy|#[0-9a-fA-F]{3,8}|font-family:\s*(?:Arial|Manrope)/);
+});
+
 test("all ten experience areas have explicit route-scoped geometry", async () => {
   const css = await source("app/product-experience-release.css");
   for (const selector of [

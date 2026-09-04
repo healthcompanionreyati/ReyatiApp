@@ -48,15 +48,15 @@ test("immutable events and audit metadata exclude contact values and notes", () 
   assert.match(service, /changedCodesJson: JSON\.stringify\(changedCodes\)/);
   assert.match(service, /contactValuesIncluded: false/);
   assert.match(service, /noteContentIncluded: false/);
-  assert.match(patient, /IMMUTABLE CODED HISTORY/);
+  assert.match(patient, /Immutable coded history/);
 });
 
 test("identity and contact claims are clear and safe", () => {
   assert.match(patient, /Sign-in identity is read-only/);
   assert.match(patient, /does not change them or claim contact verification/);
-  assert.match(patient, /Read-only · not claimed as verified/);
-  assert.match(patient, /user-entered, and not a verified contact method/);
-  assert.match(patient, /Not an emergency dispatch service/);
+  assert.match(patient, /Read-only identity/);
+  assert.match(patient, /User-entered, optional, and not a verified contact method/);
+  assert.match(patient, /not an emergency dispatch service/);
   assert.match(patient, /No clinical needs are inferred/);
 });
 

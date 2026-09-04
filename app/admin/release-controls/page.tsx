@@ -2,7 +2,7 @@
 
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "./release-controls.module.css";
+import styles from "@/app/admin-governance.module.css";
 
 type Proposal = {
   id: string; capabilityId: string; targetEnvironment: string; proposedState: boolean; owner: string; rationale: string;

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "./document-governance-setup.module.css";
+import styles from "@/app/admin-governance.module.css";
 
 type Operator = { userId: string; displayName: string; role: string };
 type Template = { recordClass: string; retentionMonths: number; retentionTrigger: string; disposition: string; code: string; exists: boolean; policyId: string | null; status: string; ownerUserId: string | null };

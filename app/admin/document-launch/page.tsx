@@ -4,7 +4,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "./document-launch.module.css";
+import styles from "@/app/admin-governance.module.css";
 
 type Stage = {
   id: string;

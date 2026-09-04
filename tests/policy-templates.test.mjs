@@ -7,7 +7,7 @@ const schema = read("db/policy-templates-schema.ts");
 const service = read("lib/policy-templates.ts");
 const api = read("app/api/admin/policy-templates/route.ts");
 const page = read("app/admin/policy-templates/page.tsx");
-const css = read("app/admin/policy-templates/policy-templates.module.css");
+const css = read("app/admin-governance.module.css");
 
 test("policy templates, coded events, and rehearsal evidence are durable", () => {
   for (const table of ["policyTemplates", "policyTemplateEvents", "policyTemplateRehearsals"]) assert.match(schema, new RegExp(`export const ${table}`));
@@ -109,6 +109,6 @@ test("admin interface is bilingual, RTL, accessible, responsive, and recovery-sa
   assert.match(page, /Loading the private register/);
   assert.match(page, /No templates yet/);
   assert.match(page, /aria-current="page"/);
-  assert.match(css, /@media\(max-width:760px\)/);
+  assert.match(css, /@media \(max-width: 42rem\)/);
   assert.match(css, /prefers-reduced-motion/);
 });

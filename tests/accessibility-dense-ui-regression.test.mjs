@@ -29,7 +29,7 @@ test("shared accessibility contract covers navigation, dialogs, errors, directio
 test("dense governance routes reflow locally and retain dark-theme contrast", () => {
   const routes = [
     "app/admin/notification-preferences/admin-notification-preferences.module.css",
-    "app/admin/patient-profiles/admin-patient-profiles.module.css",
+    "app/admin-governance.module.css",
     "app/provider/team-access/provider-operations.module.css",
   ];
   for (const route of routes) {
@@ -40,7 +40,7 @@ test("dense governance routes reflow locally and retain dark-theme contrast", ()
     assert.match(css, /@media\s*\(max-width:/);
   }
   assert.match(read(routes[0]), /overflow-x: auto/);
-  assert.match(read(routes[1]), /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.match(read(routes[1]), /grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, 18rem\), 1fr\)\)/);
   assert.match(read(routes[2]), /\.form input,[\s\S]*?width: 100%; min-height: var\(--qv-control\)/);
   assert.doesNotMatch(read(routes[2]), /@layer legacy|#[0-9a-fA-F]{3,8}/);
 });

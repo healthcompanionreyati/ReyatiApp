@@ -7,7 +7,7 @@ const schema = read("db/catalogue-governance-schema.ts");
 const service = read("lib/catalogue-governance.ts");
 const api = read("app/api/admin/catalogue/route.ts");
 const page = read("app/admin/catalogue/page.tsx");
-const css = read("app/admin/catalogue/catalogue.module.css");
+const css = read("app/admin-governance.module.css");
 
 test("catalogue records dependencies coded events and rehearsals are durable", () => {
   for (const table of ["catalogueItems", "catalogueDependencies", "catalogueEvents", "catalogueRehearsals"]) assert.match(schema, new RegExp(`export const ${table}`));
@@ -87,6 +87,6 @@ test("admin workspace is bilingual responsive accessible and recovery safe", () 
   assert.match(page, /Loading the governed register/);
   assert.match(page, /No records in this view/);
   assert.match(page, /aria-current="page"/);
-  assert.match(css, /@media\(max-width:760px\)/);
+  assert.match(css, /@media \(max-width: 42rem\)/);
   assert.match(css, /prefers-reduced-motion/);
 });

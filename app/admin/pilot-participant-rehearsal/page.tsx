@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import AdminNavigation from "@/app/components/AdminNavigation";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "./pilot-participant-rehearsal.module.css";
+import styles from "@/app/admin-governance.module.css";
 
 type Check = { id: string; label: string; passed: boolean; evidence: string };
 type Plan = { id: string; clinicLabel: string; status: string; providerTarget: number; patientTarget: number; syntheticMemberCount: number; providerCount: number; patientCount: number; rehearsedCount: number; lastRehearsedAt: string | null; ready: boolean; checks: Check[] };

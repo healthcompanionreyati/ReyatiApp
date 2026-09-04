@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
-import styles from "./admin-patient-profiles.module.css";
+import styles from "@/app/admin-governance.module.css";
 
 type Distribution = { key: string; count: number };
 type Governance = { role: string; visibility: string; metrics: { profiles: number; emergencyReferenceCount: number; communicationSupportNeedsCount: number }; distributions: { languages: Distribution[]; completionStates: Distribution[]; contactPreferences: Distribution[] }; rehearsals: Array<{ id: string; scenarioCount: number; passedScenarios: number; result: string; executedAt: string }> };

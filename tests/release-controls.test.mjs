@@ -7,7 +7,7 @@ const schema = read("db/release-controls-schema.ts");
 const service = read("lib/release-controls.ts");
 const api = read("app/api/admin/release-controls/route.ts");
 const page = read("app/admin/release-controls/page.tsx");
-const css = read("app/admin/release-controls/release-controls.module.css");
+const css = read("app/admin-governance.module.css");
 
 test("release governance durably stores proposals and append-only coded evidence", () => {
   assert.match(schema, /export const releaseControlProposals/);
@@ -88,6 +88,6 @@ test("admin workspace is bilingual RTL responsive and recovery safe", () => {
   assert.match(page, /Loading the private release register/);
   assert.match(page, /No proposals in this view/);
   assert.match(page, /aria-current="page"/);
-  assert.match(css, /@media\(max-width:760px\)/);
+  assert.match(css, /@media \(max-width: 42rem\)/);
   assert.match(css, /prefers-reduced-motion/);
 });

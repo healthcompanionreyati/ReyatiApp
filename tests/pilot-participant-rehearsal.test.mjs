@@ -37,7 +37,7 @@ test("API is authenticated, private, role-gated, rate-limited, and operation-whi
 });
 
 test("participant workspace is bilingual, responsive, accessible, and dark-theme aware", async () => {
-  const [page, css] = await Promise.all([read("app/admin/pilot-participant-rehearsal/page.tsx"), read("app/admin/pilot-participant-rehearsal/pilot-participant-rehearsal.module.css")]);
+  const [page, css] = await Promise.all([read("app/admin/pilot-participant-rehearsal/page.tsx"), read("app/admin-governance.module.css")]);
   assert.match(page, /Participant Journey Rehearsal/);
   assert.match(page, /بروفة رحلة المشارك/);
   assert.match(page, /AdminNavigation/);
@@ -45,14 +45,14 @@ test("participant workspace is bilingual, responsive, accessible, and dark-theme
   assert.match(page, /aria-label/);
   assert.match(page, /next\/image/);
   assert.match(page, /plan\.checks\.map/);
-  assert.match(css, /html\[data-theme="dark"\]/);
-  assert.match(css, /@media\(max-width:820px\)/);
-  assert.match(css, /overflow-wrap:anywhere/);
+  assert.match(css, /var\(--qv-bg\)/);
+  assert.match(css, /@media \(max-width: 42rem\)/);
+  assert.match(css, /overflow-wrap: anywhere/);
 });
 
 test("evidence export is aggregate-only and journey is discoverable", async () => {
   const [service, route, nav, registry, adr, accessibility] = await Promise.all([
-    read("lib/pilot-participant-rehearsal.ts"), read("app/api/admin/pilot-participant-rehearsal/evidence/route.ts"), read("app/components/AdminNavigation.tsx"), read("lib/capability-registry.ts"), read("docs/adr/ADR-032-pilot-participant-journey-rehearsal.md"), read("app/components/AccessibilitySync.tsx"),
+    read("lib/pilot-participant-rehearsal.ts"), read("app/api/admin/pilot-participant-rehearsal/evidence/route.ts"), read("lib/ui-navigation-admin.ts"), read("lib/capability-registry.ts"), read("docs/adr/ADR-032-pilot-participant-journey-rehearsal.md"), read("app/components/AccessibilitySync.tsx"),
   ]);
   assert.match(service, /aggregate_operational_evidence/);
   assert.match(service, /participantIdentityIncluded: false/);

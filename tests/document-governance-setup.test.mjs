@@ -31,10 +31,10 @@ test("retention plan can be drafted early but cannot be submitted before policy 
 });
 
 test("protected API and bilingual interface are integrated into operations", async () => {
-  const [route, page, css, nav, titles, registry, launch] = await Promise.all([read("app/api/admin/document-governance-setup/route.ts"), read("app/admin/document-governance-setup/page.tsx"), read("app/admin/document-governance-setup/document-governance-setup.module.css"), read("app/components/AdminNavigation.tsx"), read("app/components/AccessibilitySync.tsx"), read("lib/capability-registry.ts"), read("lib/document-launch-readiness.ts")]);
+  const [route, page, css, nav, titles, registry, launch] = await Promise.all([read("app/api/admin/document-governance-setup/route.ts"), read("app/admin/document-governance-setup/page.tsx"), read("app/admin-governance.module.css"), read("lib/ui-navigation-admin.ts"), read("app/components/AccessibilitySync.tsx"), read("lib/capability-registry.ts"), read("lib/document-launch-readiness.ts")]);
   assert.match(route, /private, no-store/); assert.match(route, /enforceWriteRateLimit/); assert.match(route, /status: 409/); assert.match(route, /reportOperationalError/);
   assert.match(page, /إعداد المسودات المفقودة/); assert.match(page, /independent approval/i); assert.match(page, /\/admin\/data-lifecycle/);
-  assert.match(css, /@media\(max-width:760px\)/); assert.match(css, /data-theme="dark"/);
+  assert.match(css, /@media \(max-width: 42rem\)/); assert.match(css, /var\(--qv-bg\)/);
   for (const source of [nav, titles, launch]) assert.match(source, /\/admin\/document-governance-setup/);
   assert.match(registry, /document_governance_setup_pack/);
 });
