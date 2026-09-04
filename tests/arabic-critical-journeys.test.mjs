@@ -40,7 +40,8 @@ test("patient booking and appointments localize delegated, date, number, and mod
   assert.match(discovery, /slotLabel\(item\.scheduledStart\)/);
   assert.match(discovery, /reyatiNumber\(service\.feeQar, lang\)/);
   assert.match(appointments, /reyatiDate, reyatiLabel/);
-  assert.match(appointments, /PatientHeader/);
+  assert.doesNotMatch(appointments, /PatientHeader/);
+  assert.match(await source("app/layout.tsx"), /<GlobalChrome\s*\/>/);
   const patientHeader = await source("app/components/PatientHeader.tsx");
   assert.match(patientHeader, /href: "\/notifications"/);
   assert.match(patientHeader, /ar: "التحديثات"/);

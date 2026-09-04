@@ -33,9 +33,7 @@ test("patient journeys use one shared responsive navigation contract", async () 
   for (const page of ["app/page.tsx", "app/providers/page.tsx", "app/appointments/page.tsx", "app/wallet/page.tsx", "app/family/page.tsx", "app/payments/page.tsx", "app/support/page.tsx", "app/notifications/page.tsx"]) {
     assert.doesNotMatch(await source(page), /PatientHeader/);
   }
-  for (const page of ["app/documents/page.tsx"]) {
-    assert.match(await source(page), /PatientHeader/);
-  }
+  assert.doesNotMatch(await source("app/documents/page.tsx"), /PatientHeader/);
   const documents = await source("app/documents/page.tsx");
   const family = await source("app/family/page.tsx");
   assert.doesNotMatch(documents, /documents-header/);
@@ -52,6 +50,15 @@ test("refined care utilities use the owned Qivaya workspace instead of legacy pa
     assert.match(code, /<PageHeading/);
     assert.match(code, /operations\.module\.css/);
     assert.doesNotMatch(code, /PatientHeader|payments-header|family-workspace|support-workspace|wallet-live-list/);
+  }
+});
+
+test("profile, preference and document workspaces share global chrome and scoped foundations", async () => {
+  for (const page of ["app/documents/page.tsx", "app/account/profile/page.tsx", "app/notification-preferences/page.tsx", "app/settings/accessibility/page.tsx"]) {
+    const code = await source(page);
+    assert.match(code, /<PageHeading/);
+    assert.match(code, /operations\.module\.css/);
+    assert.doesNotMatch(code, /PatientHeader|className=\{styles\.(?:top|hero|shell)\}/);
   }
 });
 
