@@ -575,6 +575,25 @@ test("identity, content and aggregate-governance surfaces use global chrome and 
   assert.doesNotMatch(libraryCss, /@layer legacy|#[0-9a-f]{3,8}|rgba?\(/i);
 });
 
+test("patient care coordination routes retire duplicate chrome and oversized heroes", async () => {
+  const routes = await Promise.all([
+    "app/facilities/page.tsx",
+    "app/queue/page.tsx",
+    "app/care-plan/page.tsx",
+    "app/home-care/page.tsx",
+    "app/service-status/page.tsx",
+  ].map(source));
+  for (const route of routes) {
+    assert.match(route, /<Workspace>/);
+    assert.match(route, /<PageHeading/);
+    assert.doesNotMatch(route, /qivaya-logo|className=\{(?:styles|s)\.(?:top|topbar|header|hero|shell)\}|setLang/);
+  }
+  for (const route of [routes[0], routes[1], routes[4]]) assert.match(route, /<WorkspaceState/);
+  for (const route of routes) assert.match(route, /<InlineNote/);
+  assert.match(routes[0], /<Action type="submit"/);
+  assert.match(routes[4], /حالة خدمات كيفايا/);
+});
+
 test("all ten experience areas have explicit route-scoped geometry", async () => {
   const css = await source("app/product-experience-release.css");
   for (const selector of [
