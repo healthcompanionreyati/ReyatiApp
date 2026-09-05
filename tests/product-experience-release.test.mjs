@@ -548,6 +548,33 @@ test("provider analytics and dynamic progress use one accessible global contract
   assert.doesNotMatch(analyticsCss, /#[0-9a-f]{3,8}|rgba?\(/i);
 });
 
+test("identity, content and aggregate-governance surfaces use global chrome and tokens", async () => {
+  const [identity, library, libraryCss, ...governanceRoutes] = await Promise.all([
+    source("app/account/identity/[[...user-profile]]/page.tsx"),
+    source("app/health-library/page.tsx"),
+    source("app/health-library/health-library.module.css"),
+    ...[
+      "app/admin/accessibility-settings/page.tsx",
+      "app/admin/account-security/page.tsx",
+      "app/admin/notification-preferences/page.tsx",
+      "app/admin/health-content/page.tsx",
+    ].map(source),
+  ]);
+  for (const route of [identity, library, ...governanceRoutes]) {
+    assert.match(route, /<Workspace/);
+    assert.match(route, /<PageHeading/);
+    assert.match(route, /<InlineNote/);
+    assert.doesNotMatch(route, /qivaya-logo|className=\{styles\.(?:top|hero|shell)\}|setLang/);
+  }
+  assert.match(identity, /colorPrimary: "var\(--qv-primary\)"/);
+  assert.doesNotMatch(identity, /#[0-9a-f]{3,8}|rgba?\(/i);
+  assert.match(library, /مكتبة كيفايا الصحية/);
+  assert.match(library, /<WorkspaceState/);
+  assert.match(libraryCss, /grid-template-columns: repeat\(2, minmax\(0, 1fr\)\) auto/);
+  assert.match(libraryCss, /@media \(max-width: 48rem\)/);
+  assert.doesNotMatch(libraryCss, /@layer legacy|#[0-9a-f]{3,8}|rgba?\(/i);
+});
+
 test("all ten experience areas have explicit route-scoped geometry", async () => {
   const css = await source("app/product-experience-release.css");
   for (const selector of [
