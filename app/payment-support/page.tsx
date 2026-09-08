@@ -1,6 +1,7 @@
 "use client";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import styles from "@/app/payment-operations.module.css";
+import { InlineNote, PageHeading, Workspace, WorkspaceState } from "@/app/ui/Workspace";
 
 type Ledger={id:string;appointmentId:string;amountQar:number;currency:string;status:string;refundAmountQar:number|null;statusUpdatedAt:string};
 type FinanceCase={id:string;ledgerEntryId:string;requestType:string;reasonCode:string;requestedAmountQar:number|null;status:string;patientStatusNote:string;version:number;createdAt:string;updatedAt:string};
@@ -12,9 +13,10 @@ export default function PaymentSupportPage(){
   const load=useCallback(()=>api().then((next:Data)=>{setData(next);const requested=new URLSearchParams(location.search).get("ledgerEntryId");if(requested&&next.ledger.some(item=>item.id===requested))setSelectedLedger(requested)}),[]);useEffect(()=>{queueMicrotask(()=>void load().catch(e=>setError(e.message)))},[load]);
   async function submit(event:FormEvent<HTMLFormElement>){event.preventDefault();const form=event.currentTarget;const values=new FormData(form);setBusy(true);setError("");try{await api({method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"create_case",ledgerEntryId:values.get("ledger"),requestType:values.get("type"),reasonCode:values.get("reason"),requestedAmountQar:values.get("amount"),patientSummary:values.get("summary")})});setNotice("Your request was submitted for controlled review. / تم إرسال طلبك للمراجعة.");form.reset();setSelectedLedger("");await load()}catch(e){setError(e instanceof Error?e.message:"Unable to submit request")}finally{setBusy(false)}}
   async function cancel(item:FinanceCase){setBusy(true);setError("");try{await api({method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"cancel_case",caseId:item.id,version:item.version})});await load()}catch(e){setError(e instanceof Error?e.message:"Unable to cancel case")}finally{setBusy(false)}}
-  return <main className={`${styles.shell} payment-support-experience`}>
-    <header className={styles.top}><a href="/"><img src="/brand/qivaya-logo-primary.png" alt="Qivaya"/></a><nav><a href="/payments">Payment history</a><span aria-hidden="true">•</span><b>العربية · English</b></nav></header>
-    <section className={styles.hero}><small>PAYMENT SUPPORT · دعم المدفوعات</small><h1>Clear answers for every payment concern.</h1><h2 dir="rtl">إجابات واضحة لكل استفسار مالي.</h2><p>Link a request to your own Qivaya ledger entry and follow every review step. Qivaya records decisions and evidence here—it does not move money or store card details.</p></section>
+  return <main className={`${styles.shell} payment-support-experience`} id="main-content"><Workspace>
+    <PageHeading eyebrow="Payment support · دعم المدفوعات" title="Clear answers for every payment concern." description="Link a request to your own Qivaya ledger entry and follow every review step. Qivaya records decisions and evidence here—it does not move money or store card details." />
+    <InlineNote><div><b>Controlled financial review · مراجعة مالية خاضعة للرقابة</b><p>No automatic refunds, gateway calls, settlements, payouts, or card storage.</p></div></InlineNote>
+    {!data && !error && <WorkspaceState tone="loading" title="Opening payment support" />}
     <section className={styles.body}>{error&&<p className={styles.error}>{error}</p>}{notice&&<p className={styles.notice}>{notice}</p>}<div className={styles.layout}>
       <article className={styles.panel}><span className={styles.eyebrow}>NEW REQUEST · طلب جديد</span><h2>Ask finance to review an entry</h2><p className={styles.boundary}>No automatic refunds, gateway calls, settlements, payouts, or card storage. / لا توجد مبالغ مستردة تلقائية أو تخزين لبيانات البطاقة.</p><form className={styles.form} onSubmit={submit}>
         <label>Ledger entry · قيد الدفع<select name="ledger" required value={selectedLedger} onChange={event=>setSelectedLedger(event.target.value)}><option value="">Choose your entry</option>{data?.ledger.map(item=><option value={item.id} key={item.id}>{item.amountQar} {item.currency} · {item.status.replaceAll("_"," ")} · {new Date(item.statusUpdatedAt).toLocaleDateString()}</option>)}</select></label>
@@ -26,5 +28,5 @@ export default function PaymentSupportPage(){
       </form></article>
       <section className={styles.list}><div className={styles.sectionTitle}><div><span className={styles.eyebrow}>TRANSPARENT STATUS</span><h2>Your finance cases · طلباتك المالية</h2></div><span>{data?.cases.length??0} cases</span></div>{data?.cases.map(item=><article className={styles.card} key={item.id}><header><div><small>{item.requestType.replaceAll("_"," ")} · {item.reasonCode.replaceAll("_"," ")}</small><h3>{item.requestedAmountQar?`${item.requestedAmountQar} QAR requested`:"Payment entry review"}</h3></div><em className={styles.status}>{item.status.replaceAll("_"," ")}</em></header><p className={styles.statusNote}>{item.patientStatusNote}</p><footer><span>Updated {new Date(item.updatedAt).toLocaleString()}</span>{["submitted","triaged"].includes(item.status)&&<button className={styles.danger} disabled={busy} onClick={()=>void cancel(item)}>Cancel · إلغاء</button>}</footer></article>)}{data&&!data.cases.length&&<div className={styles.empty}>No payment support cases yet. / لا توجد طلبات دعم مالي بعد.</div>}</section>
     </div></section>
-  </main>;
+  </Workspace></main>;
 }
