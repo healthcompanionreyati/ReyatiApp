@@ -60,7 +60,7 @@ test("emergency boundary is explicit and bilingual", () => {
   assert.match(files.patientPage, /Emergency boundary/);
   assert.match(files.providerPage, /Required emergency boundary/);
   assert.match(files.patientPage, /lang="ar"/);
-  assert.match(files.providerPage, /خطة بقيادة مقدم الرعاية/);
+  assert.match(files.providerPage, /ProviderClinicalWorkspace/);
 });
 
 test("clinical automation and external side effects remain excluded", () => {

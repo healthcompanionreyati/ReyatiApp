@@ -395,3 +395,42 @@ test("provider workforce governance uses one global Qivaya workspace shell", () 
   assert.match(shared, /data-ui-provider-governance/);
   assert.match(shared, /href="\/provider"/);
 });
+
+test("provider clinical journeys use one global Qivaya workspace shell", () => {
+  const routes = [
+    "diagnostic-imaging",
+    "laboratory",
+    "pharmacy",
+    "insurance",
+    "care-plans",
+    "encounter-continuity",
+    "virtual-care",
+  ];
+
+  for (const route of routes) {
+    const file = `app/provider/${route}/page.tsx`;
+    const source = read(file);
+    assert.match(
+      source,
+      /<ProviderClinicalWorkspace/,
+      `${file}: shared provider clinical shell missing`,
+    );
+    assert.match(
+      source,
+      new RegExp(`/api/provider/${route}`),
+      `${file}: endpoint changed`,
+    );
+    assert.doesNotMatch(
+      source,
+      /qivaya-logo|<nav\b|setLang/,
+      `${file}: duplicate route chrome remains`,
+    );
+  }
+
+  const shared = read("app/components/ProviderClinicalWorkspace.tsx");
+  assert.match(shared, /<Workspace>/);
+  assert.match(shared, /<PageHeading/);
+  assert.match(shared, /<InlineNote/);
+  assert.match(shared, /data-ui-provider-clinical/);
+  assert.match(shared, /href="\/provider"/);
+});

@@ -102,6 +102,16 @@ export default function PartnerPortal() {
       {data && <div className={styles.stack}>
         <InlineNote>{ar ? "لا تعرض Qivaya بيانات الموظفين أو الصحة أو التمويل ما لم تكن مصادرها وصلاحياتها متصلة فعلياً." : "Qivaya does not expose employee, health, or financial data unless authoritative sources and permissions are connected."}</InlineNote>
 
+        <Surface>
+          <SectionHeading title={ar ? "مساحات تشغيل الشركاء" : "Partner operating workspaces"} description={ar ? "انتقل مباشرة إلى مساحة التشغيل المخولة لمؤسستك." : "Open the operational workspace authorized for your organization."} />
+          <div className={styles.sourceGrid}>
+            <ActionLink href="/partner/pharmacy">{ar ? "عمليات الصيدلية" : "Pharmacy operations"}</ActionLink>
+            <ActionLink href="/partner/laboratory">{ar ? "عمليات المختبر" : "Laboratory operations"}</ActionLink>
+            <ActionLink href="/partner/sample-collection">{ar ? "جمع العينات" : "Sample collection"}</ActionLink>
+            <ActionLink href="/partner/home-care">{ar ? "عمليات الرعاية المنزلية" : "Home-care operations"}</ActionLink>
+          </div>
+        </Surface>
+
         <section className={styles.metrics} aria-label={ar ? "ملخص الجاهزية" : "Readiness summary"}>
           <article><span>{ar ? "المصادر المتصلة" : "Connected sources"}</span><strong>{connected} / {data.sources.length}</strong><small>{ar ? "مصادر موثوقة" : "authoritative sources"}</small></article>
           <article><span>{ar ? "مساحة التشغيل" : "Operating workspace"}</span><strong>{data.workspaceEnabled ? (ar ? "مفعّلة" : "Enabled") : (ar ? "غير مفعّلة" : "Inactive")}</strong><small>{ar ? "صلاحية من الخادم" : "server authorized"}</small></article>
