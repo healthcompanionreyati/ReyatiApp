@@ -12,6 +12,32 @@
   margin-block-start: 0;
 }
 
+/* Transitional content roots keep their domain-specific controls while the
+   shared shell owns page width, spacing, direction, and responsive behavior. */
+.body > :global(.provider-workspace),
+.body > :global(.provider-content),
+.body > :global(.patient-provider-workspace),
+.body > :global(.services-workspace),
+.body > :global(.settings-workspace),
+.body > :global(.message-provider-workspace),
+.body > :global(.referral-provider-workspace),
+.body > :global(.wait-work) {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.body :global(.provider-grid),
+.body :global(.message-provider-layout),
+.body :global(.service-table),
+.body :global(.team-table),
+.body :global(.patient-directory) {
+  min-width: 0;
+}
+
 @container qv-workspace (max-width: 42rem) {
   .body {
     min-width: 0;

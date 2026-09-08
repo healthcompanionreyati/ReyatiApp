@@ -2,6 +2,7 @@
 
 import ModalLayer from "@/app/ui/ModalLayer";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
+import ProviderClinicalWorkspace from "@/app/components/ProviderClinicalWorkspace";
 
 import { FormEvent, useEffect, useState } from "react";
 
@@ -23,7 +24,7 @@ const roleLabels: Record<string, string> = {
 };
 
 export default function ProviderSettings() {
-  const [lang, setLang] = useReyatiLocale();
+  const [lang] = useReyatiLocale();
   const [data, setData] = useState<AccessData | null>(null);
   const [organizationId, setOrganizationId] = useState("");
   const [selected, setSelected] = useState<Member | null>(null);
@@ -78,10 +79,18 @@ export default function ProviderSettings() {
   const activeMembers = data?.members.filter((member) => member.status === "active").length ?? 0;
   const pendingInvites = data?.invitations.filter((item) => item.status === "pending").length ?? 0;
 
-  return <main className={`settings-shell ${ar ? "arabic" : ""}`} dir={ar ? "rtl" : "ltr"}>
-    <aside className="settings-sidebar"><a href="/" className="provider-logo"><img src="/brand/qivaya-logo-reversed.png" alt="Qivaya" /><span>{ar ? "بوابة مقدم الرعاية" : "Provider console"}</span></a><div className="settings-facility"><span>OR</span><div><b>{data?.organization?.name ?? (ar ? "إدارة المنشأة" : "Organization access")}</b><small>{currentManager ? roleLabels[currentManager.role] : (ar ? "صلاحية مطلوبة" : "Permission required")}</small></div></div><nav><a href="/provider"><span>◫</span>{ar ? "اليوم" : "Today"}</a><a href="/provider/services"><span>◇</span>{ar ? "الخدمات" : "Services"}</a><a className="active" href="/provider/settings"><span>⚙</span>{ar ? "الإعدادات" : "Settings"}</a></nav><div className="settings-side-bottom"><a href="/journeys">◇ {ar ? "جميع المسارات" : "All journeys"}</a><p>{ar ? "إدارة وصول حقيقية ومسجلة" : "Live, audited access control"}</p></div></aside>
-    <section className="settings-main"><header className="settings-top"><div><span>⌖</span><div><b>{data?.organization?.name ?? "Qivaya organization controls"}</b><small>{ar ? "أقل صلاحية افتراضياً" : "Least privilege by default"}</small></div></div><div><button onClick={() => setLang(ar ? "en" : "ar")}>{ar ? "English" : "العربية"}</button><a href="/notifications" aria-label="Notifications">●</a><span>OR</span></div></header><div className="settings-workspace">
-      <div className="settings-heading"><div><p>{ar ? "إدارة المنشأة" : "ORGANIZATION CONTROL"}</p><h1>{ar ? "الفريق والصلاحيات" : "Team & permissions"}</h1><span>{ar ? "ادعُ الأعضاء وعيّن أقل دور مطلوب وراجع الوصول النشط." : "Invite members, assign the minimum required role, and review active access."}</span></div>{data?.organization && <button onClick={() => { setInvite(true); setInviteLink(""); }}>＋ {ar ? "دعوة عضو" : "Invite member"}</button>}</div>
+  return <ProviderClinicalWorkspace
+    arabic={ar}
+    eyebrow={ar ? "إدارة المنشأة" : "ORGANIZATION CONTROL"}
+    title={ar ? "الفريق والصلاحيات" : "Team & permissions"}
+    description={ar ? "ادعُ الأعضاء وعيّن أقل دور مطلوب وراجع الوصول النشط." : "Invite members, assign the minimum required role, and review active access."}
+    boundaryTitle={ar ? "أقل صلاحية افتراضياً" : "Least privilege by default"}
+    boundaryDescription={ar ? "الدعوات مرتبطة بالبريد وتنتهي، وكل تغيير في الوصول مسجل." : "Invitations are email-bound and expire; every access change is audited."}
+    companionHref="/provider/services"
+    companionLabel={ar ? "الخدمات" : "Services"}
+  >
+    <div className="settings-workspace">
+      {data?.organization && <button onClick={() => { setInvite(true); setInviteLink(""); }}>＋ {ar ? "دعوة عضو" : "Invite member"}</button>}
       {error && <div className="settings-live-message error"><span>!</span><p><b>{ar ? "تعذر إكمال الإجراء" : "Action could not be completed"}</b>{error}</p></div>}
       {loading && <div className="settings-live-state"><span>◇</span><h2>{ar ? "جارٍ تحميل صلاحيات المنشأة…" : "Loading organization access…"}</h2></div>}
       {!loading && data && data.managedOrganizations.length === 0 && !data.organization && <div className="settings-live-state restricted"><span>♙</span><h2>{ar ? "صلاحية مسؤول منشأة مطلوبة" : "Organization administrator access is required"}</h2><p>{ar ? "يجب أن يكون الحساب مالكاً أو مسؤولاً نشطاً لإدارة أعضاء الفريق." : "Only an active organization owner or administrator can manage team access."}</p><a href="/support">{ar ? "طلب المساعدة" : "Contact support"} →</a></div>}
@@ -92,11 +101,11 @@ export default function ProviderSettings() {
         <section className="team-card"><div className="team-tools"><div><h2>{ar ? "أعضاء الفريق" : "Team members"}</h2><p>{ar ? "تغييرات الوصول تسجل فوراً في سجل التدقيق." : "Access changes are applied immediately and written to the audit trail."}</p></div></div><div className="team-table"><div className="team-head"><span>{ar ? "العضو" : "Member"}</span><span>{ar ? "الدور" : "Role"}</span><span>{ar ? "الحالة" : "Status"}</span><span>{ar ? "آخر تحديث" : "Updated"}</span><span /><span /></div>{data.members.map((member) => <button key={member.userId} onClick={() => member.role !== "organization_owner" && setSelected(member)}><div><span>{member.name.split(" ").map((word) => word[0]).join("").slice(0, 2)}</span><p><b>{member.name}</b><small>{member.email}</small></p></div><strong>{roleLabels[member.role] ?? member.role}</strong><i className={member.status}>{member.status}</i><span>{new Date(member.updatedAt).toLocaleDateString()}</span><em>{member.role === "organization_owner" ? "Protected" : "›"}</em></button>)}</div></section>
         {data.invitations.length > 0 && <section className="team-card invitation-card"><div className="team-tools"><div><h2>{ar ? "الدعوات" : "Invitations"}</h2><p>{ar ? "يمكن إلغاء الدعوات المعلقة قبل قبولها." : "Pending invitations can be revoked before acceptance."}</p></div></div>{data.invitations.map((item) => <article key={item.id}><div><b>{item.email}</b><small>{roleLabels[item.role]} · {ar ? "تنتهي" : "expires"} {new Date(item.expiresAt).toLocaleDateString()}</small></div><i className={item.status}>{item.status}</i>{item.status === "pending" && <button disabled={saving} onClick={() => revokeInvitation(item.id)}>{ar ? "إلغاء" : "Revoke"}</button>}</article>)}</section>}
       </>}
-    </div></section>
+    </div>
 
     {invite && <ModalLayer className="settings-drawer-layer" onMouseDown={(event) => event.target === event.currentTarget && setInvite(false)}><aside className="settings-drawer"><button className="settings-close" onClick={() => setInvite(false)}>×</button><p>{ar ? "دعوة آمنة" : "SECURE INVITATION"}</p><h2>{ar ? "دعوة عضو للفريق" : "Invite a team member"}</h2>{inviteLink ? <div className="invite-created"><span>✓</span><h3>{ar ? "تم إنشاء الرابط" : "Invitation link created"}</h3><p>{ar ? "شارك الرابط فقط مع صاحب البريد المدعو. يظهر الرابط مرة واحدة هنا." : "Share this link only with the invited email owner. It is shown here once."}</p><input readOnly value={inviteLink} onFocus={(event) => event.currentTarget.select()} /><button onClick={() => navigator.clipboard.writeText(inviteLink)}>{ar ? "نسخ الرابط" : "Copy link"}</button></div> : <form onSubmit={submitInvite}><label>{ar ? "البريد الإلكتروني" : "Email address"}<input name="email" type="email" required maxLength={254} /></label><label>{ar ? "الدور" : "Role"}<select name="role" defaultValue="practitioner"><option value="practitioner">Practitioner</option><option value="scheduler">Scheduler</option><option value="finance">Finance</option><option value="auditor">Auditor</option>{currentManager?.role === "organization_owner" && <option value="organization_admin">Administrator</option>}</select></label><div className="access-note"><span>♙</span><p><b>{ar ? "لا وصول افتراضي إلى السجلات" : "No default clinical-record access"}</b>{ar ? "يتطلب الوصول السريري موافقة فعالة وغرض رعاية صالحاً." : "Clinical-record access still requires active consent and a valid care purpose."}</p></div><div className="drawer-actions"><button type="button" onClick={() => setInvite(false)}>{ar ? "إلغاء" : "Cancel"}</button><button type="submit" disabled={saving}>{saving ? (ar ? "جارٍ الإنشاء…" : "Creating…") : (ar ? "إنشاء الدعوة" : "Create invitation")}</button></div></form>}</aside></ModalLayer>}
 
     {selected && <ModalLayer className="settings-drawer-layer" onMouseDown={(event) => event.target === event.currentTarget && setSelected(null)}><aside className="settings-drawer"><button className="settings-close" onClick={() => setSelected(null)}>×</button><p>{ar ? "إدارة الوصول" : "MANAGE ACCESS"}</p><h2>{selected.name}</h2><span>{selected.email}</span><div className="member-banner"><i>{selected.name.split(" ").map((word) => word[0]).join("").slice(0, 2)}</i><p><b>{roleLabels[selected.role]}</b><small>{selected.status}</small></p></div><label>{ar ? "الدور" : "Role"}<select value={selected.role} onChange={(event) => setSelected({ ...selected, role: event.target.value })}><option value="practitioner">Practitioner</option><option value="scheduler">Scheduler</option><option value="finance">Finance</option><option value="auditor">Auditor</option>{currentManager?.role === "organization_owner" && <option value="organization_admin">Administrator</option>}</select></label><div className="drawer-actions"><button onClick={() => setSelected(null)}>{ar ? "إلغاء" : "Cancel"}</button><button disabled={saving} onClick={() => updateMember("update_role", selected.role)}>{ar ? "حفظ الدور" : "Save role"}</button></div><button className="suspend" disabled={saving} onClick={() => updateMember(selected.status === "active" ? "suspend_member" : "activate_member")}>{selected.status === "active" ? (ar ? "تعليق الوصول" : "Suspend access") : (ar ? "إعادة تفعيل الوصول" : "Reactivate access")}</button></aside></ModalLayer>}
     {notice && <div className="settings-toast"><span>✓</span>{notice}</div>}
-  </main>;
+  </ProviderClinicalWorkspace>;
 }

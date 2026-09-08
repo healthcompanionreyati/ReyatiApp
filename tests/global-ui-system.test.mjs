@@ -397,17 +397,27 @@ test("provider workforce governance uses one global Qivaya workspace shell", () 
 });
 
 test("provider clinical journeys use one global Qivaya workspace shell", () => {
-  const routes = [
-    "diagnostic-imaging",
-    "laboratory",
-    "pharmacy",
-    "insurance",
-    "care-plans",
-    "encounter-continuity",
-    "virtual-care",
-  ];
+  const routes = {
+    "diagnostic-imaging": "diagnostic-imaging",
+    laboratory: "laboratory",
+    pharmacy: "pharmacy",
+    insurance: "insurance",
+    "care-plans": "care-plans",
+    "encounter-continuity": "encounter-continuity",
+    "virtual-care": "virtual-care",
+    documents: "documents",
+    "facility-profile": "facility-profile",
+    messages: "messages",
+    patients: "patients",
+    "prescription-review": "prescription-review",
+    referrals: "referrals",
+    "report-review": "report-review",
+    services: "setup",
+    settings: "organizations/members",
+    waitlist: "waitlist",
+  };
 
-  for (const route of routes) {
+  for (const [route, endpoint] of Object.entries(routes)) {
     const file = `app/provider/${route}/page.tsx`;
     const source = read(file);
     assert.match(
@@ -417,7 +427,7 @@ test("provider clinical journeys use one global Qivaya workspace shell", () => {
     );
     assert.match(
       source,
-      new RegExp(`/api/provider/${route}`),
+      new RegExp(endpoint === "organizations/members" ? `/api/${endpoint}` : `/api/provider/${endpoint}`),
       `${file}: endpoint changed`,
     );
     assert.doesNotMatch(

@@ -2,6 +2,7 @@
 
 import ModalLayer from "@/app/ui/ModalLayer";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
+import ProviderClinicalWorkspace from "@/app/components/ProviderClinicalWorkspace";
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
 
@@ -44,7 +45,7 @@ async function api(path: string, init?: RequestInit) {
 }
 
 export default function ProviderServices() {
-  const [lang, setLang] = useReyatiLocale();
+  const [lang] = useReyatiLocale();
   const [setup, setSetup] = useState<Setup | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -150,18 +151,18 @@ export default function ProviderServices() {
     finally { setSaving(false); }
   }
 
-  return <main className={`services-shell ${ar ? "arabic" : ""}`} dir={ar ? "rtl" : "ltr"}>
-    <aside className="services-sidebar">
-      <a href="/" className="provider-logo"><img src="/brand/qivaya-logo-reversed.png" alt="Qivaya" /><span>{ar ? "بوابة مقدم الرعاية" : "Provider console"}</span></a>
-      <div className="services-facility"><span>R</span><div><b>{setup?.memberships[0]?.organizationName ?? (ar ? "حساب مقدم الرعاية" : "Provider account")}</b><small>{setup?.memberships[0]?.role.replaceAll("_", " ") ?? (ar ? "صلاحيات مطلوبة" : "Access pending")}</small></div></div>
-      <nav><a href="/provider"><span>◫</span>{ar ? "اليوم" : "Today"}</a><a href="/provider/patients"><span>♙</span>{ar ? "المرضى" : "Patients"}</a><a className="active" href="/provider/services"><span>◇</span>{ar ? "الخدمات" : "Services"}<i>{setup?.services.length ?? 0}</i></a><a href="/provider/settings"><span>⚙</span>{ar ? "الإعدادات" : "Settings"}</a></nav>
-      <div className="services-side-bottom"><a href="/journeys">◇ {ar ? "جميع المسارات" : "All journeys"}</a><a href="/provider">← {ar ? "لوحة مقدم الرعاية" : "Provider dashboard"}</a><p>{ar ? "صلاحيات حقيقية · سجل تدقيق نشط" : "Live permissions · audited changes"}</p></div>
-    </aside>
-
-    <section className="services-main">
-      <header className="services-top"><div><span>⌖</span><div><b>{setup?.memberships[0]?.organizationName ?? "Qivaya provider network"}</b><small>{ar ? "إدارة خدمات موثقة" : "Verified service management"}</small></div></div><div><button onClick={() => setLang(ar ? "en" : "ar")}>{ar ? "English" : "العربية"}</button><a href="/notifications" aria-label="Notifications">●</a><span>PR</span></div></header>
+  return <ProviderClinicalWorkspace
+    arabic={ar}
+    eyebrow={ar ? "الإعداد والنشر" : "ONBOARDING & PUBLISHING"}
+    title={ar ? "الخدمات والتوفر" : "Services & availability"}
+    description={ar ? "انشر فقط المعلومات والأسعار والمواعيد التي تم التحقق منها." : "Publish only verified profile facts, complete prices, and real bookable hours."}
+    boundaryTitle={ar ? "النشر خاضع للتحقق" : "Verification-gated publishing"}
+    boundaryDescription={ar ? "لا تصبح الخدمة قابلة للحجز حتى يكتمل الملف والسعر والتوفر وتتحقق الصلاحيات." : "A service becomes bookable only after profile, price, availability, and authorization checks pass."}
+    companionHref="/provider/settings"
+    companionLabel={ar ? "إعدادات الفريق" : "Team settings"}
+  >
       <div className="services-workspace">
-        <div className="services-heading"><div><p>{ar ? "الإعداد والنشر" : "ONBOARDING & PUBLISHING"}</p><h1>{ar ? "الخدمات والتوفر" : "Services & availability"}</h1><span>{ar ? "انشر فقط المعلومات والأسعار والمواعيد التي تم التحقق منها." : "Publish only verified profile facts, complete prices, and real bookable hours."}</span></div>{setup?.profile?.verificationStatus === "verified" && <button onClick={() => editService()}>＋ {ar ? "إضافة خدمة" : "Add service"}</button>}</div>
+        {setup?.profile?.verificationStatus === "verified" && <button onClick={() => editService()}>＋ {ar ? "إضافة خدمة" : "Add service"}</button>}
 
         {error && <div className="provider-setup-message error" role="alert"><span>!</span><p><b>{ar ? "تعذر إكمال الإجراء" : "Action could not be completed"}</b>{error}</p></div>}
         {loading && <div className="provider-setup-state"><span>◇</span><h2>{ar ? "جارٍ تحميل إعدادات مقدم الرعاية…" : "Loading provider setup…"}</h2></div>}
@@ -187,7 +188,6 @@ export default function ProviderServices() {
           })}</div></section>}
         </>}
       </div>
-    </section>
 
     {serviceDraft && <ModalLayer className="service-drawer-layer" onMouseDown={(event) => event.target === event.currentTarget && setServiceDraft(null)}><aside className="service-drawer"><button className="drawer-close" onClick={() => setServiceDraft(null)}>×</button><p>{serviceDraft.id ? (ar ? "تعديل الخدمة" : "EDIT SERVICE") : (ar ? "خدمة جديدة" : "NEW SERVICE")}</p><h2>{ar ? "تفاصيل الخدمة" : "Service details"}</h2><div className="service-form-grid"><label>{ar ? "طريقة التقديم" : "Visit mode"}<select value={serviceDraft.mode} onChange={(event) => setServiceDraft({ ...serviceDraft, mode: event.target.value as ServiceDraft["mode"] })}><option value="in_person">In-person</option><option value="video">Video</option></select></label>{serviceDraft.mode === "in_person" && <label>{ar ? "الموقع" : "Location"}<select value={serviceDraft.facilityId} onChange={(event) => setServiceDraft({ ...serviceDraft, facilityId: event.target.value })} required><option value="">Choose facility</option>{setup?.facilities.map((facility) => <option key={facility.id} value={facility.id}>{facility.name}</option>)}</select></label>}<label>{ar ? "المدة" : "Duration"}<select value={serviceDraft.slotDurationMinutes} onChange={(event) => setServiceDraft({ ...serviceDraft, slotDurationMinutes: Number(event.target.value) })}>{[15, 30, 45, 60, 90].map((duration) => <option key={duration} value={duration}>{duration} min</option>)}</select></label><label>{ar ? "السعر الكامل" : "Complete price"}<div className="price-input"><span>QAR</span><input type="number" min="0" max="100000" value={serviceDraft.feeQar} onChange={(event) => setServiceDraft({ ...serviceDraft, feeQar: Number(event.target.value) })} /></div></label></div><label className="provider-checkbox"><input type="checkbox" checked={serviceDraft.acceptingNewPatients} onChange={(event) => setServiceDraft({ ...serviceDraft, acceptingNewPatients: event.target.checked })} />{ar ? "قبول مرضى جدد" : "Accepting new patients"}</label><div className="price-truth"><span>Q</span><p><b>{ar ? "السعر المعروض كامل" : "Published price must be complete"}</b>{ar ? "أدخل جميع الرسوم الإلزامية المعروفة قبل الحجز." : "Include all known mandatory charges before booking."}</p></div><div className="service-drawer-actions"><button onClick={() => setServiceDraft(null)}>{ar ? "إلغاء" : "Cancel"}</button><button disabled={saving || (serviceDraft.mode === "in_person" && !serviceDraft.facilityId)} onClick={saveService}>{saving ? (ar ? "جارٍ الحفظ…" : "Saving…") : (ar ? "حفظ الخدمة" : "Save service")}</button></div></aside></ModalLayer>}
 
@@ -200,5 +200,5 @@ export default function ProviderServices() {
     </fieldset>)}</div><button className="add-availability" disabled={availability.length >= 21} onClick={() => setAvailability([...availability, { weekday: 1, startMinute: 540, endMinute: 1020 }])}>＋ {ar ? "إضافة نافذة" : "Add window"}</button><div className="service-drawer-actions"><button onClick={() => setAvailabilityServiceId("")}>{ar ? "إلغاء" : "Cancel"}</button><button disabled={saving || !availability.length} onClick={saveAvailability}>{saving ? (ar ? "جارٍ الحفظ…" : "Saving…") : (ar ? "حفظ التوفر" : "Save availability")}</button></div></aside></ModalLayer>}
 
     {notice && <div className="service-toast"><span>✓</span>{notice}<button onClick={() => setNotice("")}>×</button></div>}
-  </main>;
+  </ProviderClinicalWorkspace>;
 }
