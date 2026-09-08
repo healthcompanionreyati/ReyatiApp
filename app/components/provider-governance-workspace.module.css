@@ -1,0 +1,19 @@
+.root {
+  min-width: 0;
+  color: var(--qv-text);
+}
+
+.body {
+  min-width: 0;
+}
+
+.body > * {
+  width: 100%;
+  margin-block-start: 0;
+}
+
+@container qv-workspace (max-width: 42rem) {
+  .body {
+    min-width: 0;
+  }
+}
