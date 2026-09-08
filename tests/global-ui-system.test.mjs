@@ -397,6 +397,7 @@ test("provider workforce governance uses one global Qivaya workspace shell", () 
 });
 
 test("provider clinical journeys use one global Qivaya workspace shell", () => {
+  const providerWorkspaceStyles = read("app/components/provider-governance-workspace.module.css");
   const routes = {
     "diagnostic-imaging": "diagnostic-imaging",
     laboratory: "laboratory",
@@ -443,4 +444,7 @@ test("provider clinical journeys use one global Qivaya workspace shell", () => {
   assert.match(shared, /<InlineNote/);
   assert.match(shared, /data-ui-provider-clinical/);
   assert.match(shared, /href="\/provider"/);
+  assert.match(providerWorkspaceStyles, /\[data-qv-heading\] > div:last-child/);
+  assert.match(providerWorkspaceStyles, /position:\s*static/);
+  assert.match(providerWorkspaceStyles, /grid-template-columns:\s*minmax\(0, 1fr\)/);
 });

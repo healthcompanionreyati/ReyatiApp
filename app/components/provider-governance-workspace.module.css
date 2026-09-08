@@ -38,7 +38,23 @@
   min-width: 0;
 }
 
-@container qv-workspace (max-width: 42rem) {
+@container qv-workspace (max-width: 48rem) {
+  .root :global([data-qv-heading]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    min-height: 0;
+    height: auto;
+    overflow: visible;
+  }
+
+  .root :global([data-qv-heading] > div:last-child) {
+    position: static;
+    inset: auto;
+    width: 100%;
+    transform: none;
+  }
+
   .body {
     min-width: 0;
   }

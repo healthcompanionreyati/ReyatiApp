@@ -15,7 +15,7 @@ Ten provider routes now use the shared Qivaya provider-clinical workspace:
 - Services
 - Provider settings
 
-The shared workspace owns page width, hierarchy, global navigation, locale, theme, companion actions and safety notes. Duplicate local brand headers, navigation rails, language controls, oversized route headings and the second document-access banner were removed. A scoped responsive bridge resets only the transitional content roots inside this workspace so long identifiers, tables and multi-column tools can use their actual container width.
+The shared workspace owns page width, hierarchy, global navigation, locale, theme, companion actions and safety notes. Duplicate local brand headers, navigation rails, language controls, oversized route headings and the second document-access banner were removed. A scoped responsive bridge resets only the transitional content roots inside this workspace so long identifiers, tables and multi-column tools can use their actual container width. Its narrow-container heading contract keeps companion actions in normal flow above the safety note instead of allowing the two regions to touch or overlap.
 
 ## Preserved behavior
 
