@@ -620,6 +620,28 @@ test("patient care coordination routes retire duplicate chrome and oversized her
   assert.match(routes[4], /حالة خدمات كيفايا/);
 });
 
+test("patient trust and convenience routes use the shared workspace contract", async () => {
+  const routes = await Promise.all([
+    "app/benefits/page.tsx",
+    "app/complaints/page.tsx",
+    "app/reviews/page.tsx",
+    "app/sample-collection/page.tsx",
+    "app/saved-care/page.tsx",
+  ].map(source));
+  for (const route of routes) {
+    assert.match(route, /<(?:App)?Workspace>/);
+    assert.match(route, /<PageHeading/);
+    assert.match(route, /<InlineNote/);
+    assert.match(route, /<WorkspaceState/);
+    assert.doesNotMatch(route, /qivaya-logo|className=\{styles\.(?:top|topbar|header|hero|shell)\}|setLang/);
+  }
+  assert.match(routes[0], /Strict health-data separation/);
+  assert.match(routes[1], /This is not an emergency channel/);
+  assert.match(routes[2], /every publication decision is made by a person/);
+  assert.match(routes[3], /Minimum necessary collection details/);
+  assert.match(routes[4], /No clinical-quality ranking/);
+});
+
 test("all ten experience areas have explicit route-scoped geometry", async () => {
   const css = await source("app/product-experience-release.css");
   for (const selector of [

@@ -90,7 +90,7 @@ export default function PartnerPortal() {
         eyebrow={ar ? "مساحة الشركاء" : "PARTNER WORKSPACE"}
         title={ar ? "جاهزية تشغيل الشركاء" : "Partner operating readiness"}
         description={ar ? "عرض واضح للمصادر والصلاحيات المطلوبة قبل تفعيل أي مساحة شريك." : "A clear view of the sources and permissions required before any partner workspace becomes active."}
-        actions={<><ActionLink href="/partner/onboarding">{ar ? "إعداد الشريك" : "Partner onboarding"}</ActionLink><ActionLink href="/support" variant="primary">{ar ? "طلب الدعم" : "Request support"}</ActionLink></>}
+        actions={<><ActionLink href="/partner/onboarding">{ar ? "إعداد الشريك" : "Partner onboarding"}</ActionLink><ActionLink href="/partner/benefits">{ar ? "عمليات المزايا" : "Benefits operations"}</ActionLink><ActionLink href="/support" variant="primary">{ar ? "طلب الدعم" : "Request support"}</ActionLink></>}
       />
 
       {!data && !error && <WorkspaceState tone="loading" title={ar ? "جارٍ التحقق من الوصول" : "Checking partner access"} description={ar ? "نتحقق من المؤسسة والمصادر المصرح بها." : "Verifying the organization and its authorized sources."} />}

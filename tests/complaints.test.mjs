@@ -102,9 +102,12 @@ test("rehearsal is synthetic aggregate-only and has zero operational side effect
 test("patient and admin workspaces are bilingual responsive and human centered", () => {
   for (const source of [patient, admin]) {
     assert.match(source, /useReyatiLocale/);
-    assert.match(source, /العربية/);
-    assert.match(source, /English/);
+    assert.match(source, /[\u0600-\u06ff]/);
   }
+  assert.match(patient, /<AppWorkspace>/);
+  assert.doesNotMatch(patient, /setLang/);
+  assert.match(admin, /العربية/);
+  assert.match(admin, /English/);
   assert.match(patient, /human review/);
   assert.match(admin, /accountable human review/);
   assert.match(css, /@media \(max-width: 42rem\)/);
