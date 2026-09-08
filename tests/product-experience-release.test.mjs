@@ -662,6 +662,32 @@ test("patient communication and financial records retire duplicate route chrome"
   assert.match(routes[3], /The in-app Qivaya record is authoritative/);
 });
 
+test("patient decisions and lifecycle routes use one global interface hierarchy", async () => {
+  const dynamicRoutes = await Promise.all([
+    "app/experience/page.tsx",
+    "app/family/dependents/page.tsx",
+    "app/medication-reminders/page.tsx",
+    "app/navigator/page.tsx",
+    "app/referrals/page.tsx",
+    "app/waitlist/page.tsx",
+  ].map(source));
+  const directory = await source("app/journeys/page.tsx");
+  for (const route of [...dynamicRoutes, directory]) {
+    assert.match(route, /<Workspace>/);
+    assert.match(route, /<PageHeading/);
+    assert.match(route, /<InlineNote/);
+    assert.doesNotMatch(route, /setLang|qivaya-logo|<header\b|className="(?:experience|wallet|navigator|referral|wait|journey)-(?:header|hero|footer)"/);
+  }
+  for (const route of dynamicRoutes) assert.match(route, /<WorkspaceState/);
+  assert.match(dynamicRoutes[0], /Private by design/);
+  assert.match(dynamicRoutes[1], /No automatic care access/);
+  assert.match(dynamicRoutes[2], /Use only instructions from your clinician or pharmacist/);
+  assert.match(dynamicRoutes[3], /A CARE STARTING POINT — NOT A DIAGNOSIS/);
+  assert.match(dynamicRoutes[4], /Referrals are not for emergencies/);
+  assert.match(dynamicRoutes[5], /You stay in control/);
+  assert.match(directory, /mapped destinations/);
+});
+
 test("all ten experience areas have explicit route-scoped geometry", async () => {
   const css = await source("app/product-experience-release.css");
   for (const selector of [

@@ -1,6 +1,7 @@
 "use client";
 
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
+import { InlineNote, PageHeading, Workspace } from "@/app/ui/Workspace";
 
 import { useState } from "react";
 import { getCapability, type CapabilityStatus } from "@/lib/capability-registry";
@@ -58,15 +59,16 @@ const capabilityPresentation: Record<CapabilityStatus, { en: string; ar: string;
 const groups: Group[] = ["all", "patient", "provider", "partner", "operations"];
 
 export default function Journeys() {
-  const [lang, setLang] = useReyatiLocale();
+  const [lang] = useReyatiLocale();
   const [group, setGroup] = useState<Group>("all");
   const ar = lang === "ar";
   const shown = journeys.filter((journey) => group === "all" || journey.group === group || journey.group === "all");
   const groupLabel = (value: Group) => value === "all" ? (ar ? "الكل" : "All") : value === "patient" ? (ar ? "المريض" : "Patient") : value === "provider" ? (ar ? "مقدم الرعاية" : "Provider") : value === "partner" ? (ar ? "الشريك" : "Partner") : (ar ? "العمليات" : "Operations");
 
   return <main className={`journey-shell live-journey-shell ${ar ? "arabic" : ""}`} dir={ar ? "rtl" : "ltr"} id="main-content">
-    <header className="journey-header"><a href="/"><img src="/brand/qivaya-logo-reversed.png" alt="Qivaya"/></a><div><span>{ar ? "دليل مساحات ريّاتي" : "Qivaya workspace directory"}</span><button onClick={() => setLang(ar ? "en" : "ar")}>{ar ? "English" : "العربية"}</button></div></header>
-    <section className="journey-hero"><div><p>{ar ? "دليل القدرات" : "CAPABILITY DIRECTORY"}</p><h1>{ar ? "كل مساحة. حالة واضحة." : "Every workspace. An honest status."}</h1><span>{ar ? "استكشف قدرات ريّاتي المباشرة وحدود القراءة والمساحات المقيدة والميزات التي لم تُفعّل بعد." : "Explore Qivaya’s live capabilities, read-only boundaries, restricted workspaces, and features that are not active yet."}</span></div><aside><b>{journeys.length}</b><p>{ar ? "وجهة موثقة" : "mapped destinations"}</p><i><span/></i><small>{ar ? "تمت مراجعة حالة القدرات" : "Capability status reviewed"} · 100%</small></aside></section>
+    <Workspace>
+      <PageHeading eyebrow={ar ? "دليل القدرات" : "Capability directory"} title={ar ? "كل مساحة. حالة واضحة." : "Every workspace. An honest status."} description={ar ? "استكشف قدرات كيفايا المباشرة وحدود القراءة والمساحات المقيدة والميزات التي لم تُفعّل بعد." : "Explore Qivaya’s live capabilities, read-only boundaries, restricted workspaces, and features that are not active yet."} />
+      <InlineNote icon="info"><div><b>{journeys.length} {ar ? "وجهة موثقة" : "mapped destinations"}</b><p>{ar ? "تستخدم المساحات بيانات مملوكة للحساب، وتفرض الصلاحيات على الخادم." : "Workspaces use account-owned data, with authorization enforced server-side."}</p></div></InlineNote>
     <section className="journey-workspace"><div className="journey-intro"><div><h2>{ar ? "اختر مساحة عمل" : "Choose a workspace"}</h2><p>{ar ? "تستخدم المساحات بيانات مملوكة للحساب أو تعرض بوضوح أن القدرة غير متاحة. تُفرض الصلاحيات على الخادم." : "Workspaces use account-owned data or clearly state when a capability is unavailable. Authorization is enforced server-side."}</p></div><div className="journey-filters">{groups.map((item) => <button className={group === item ? "active" : ""} onClick={() => setGroup(item)} key={item}>{groupLabel(item)}</button>)}</div></div>
       <div className="journey-grid">{shown.map((journey) => {
         const capability = getCapability(capabilityByHref[journey.href]);
@@ -75,6 +77,6 @@ export default function Journeys() {
       })}</div>
       <section className="journey-foundations"><div><p>{ar ? "أسس مشتركة" : "SHARED FOUNDATIONS"}</p><h2>{ar ? "قواعد واحدة في كل مساحة" : "One set of rules across every workspace"}</h2></div>{[["♙", ar ? "الخصوصية حسب التصميم" : "Privacy by design", ar ? "الحد الأدنى من البيانات والوصول المحدد" : "Minimum data and scoped access"], ["✓", ar ? "الثقة القابلة للتحقق" : "Verifiable trust", ar ? "مصدر وحالة لكل معلومة مهمة" : "Source and status for important facts"], ["◉", ar ? "الموافقة والتحكم" : "Consent and control", ar ? "خيارات واضحة وقابلة للإلغاء" : "Clear, revocable choices"], ["◇", ar ? "المساءلة" : "Accountability", ar ? "قرارات وأحداث قابلة للتدقيق" : "Auditable decisions and events"]].map((item) => <article key={item[1]}><span>{item[0]}</span><div><b>{item[1]}</b><small>{item[2]}</small></div></article>)}</section>
     </section>
-    <footer className="journey-footer"><img src="/brand/qivaya-logo-reversed.png" alt="Qivaya"/><p>{ar ? "مساحة إنتاج خاصة · بيانات مملوكة للحساب وصلاحيات محددة" : "Private production workspace · Account-owned data and scoped authorization"}</p><a href="/auth">{ar ? "فتح الحساب الآمن" : "Open secure account"} →</a></footer>
+    </Workspace>
   </main>;
 }
