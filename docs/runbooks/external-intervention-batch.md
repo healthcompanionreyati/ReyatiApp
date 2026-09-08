@@ -1,6 +1,6 @@
 # External intervention and acceptance batch
 
-Status date: 2026-09-08
+Status date: 2026-09-09
 
 Environment boundary: isolated staging unless a later, independently approved production window explicitly says otherwise.
 
@@ -15,6 +15,8 @@ This is the single operating plan for the remaining work that code alone cannot 
 - Stop on a target mismatch, unexpected existing data, failed cleanup, uncertain credential scope or missing owner. Do not broaden access to make a check pass.
 
 ## 1. Staging R2 credential rotation — QV-STG-10
+
+Status: complete. The bounded replacement credential is active through 2026-10-08, the exact prior staging credential is retired, and READY deployments passed before and after retirement with exact probe cleanup. The canonical protected staging alias points to the post-retirement deployment. See [acceptance evidence](../evidence/staging-r2-credential-rotation-2026-09-09.md).
 
 Pinned targets:
 
@@ -119,7 +121,7 @@ External exchange requires named authoritative partners and contracts for each s
 
 ## Required activation order
 
-1. Finish QV-STG-10 credential rotation.
+1. QV-STG-10 credential rotation is complete.
 2. Complete the human/device acceptance sheet and close all critical/high defects.
 3. Name pilot owners and approve the controlled scope.
 4. Select vendors/contracts and complete one integration at a time in staging.
