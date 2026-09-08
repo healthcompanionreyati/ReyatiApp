@@ -165,3 +165,30 @@ test("role palette aliases cannot leave a fixed light card in a dark workspace",
   assert.ok(panel, "document operations panel header selector is present");
   assert.equal(panel.nodes.find(node => node.prop === "background").value, "var(--qv-surface-soft)");
 });
+
+test("queue and review role workspaces use global chrome and shared resilient surfaces", () => {
+  const files = [
+    "app/provider/reviews/page.tsx",
+    "app/admin/reviews/page.tsx",
+    "app/provider/queue/page.tsx",
+    "app/admin/queue/page.tsx",
+  ];
+  for (const file of files) {
+    const source = read(file);
+    assert.match(source, /<Workspace>/, `${file}: shared workspace missing`);
+    assert.match(source, /<PageHeading/, `${file}: shared page heading missing`);
+    assert.match(source, /<WorkspaceState/, `${file}: shared state missing`);
+    assert.doesNotMatch(source, /<aside\b|<nav\b|className=\{styles\.(?:side|topbar|header)\}/, `${file}: duplicate route chrome remains`);
+    assert.doesNotMatch(source, /setLang/, `${file}: locale control must stay in global chrome`);
+  }
+
+  const providerReviews = read(files[0]);
+  const adminReviews = read(files[1]);
+  const providerQueue = read(files[2]);
+  const adminQueue = read(files[3]);
+  assert.match(providerReviews, /action:\s*"appeal"/);
+  assert.match(adminReviews, /action:\s*"run_rehearsal"/);
+  for (const action of ["update_status", "refresh_estimate", "configure_location"]) assert.match(providerQueue, new RegExp(`"${action}"`));
+  for (const label of ["Queue status", "Position", "Delay minutes"]) assert.match(providerQueue, new RegExp(label));
+  assert.match(adminQueue, /action:\s*"run_rehearsal"/);
+});

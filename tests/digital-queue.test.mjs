@@ -63,6 +63,7 @@ test("admin governance is aggregate-only and rehearsal has zero operational side
 test("patient, provider, and admin queue surfaces are bilingual and APIs are private", async () => {
   const files = await Promise.all([read("app/queue/page.tsx"), read("app/provider/queue/page.tsx"), read("app/admin/queue/page.tsx"), read("app/api/queue/route.ts"), read("app/api/provider/queue/route.ts"), read("app/api/admin/queue/route.ts")]);
   assert.match(files[0], /Check in\. Know what is current/); assert.match(files[0], /سجّل وصولك/);
-  assert.match(files[1], /PROVIDER & RECEPTION CONTROL/); assert.match(files[2], /AGGREGATE GOVERNANCE/);
+  assert.match(files[1], /Provider and reception control/); assert.match(files[1], /تحكم مقدم الرعاية والاستقبال/);
+  assert.match(files[2], /Aggregate operational governance/); assert.match(files[2], /حوكمة تشغيلية مجمعة/);
   for (const route of files.slice(3)) { assert.match(route, /private, no-store/); assert.match(route, /enforceWriteRateLimit/); }
 });

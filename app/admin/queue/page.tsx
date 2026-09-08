@@ -1,15 +1,81 @@
 "use client";
+
 import { useCallback, useEffect, useState } from "react";
 import { useReyatiLocale } from "@/app/components/ReyatiLocaleProvider";
 import { reyatiDate } from "@/lib/reyati-i18n";
 import styles from "@/app/care-operations.module.css";
+import { Action, InlineNote, PageHeading, SectionHeading, StatusBadge, Surface, Workspace, WorkspaceState } from "@/app/ui/Workspace";
 
 type Rehearsal = { id: string; rehearsalVersion: string; scenarioCount: number; passedScenarios: number; entriesCreated: number; appointmentsChanged: number; externalMessagesSent: number; result: string; executedAt: string };
 type Data = { role: string; metrics: { enabledLocations: number; activeEntries: number; staleEntries: number }; rehearsals: Rehearsal[]; contentVisibility: string; staleFallback: string };
-async function request(init?: RequestInit) { const response = await fetch("/api/admin/queue", { cache: "no-store", credentials: "same-origin", ...init }); const payload = await response.json().catch(() => ({})) as { data?: unknown; message?: string; error?: string }; if (response.status === 401) { location.assign("/sign-in?redirect_url=/admin/queue"); throw Error("Authentication required"); } if (!response.ok || payload.data === undefined) throw Error(payload.message || payload.error || "Queue governance is unavailable"); return payload.data; }
+
+async function request(init?: RequestInit) {
+  const response = await fetch("/api/admin/queue", { cache: "no-store", credentials: "same-origin", ...init });
+  const payload = await response.json().catch(() => ({})) as { data?: Data; message?: string; error?: string };
+  if (response.status === 401) {
+    location.assign("/sign-in?redirect_url=/admin/queue");
+    throw new Error("Authentication required");
+  }
+  if (!response.ok || !payload.data) throw new Error(payload.message || payload.error || "Queue governance is unavailable");
+  return payload.data;
+}
+
 export default function AdminQueuePage() {
-  const { lang, setLang } = useReyatiLocale(), ar = lang === "ar", [data, setData] = useState<Data | null>(null), [busy, setBusy] = useState(false), [error, setError] = useState("");
-  const load = useCallback(async () => { try { setData(await request() as Data); } catch (caught) { setError(caught instanceof Error ? caught.message : "Unavailable"); } }, []); useEffect(() => { queueMicrotask(() => void load()); }, [load]);
-  async function rehearse() { setBusy(true); setError(""); try { await request({ method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "run_rehearsal" }) }); await load(); } catch (caught) { setError(caught instanceof Error ? caught.message : "Unable to run rehearsal"); } finally { setBusy(false); } }
-  return <main className={styles.providerLayout} dir={ar ? "rtl" : "ltr"} id="main-content"><aside className={styles.side}><a href="/admin"><img src="/brand/qivaya-logo-reversed.png" alt="Qivaya" /></a><nav><a href="/admin">{ar ? "نظرة عامة" : "Overview"}</a><a className={styles.active} href="/admin/queue">{ar ? "حوكمة قائمة الانتظار" : "Queue governance"}</a><a href="/admin/operations">{ar ? "صحة النظام" : "System health"}</a><a href="/admin/audit">{ar ? "التدقيق" : "Audit"}</a></nav></aside><section className={styles.workspace}><header className={styles.heading}><div><p className={styles.eyebrow}>AGGREGATE GOVERNANCE</p><h1>{ar ? "المراقبة دون كشف تفاصيل المريض" : "Monitor freshness without exposing patient detail."}</h1><p className={styles.muted}>{ar ? "تجمع هذه الصفحة مؤشرات التشغيل فقط." : "This workspace exposes aggregate operational signals only."}</p></div><button className={`${styles.button} ${styles.secondary}`} onClick={() => setLang(ar ? "en" : "ar")}>{ar ? "English" : "العربية"}</button></header>{error && <div className={`${styles.notice} ${styles.error}`}>{error}</div>}<section className={styles.governance}>{data && Object.entries(data.metrics).map(([key,value]) => <article className={styles.card} key={key}><b>{value}</b><span className={styles.muted}>{key.replaceAll(/([A-Z])/g," $1").toLowerCase()}</span></article>)}</section><section className={styles.grid}><article className={styles.card}><p className={styles.eyebrow}>STALE-DATA POLICY</p><h2>{ar ? "التقديرات ليست وعوداً" : "An estimate is never a promise"}</h2><p className={styles.muted}>{ar ? "عندما يصبح المصدر قديماً، تُخفى معلومات الموقع والتأخير وتظهر رسالة محايدة." : "When the configured source becomes stale, position and delay are hidden and neutral guidance replaces them."}</p><div className={styles.notice}>{data?.staleFallback}</div></article><article className={styles.card}><p className={styles.eyebrow}>SYNTHETIC REHEARSAL</p><h2>{ar ? "عشرة سيناريوهات بلا آثار جانبية" : "Ten scenarios, zero side effects"}</h2><p className={styles.muted}>Eligibility, disabled locations, ownership, role scope, transitions, stale fallback, optimistic concurrency, and aggregate visibility.</p><button className={styles.button} disabled={busy || data?.role !== "platform_admin"} onClick={() => void rehearse()}>{busy ? (ar ? "جارٍ التشغيل…" : "Running…") : (ar ? "تشغيل البروفة" : "Run complete rehearsal")}</button></article></section><section className={`${styles.card} ${styles.ledger}`}><h2>{ar ? "سجل البروفات" : "Rehearsal ledger"}</h2>{data?.rehearsals.map(item => <div className={styles.ledgerRow} key={item.id}><b>{item.result.toUpperCase()}</b><span>{item.passedScenarios}/{item.scenarioCount} scenarios</span><span>0 entries · 0 appointment changes · 0 external</span><small>{reyatiDate(item.executedAt, lang, { dateStyle: "medium", timeStyle: "short" })}</small></div>)}{data && !data.rehearsals.length && <p className={styles.muted}>{ar ? "لم يتم تشغيل بروفة بعد." : "No rehearsal has been run yet."}</p>}</section></section></main>;
+  const { lang } = useReyatiLocale();
+  const ar = lang === "ar";
+  const [data, setData] = useState<Data | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const load = useCallback(async () => {
+    setError("");
+    setData(await request());
+  }, []);
+
+  useEffect(() => {
+    queueMicrotask(() => void load().catch((reason) => setError(reason.message)));
+  }, [load]);
+
+  async function rehearse() {
+    setBusy(true);
+    setError("");
+    try {
+      await request({ method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "run_rehearsal" }) });
+      await load();
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Unable to run rehearsal");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <main id="main-content" dir={ar ? "rtl" : "ltr"}><Workspace>
+    <PageHeading eyebrow={ar ? "حوكمة تشغيلية مجمعة" : "Aggregate operational governance"} title={ar ? "مراقبة حداثة قائمة الانتظار دون كشف تفاصيل المريض" : "Monitor queue freshness without exposing patient detail"} description={ar ? "تعرض هذه المساحة مؤشرات التشغيل المجمعة فقط." : "This workspace exposes aggregate operational signals only."} />
+    <InlineNote icon="shield"><div><b>{ar ? "لا توجد بيانات للمرضى" : "No patient-level data"}</b><p>{data?.contentVisibility || (ar ? "يتم تحميل حدود الرؤية." : "Loading the current visibility boundary.")}</p></div></InlineNote>
+
+    {!data && !error && <WorkspaceState tone="loading" title={ar ? "جارٍ فتح حوكمة قائمة الانتظار" : "Opening queue governance"} description={ar ? "يتم تحميل المقاييس وأدلة البروفات." : "Loading aggregate metrics and rehearsal evidence."} />}
+    {!data && error && <WorkspaceState tone="error" title={ar ? "حوكمة قائمة الانتظار غير متاحة" : "Queue governance is unavailable"} description={error} actionLabel={ar ? "إعادة المحاولة" : "Try again"} onAction={() => void load().catch((reason) => setError(reason.message))} />}
+
+    {data && <div className={styles.list}>
+      {error && <p className={styles.error} role="alert">{error}</p>}
+      <Surface>
+        <SectionHeading title={ar ? "الوضع الحالي" : "Current posture"} description={ar ? "مؤشرات مجمعة دون هوية أو محتوى سريري." : "Aggregate signals without identity or clinical content."} action={<StatusBadge tone={data.metrics.staleEntries ? "warning" : "success"}>{data.metrics.staleEntries ? `${data.metrics.staleEntries} stale` : "Sources current"}</StatusBadge>} />
+        <div className={styles.surfaceBody}><div className={styles.metrics}>{Object.entries(data.metrics).map(([key, value]) => <article className={styles.metric} key={key}><b>{value}</b><span>{key.replaceAll(/([A-Z])/g, " $1").toLowerCase()}</span></article>)}</div></div>
+      </Surface>
+
+      <div className={styles.grid}>
+        <Surface><SectionHeading title={ar ? "التقدير ليس وعداً" : "An estimate is never a promise"} description={ar ? "سياسة البيانات القديمة" : "Stale-data policy"} /><div className={styles.surfaceBody}><p>{ar ? "عندما يصبح المصدر قديماً، تُخفى معلومات الموقع والتأخير وتظهر رسالة محايدة." : "When the configured source becomes stale, position and delay are hidden and neutral guidance replaces them."}</p><InlineNote icon="info"><p>{data.staleFallback}</p></InlineNote></div></Surface>
+        <Surface><SectionHeading title={ar ? "عشرة سيناريوهات بلا آثار جانبية" : "Ten scenarios, zero side effects"} description={ar ? "بروفة تشغيلية اصطناعية" : "Synthetic operational rehearsal"} /><div className={styles.surfaceBody}><p>Eligibility, disabled locations, ownership, role scope, transitions, stale fallback, optimistic concurrency and aggregate visibility.</p><Action variant="primary" disabled={busy || data.role !== "platform_admin"} onClick={() => void rehearse()}>{busy ? (ar ? "جارٍ التشغيل…" : "Running…") : (ar ? "تشغيل البروفة" : "Run complete rehearsal")}</Action></div></Surface>
+      </div>
+
+      <Surface>
+        <SectionHeading title={ar ? "سجل البروفات" : "Rehearsal ledger"} action={<StatusBadge>{data.rehearsals.length}</StatusBadge>} />
+        <div className={styles.surfaceBody}>{data.rehearsals.length ? <div className={styles.ledger}>{data.rehearsals.map((item) => <article className={styles.ledgerRow} key={item.id}>
+          <StatusBadge tone={item.result === "passed" ? "success" : "warning"}>{item.result.toUpperCase()}</StatusBadge>
+          <span>{item.passedScenarios}/{item.scenarioCount} scenarios</span>
+          <span>{item.entriesCreated} entries · {item.appointmentsChanged} appointment changes · {item.externalMessagesSent} external</span>
+          <small>{reyatiDate(item.executedAt, lang, { dateStyle: "medium", timeStyle: "short" })}</small>
+        </article>)}</div> : <WorkspaceState title={ar ? "لم يتم تشغيل بروفة بعد" : "No rehearsal has been run yet"} />}</div>
+      </Surface>
+    </div>}
+  </Workspace></main>;
 }

@@ -298,6 +298,16 @@
 .controls,
 .actions,
 .tags { display: flex; flex-wrap: wrap; gap: var(--qv-space-2); align-items: center; }
+.controls { align-items: end; }
+.controls label {
+  display: grid;
+  flex: 1 1 8rem;
+  min-width: min(100%, 8rem);
+  gap: var(--qv-space-1);
+  color: var(--qv-text);
+  font-size: var(--qv-font-xs);
+  font-weight: 700;
+}
 .queueTabs,
 .tabs { margin-block: var(--qv-space-4); }
 .queueTab,
@@ -402,6 +412,7 @@
 .progress { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; gap: var(--qv-space-3); align-items: end; }
 .ratingLine { color: var(--qv-text-soft); font-size: var(--qv-font-sm); }
 .appeal { padding-block: var(--qv-space-3); border-bottom: 1px solid var(--qv-border); }
+.appeal > header { display: flex; flex-wrap: wrap; gap: var(--qv-space-2); align-items: center; justify-content: space-between; }
 .results-head { display: flex; flex-wrap: wrap; gap: var(--qv-space-3); align-items: center; justify-content: space-between; }
 
 @media (min-width: 64.01rem) {
