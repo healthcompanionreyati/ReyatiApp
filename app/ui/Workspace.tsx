@@ -6,10 +6,10 @@ export function Workspace({ children }: { children: ReactNode }) {
   return <div className={styles.workspace} data-qv-workspace>{children}</div>;
 }
 export function PageHeading({ eyebrow, title, description, actions }: { eyebrow?: string; title: string; description?: string; actions?: ReactNode }) {
-  return <div className={styles.pageHeading} data-qv-heading>
+  return <header className={styles.pageHeading} data-qv-heading>
     <div>{eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}<h1>{title}</h1>{description && <p className={styles.description}>{description}</p>}</div>
     {actions && <div className={styles.actions}>{actions}</div>}
-  </div>;
+  </header>;
 }
 type ActionStyle = { variant?: "primary" | "secondary" | "quiet"; icon?: IconName };
 export function Action({ variant = "secondary", icon, children, className = "", ...props }: ButtonHTMLAttributes<HTMLButtonElement> & ActionStyle) {

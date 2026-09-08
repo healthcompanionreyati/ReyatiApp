@@ -149,12 +149,12 @@ button.row:hover, button.row[aria-current="true"] { background: var(--qv-surface
 .drawerActions > .policy { flex: 1 1 100%; }
 .toast { position: fixed; inset-inline-end: var(--qv-space-5); inset-block-end: var(--qv-space-5); z-index: var(--qv-z-notice); display: flex; align-items: center; gap: var(--qv-space-3); max-width: min(28rem, calc(100vw - 2rem)); padding: var(--qv-space-4); color: var(--qv-text); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-md); background: var(--qv-surface); box-shadow: var(--qv-shadow-lg); font-size: var(--qv-font-sm); }
 .toast button { width: 2rem; height: 2rem; border: 0; border-radius: var(--qv-radius-sm); color: var(--qv-text); background: var(--qv-surface-soft); cursor: pointer; }
-@media (max-width: 64rem) {
+@container qv-workspace (max-width: 64rem) {
   .twoColumn { grid-template-columns: minmax(0, 1fr); }
   .row { grid-template-columns: auto minmax(0, 1fr) auto; }
   .rowActions { grid-column: 2 / -1; justify-content: flex-start; }
 }
-@media (max-width: 42rem) {
+@container qv-workspace (max-width: 42rem) {
   .stack { gap: var(--qv-space-4); }
   .tabs { align-items: stretch; padding: var(--qv-space-3) var(--qv-space-4); }
   .tabList { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); }

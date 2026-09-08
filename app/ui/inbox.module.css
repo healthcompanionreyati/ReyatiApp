@@ -1,4 +1,4 @@
-.layout { display: grid; grid-template-columns: minmax(0, 1fr) var(--qv-aside); gap: var(--qv-space-8); align-items: start; width: 100%; }
+.layout { container: qv-inbox / inline-size; display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, var(--qv-aside)); gap: var(--qv-space-8); align-items: start; width: 100%; }
 .inbox { display: block; width: 100%; min-width: 0; margin: 0; padding: 0; overflow: hidden; background: var(--qv-surface); border: 1px solid var(--qv-border); border-radius: var(--qv-radius-lg); box-shadow: var(--qv-shadow-sm); }
 .inboxHeading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--qv-space-4); padding: var(--qv-space-6); }
 .inboxHeading h2 { margin: 0 0 var(--qv-space-1); font-weight: 600; }
@@ -9,7 +9,7 @@
 .filters button[aria-pressed="true"] { color: var(--qv-primary); border-block-end-color: var(--qv-brand-cyan); }
 .filters span { min-width: var(--qv-space-5); padding: 0 var(--qv-space-1); border-radius: var(--qv-radius-sm); background: var(--qv-primary-soft); color: var(--qv-primary); font-size: var(--qv-font-xs); text-align: center; }
 .privacy { padding: 0 var(--qv-space-6); border-block-start: 1px solid var(--qv-border); background: var(--qv-surface-soft); }
-.side { display: block; min-width: 0; width: 100%; padding: var(--qv-space-6) 0; background: transparent; }
+.side { display: block; min-width: 0; width: 100%; padding: var(--qv-space-1) 0; background: transparent; }
 .sideHeader { display: flex; align-items: center; gap: var(--qv-space-3); }
 .sideHeader > svg { width: 20px; height: 20px; color: var(--qv-primary); }
 .sideHeader h2 { margin: 0; font-size: var(--qv-heading-3); font-family: var(--qv-font-body); font-weight: 700; }
@@ -40,5 +40,5 @@
 .unreadDot { flex: 0 0 var(--qv-space-2); height: var(--qv-space-2); margin-block-start: var(--qv-space-2); border-radius: 50%; background: var(--qv-primary); }
 .loadMore { display: flex; justify-content: center; padding: var(--qv-space-4); }
 :global([dir="rtl"]) .sideLink > svg:last-child { transform: rotate(180deg); }
-@media (max-width: 64rem) { .layout { grid-template-columns: minmax(0, 1fr); } .side { max-width: none; padding-block: 0; } }
-@media (max-width: 40rem) { .inboxHeading, .item { padding: var(--qv-space-4); } .toolbar, .privacy { padding-inline: var(--qv-space-4); } .itemIcon { display: none; } }
+@container qv-workspace (max-width: 58rem) { .layout { grid-template-columns: minmax(0, 1fr); } .side { max-width: none; padding-block: 0; } }
+@container qv-workspace (max-width: 40rem) { .inboxHeading, .item { padding: var(--qv-space-4); } .toolbar, .privacy { padding-inline: var(--qv-space-4); } .itemIcon { display: none; } }

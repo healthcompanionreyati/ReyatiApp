@@ -48,6 +48,7 @@ export default function GlobalChrome() {
   if (!workspace) return <div className={styles.authTheme}><ThemeController /></div>;
   const navigation = navigationFor(workspace);
   const title = workspaceLabels[workspace][ar ? "ar" : "en"];
+  const identityInitials = identity.split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toLocaleUpperCase();
   return <>
     <header className={styles.header} data-global-chrome data-ui-role={workspace}>
       <button type="button" className={styles.menuButton} onClick={() => setMenuOpen(true)} aria-label={ar ? "فتح قائمة التنقل" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls="qv-workspace-menu"><Icon name="menu" /></button>
@@ -56,7 +57,10 @@ export default function GlobalChrome() {
       <div className={styles.actions}>
         <ThemeController />
         <button type="button" className={styles.locale} onClick={() => setLocale(ar ? "en" : "ar")} lang={ar ? "en" : "ar"} aria-label={ar ? "Switch to English" : "التبديل إلى العربية"}><span className={styles.localeFull}>{ar ? "English" : "العربية"}</span><span className={styles.localeCompact}>{ar ? "EN" : "ع"}</span></button>
-        <a className={styles.account} href="/auth" title={identity || undefined} aria-label={ar ? "فتح الحساب" : "Open account"}><Icon name="user" /><span className={styles.accountLabel}>{ar ? "الحساب" : "Account"}</span></a>
+        <a className={styles.account} href="/auth" title={identity || undefined} aria-label={identity ? `${ar ? "فتح الحساب" : "Open account"}: ${identity}` : (ar ? "فتح الحساب" : "Open account")}>
+          <span className={styles.accountAvatar} aria-hidden="true">{identityInitials || <Icon name="user" />}</span>
+          <span className={styles.accountLabel}>{ar ? "الحساب" : "Account"}</span>
+        </a>
       </div>
     </header>
     {workspace !== "patient" && <aside className={styles.sidebar} data-global-chrome><Navigation workspace={workspace} ar={ar} path={path} /><a href="/auth" className={styles.switcher}>{ar ? "تبديل مساحة العمل" : "Switch workspace"} →</a><small>{ar ? "الوصول خاضع للصلاحيات" : "Access is checked for every request"}</small></aside>}

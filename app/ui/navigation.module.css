@@ -1,6 +1,6 @@
-.header { position: sticky; inset-block-start: 0; z-index: var(--qv-z-header); height: var(--qv-header-height); padding: 0 var(--qv-page-gutter); display: flex; gap: var(--qv-space-4); align-items: center; background: var(--qv-surface); color: var(--qv-text); border-block-end: 1px solid var(--qv-border); }
+.header { position: sticky; inset-block-start: 0; z-index: var(--qv-z-header); height: var(--qv-header-height); padding: 0 var(--qv-page-gutter); display: flex; gap: var(--qv-space-4); align-items: center; background: color-mix(in srgb, var(--qv-surface) 94%, transparent); color: var(--qv-text); border-block-end: 1px solid var(--qv-border); backdrop-filter: blur(14px); }
 .brand { flex: 0 0 auto; display: block; }
-.brand img { display: block; width: 8rem; height: auto; }
+.brand img { display: block; width: 7.25rem; height: auto; }
 .brand .brandDark { display: none; }
 :global(:root[data-theme="dark"]) .brand .brandLight { display: none; }
 :global(:root[data-theme="dark"]) .brand .brandDark { display: block; }
@@ -16,7 +16,9 @@
 .actions { display: flex; align-items: center; gap: var(--qv-space-2); margin-inline-start: auto; }
 .localeCompact { display: none; }
 .header .account { border-inline-start-color: var(--qv-border); border-radius: 0; padding-inline-start: var(--qv-space-4); }
-.header .menuButton { display: inline-flex; width: var(--qv-control); flex: 0 0 var(--qv-control); padding: 0; }
+.accountAvatar { display: grid; place-items: center; width: 2rem; height: 2rem; flex: 0 0 2rem; border-radius: 50%; color: var(--qv-on-primary); background: var(--qv-primary); font-size: var(--qv-font-xs); font-weight: 800; letter-spacing: .02em; }
+.accountAvatar svg { width: 18px; height: 18px; }
+.header .menuButton { display: none; width: var(--qv-control); flex: 0 0 var(--qv-control); padding: 0; }
 .sidebar { position: fixed; inset-inline-start: 0; inset-block-start: var(--qv-header-height); height: calc(100dvh - var(--qv-header-height)); width: var(--qv-sidebar-width); padding: var(--qv-space-6) var(--qv-space-4); overflow: auto; overscroll-behavior: contain; background: var(--qv-inverse-surface); color: var(--qv-inverse-text); z-index: var(--qv-z-header); }
 .sidebar .navigation, .sidebar .navigation summary { color: var(--qv-inverse-text); }
 .sidebar .links a, .sidebar > small { color: var(--qv-inverse-muted); }
@@ -55,6 +57,7 @@
   .header a:not(.brand) { padding-inline: var(--qv-space-2); }
 }
 @media (max-width: 58.75rem) {
+  .header .menuButton { display: inline-flex; }
   .primary, .sidebar { display: none; }
   .dock { position: fixed; inset-block-start: auto; inset-block-end: 0; inset-inline: 0; z-index: var(--qv-z-dock); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: stretch; gap: 0; height: calc(var(--qv-dock-height) + env(safe-area-inset-bottom)); padding: var(--qv-space-1) var(--qv-space-2) env(safe-area-inset-bottom); border-block-start: 1px solid var(--qv-border); background: var(--qv-surface); }
   .dock :is(a, button) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--qv-space-1); height: auto; min-height: var(--qv-control); min-width: 0; padding: var(--qv-space-1); border: 0; border-radius: var(--qv-radius-sm); background: transparent; color: var(--qv-text-soft); text-decoration: none; }
@@ -62,16 +65,17 @@
   .dock b { max-width: 100%; font-size: var(--qv-font-xs); font-weight: 700; line-height: 1.3; text-align: center; overflow-wrap: normal; }
 }
 @media (max-width: 30rem) {
-  .brand img { width: 6rem; }
+  .brand img { width: 5.5rem; }
   .header { padding-inline: var(--qv-space-3); }
   .actions { gap: var(--qv-space-1); }
   .header .actions :global(.qivaya-theme-toggle) b { display: none; }
   .header .actions :global(.qivaya-theme-toggle) { min-width: var(--qv-control); padding: var(--qv-space-2); }
   .accountLabel { display: none; }
   .header .actions a { min-width: var(--qv-control); padding: 0; border: 0; }
+  .accountAvatar { width: var(--qv-control); height: var(--qv-control); flex-basis: var(--qv-control); }
 }
 @media (max-width: 22.5rem) {
-  .brand img { width: 6rem; }
+  .brand img { width: 5rem; }
   .header { gap: var(--qv-space-1); padding-inline: var(--qv-space-2); }
   .localeFull { display: none; }
   .localeCompact { display: block; }

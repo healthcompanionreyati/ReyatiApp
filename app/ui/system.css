@@ -14,11 +14,15 @@ body[data-global-ui] main :where(p, li, label) { color: var(--qv-local-muted, va
 body[data-global-ui] main :where(small) { color: var(--qv-local-muted, var(--qv-text-soft)); font-size: var(--qv-font-xs); line-height: 1.5; }
 body[data-global-ui] main :where(b, strong) { color: var(--qv-local-text, var(--qv-text)); font-size: inherit; line-height: 1.5; }
 body[data-global-ui] main :where(a, button, span, b, strong, label) { word-break: normal; overflow-wrap: break-word; }
+body[data-global-ui] main :where(section, article, aside, header, footer, form, fieldset, div) { min-inline-size: 0; }
+body[data-global-ui] main :where(section, article, aside, header, footer, form, fieldset) { max-inline-size: 100%; }
+body[data-global-ui] main :where(code, pre, samp, kbd, [data-qv-identifier]) { overflow-wrap: anywhere; word-break: break-word; }
 body[data-global-ui] main :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { min-height: var(--qv-control); min-width: 0; border: 1px solid var(--qv-border-strong); border-radius: var(--qv-radius-sm); color: var(--qv-text); background: var(--qv-surface); padding: var(--qv-space-3); box-shadow: none; }
 body[data-global-ui] main :where(input, textarea)::placeholder { color: var(--qv-text-faint); opacity: 1; }
 body[data-global-ui] main :where(button, a[role="button"]) { min-height: var(--qv-control); font-size: var(--qv-font-sm); line-height: 1.4; }
 body[data-global-ui] main :where(button[type="submit"], .primary, .home-button.primary, .home-empty-state > a, .provider-result > aside button) { background: var(--qv-primary); color: var(--qv-on-primary); border-color: var(--qv-primary); }
 body[data-global-ui] :where(button:disabled) { cursor: not-allowed; opacity: .65; }
+body[data-global-ui] :where(a, button) { transition: color .16s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
 body[data-global-ui] [hidden] { display: none; }
 body[data-global-ui] .skip-link { z-index: var(--qv-z-notice); }
 

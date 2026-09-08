@@ -39,6 +39,25 @@ test("mobile navigation has compact labels without replacing full accessible nam
   assert.match(read("app/ui/system.css"), /flex-direction: row; min-height: 0; height: auto/);
 });
 
+test("the shared shell and workspaces reflow from available space without competing desktop controls", () => {
+  const chrome = read("app/ui/GlobalChrome.tsx");
+  const navigationCss = read("app/ui/navigation.module.css");
+  const workspaceCss = read("app/ui/workspace.module.css");
+  const careCss = read("app/ui/care.module.css");
+  const inboxCss = read("app/ui/inbox.module.css");
+  const operationsCss = read("app/ui/operations.module.css");
+
+  assert.match(chrome, /identityInitials/);
+  assert.match(chrome, /aria-hidden="true"/);
+  assert.match(navigationCss, /\.header \.menuButton \{ display: none;/);
+  assert.match(navigationCss, /@media \(max-width: 58\.75rem\)[\s\S]*?\.header \.menuButton \{ display: inline-flex;/);
+  assert.match(workspaceCss, /container: qv-workspace \/ inline-size/);
+  assert.match(workspaceCss, /section, article, aside, header, footer, form, fieldset, div/);
+  for (const css of [careCss, inboxCss, operationsCss]) {
+    assert.match(css, /@container qv-workspace/);
+  }
+});
+
 test("shared navigation contains real destinations, translated labels and no duplicate role entries", () => {
   for (const role of ["patient", "provider", "admin", "partner"]) {
     const { primary, groups } = navigation.navigationFor(role);
@@ -103,6 +122,14 @@ test("shared dialogs use native modality and do not collide with the legacy focu
   assert.match(modal, /opener\?\.isConnected/);
   assert.match(read("app/components/AccessibilitySync.tsx"), /\[class\*="-layer"\]:not\(dialog\)/);
   for (const file of ["app/provider/page.tsx", "app/provider/services/page.tsx", "app/admin/audit/page.tsx", "app/appointments/page.tsx"]) assert.match(read(file), /<ModalLayer/);
+});
+
+test("identity routes fail closed without crashing when Clerk is unavailable", () => {
+  for (const file of ["app/sign-in/[[...sign-in]]/page.tsx", "app/sign-up/[[...sign-up]]/page.tsx"]) {
+    const source = read(file);
+    assert.match(source, /NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY/);
+    assert.match(source, /<RecoveryScreen/);
+  }
 });
 
 test("mobile information has explicit labels and availability fields are not icon-only", () => {
