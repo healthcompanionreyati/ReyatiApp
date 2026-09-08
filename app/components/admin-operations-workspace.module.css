@@ -1,0 +1,51 @@
+.root {
+  min-width: 0;
+  color: var(--qv-text);
+}
+
+.body {
+  min-width: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.root .body.body {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.body > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.body :where(form, section, article, aside, header, footer, div) {
+  min-inline-size: 0;
+}
+
+.body :where(code, pre, samp, kbd, [data-qv-identifier]) {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@container qv-workspace (max-width: 48rem) {
+  .root :global([data-qv-heading]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    min-height: 0;
+    height: auto;
+    overflow: visible;
+  }
+
+  .root :global([data-qv-heading] > div:last-child) {
+    position: static;
+    inset: auto;
+    width: 100%;
+    transform: none;
+  }
+}

@@ -1,9 +1,10 @@
 "use client";
 
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
+import AdminOperationsWorkspace from "@/app/components/AdminOperationsWorkspace";
 
 import { useEffect, useState } from "react";
-import { ProgressMeter, WorkspaceState } from "@/app/ui/Workspace";
+import { Action, ProgressMeter, WorkspaceState } from "@/app/ui/Workspace";
 
 type StatusRow = {
   status: string;
@@ -44,10 +45,6 @@ function label(value: string) {
   return value.replaceAll("_", " ").replace(/\b\w/g, (character) => character.toUpperCase());
 }
 
-function initials(name: string) {
-  return name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase() || "FA";
-}
-
 function qar(value: number, ar: boolean) {
   return new Intl.NumberFormat(ar ? "ar-QA" : "en-QA", { style: "currency", currency: "QAR", maximumFractionDigits: 0 }).format(value);
 }
@@ -63,7 +60,7 @@ async function requestFinance() {
 }
 
 export default function FinanceOperations() {
-  const [lang, setLang] = useReyatiLocale();
+  const [lang] = useReyatiLocale();
   const [data, setData] = useState<FinanceData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<"auth" | "forbidden" | "unavailable" | null>(null);
@@ -99,13 +96,20 @@ export default function FinanceOperations() {
     anchor.href = url; anchor.download = "qivaya-payment-ledger-aggregate.csv"; anchor.click(); URL.revokeObjectURL(url);
   }
 
-  const avatar = initials(data?.operatorName ?? "Finance Admin");
   const largestCount = Math.max(1, ...(data?.statuses.map((row) => row.entryCount) ?? [1]));
 
-  return <main className={`finance-shell live-finance-shell ${ar ? "arabic" : ""}`} dir={ar ? "rtl" : "ltr"} id="main-content" data-ui-workspace="admin">
-    <aside className="finance-sidebar"><a href="/" className="provider-logo"><img src="/brand/qivaya-logo-reversed.png" alt="Qivaya"/><span>{ar ? "عمليات المنصة" : "Platform operations"}</span></a><div className="finance-role"><span>{avatar}</span><div><b>{data?.operatorName ?? (ar ? "مسؤول المنصة" : "Platform administrator")}</b><small>{ar ? "عرض مالي للقراءة فقط" : "Read-only finance view"}</small></div></div><nav><a href="/admin"><span>◫</span>{ar ? "نظرة عامة" : "Overview"}</a><a href="/admin/organizations"><span>▣</span>{ar ? "المؤسسات" : "Organizations"}</a><a className="active" href="/admin/finance"><span>Q</span>{ar ? "المالية" : "Finance"}</a><a href="/admin/cases"><span>◇</span>{ar ? "حالات الدعم" : "Support cases"}</a><a href="/admin/audit"><span>▤</span>{ar ? "سجل التدقيق" : "Audit ledger"}</a></nav><div className="finance-side-note"><span>▣</span><p><b>{ar ? "لا توجد حركة أموال" : "No money movement"}</b>{ar ? "هذه الصفحة تقرأ حالات الدفتر المسجلة فقط ولا تنفذ تحصيلاً أو استرداداً أو تسوية." : "This page reads recorded ledger states only. It cannot charge, refund, reconcile, or settle funds."}</p></div><div className="finance-links"><a href="/support">◇ {ar ? "الدعم" : "Support"}</a><a href="/admin">← {ar ? "لوحة العمليات" : "Operations overview"}</a></div></aside>
-    <section className="finance-main"><header className="finance-top"><div><span>{ar ? "دفتر مسجل" : "RECORDED LEDGER"}</span><b>{ar ? "وصول إداري محمي للقراءة فقط" : "Protected, read-only administrator access"}</b></div><div><button type="button" onClick={() => setLang(ar ? "en" : "ar")}>{ar ? "English" : "العربية"}</button><a href="/notifications" aria-label={ar ? "الإشعارات" : "Notifications"}>●</a><span>{avatar}</span></div></header><div className="finance-workspace" data-ui-admin-content>
-      <div className="finance-heading"><div><p>{ar ? "حالة دفتر المدفوعات" : "PAYMENT LEDGER STATE"}</p><h1>{ar ? "العمليات المالية" : "Finance operations"}</h1><span>{ar ? "إجماليات حقيقية من إدخالات الدفتر المرتبطة بالحجوزات، دون بيانات المرضى أو تفاصيل الرعاية." : "Live aggregates from booking-linked ledger entries, without patient identity or care details."}</span></div><div className="finance-heading-actions"><button type="button" disabled={loading} onClick={() => void refresh()}>↻ {ar ? "تحديث" : "Refresh"}</button><button type="button" disabled={!data} onClick={exportAggregate}>⇩ {ar ? "تصدير CSV" : "Export CSV"}</button></div></div>
+  return <AdminOperationsWorkspace
+    arabic={ar}
+    eyebrow={ar ? "حالة دفتر المدفوعات" : "PAYMENT LEDGER STATE"}
+    title={ar ? "العمليات المالية" : "Finance operations"}
+    description={ar ? "إجماليات حقيقية من إدخالات الدفتر المرتبطة بالحجوزات، دون بيانات المرضى أو تفاصيل الرعاية." : "Live aggregates from booking-linked ledger entries, without patient identity or care details."}
+    boundaryTitle={ar ? "لا توجد حركة أموال" : "No money movement"}
+    boundaryDescription={ar ? "تقرأ هذه الصفحة حالات الدفتر المسجلة فقط ولا تنفذ تحصيلاً أو استرداداً أو تسوية." : "This page reads recorded ledger states only. It cannot charge, refund, reconcile, or settle funds."}
+    companionHref="/admin/audit"
+    companionLabel={ar ? "فتح سجل التدقيق" : "Open audit ledger"}
+    bodyClassName="finance-workspace"
+    actions={<><Action icon="refresh" disabled={loading} onClick={() => void refresh()}>{ar ? "تحديث" : "Refresh"}</Action><Action icon="records" disabled={!data} onClick={exportAggregate}>{ar ? "تصدير CSV" : "Export CSV"}</Action></>}
+  >
       <div className="finance-banner"><span>▣</span><p><b>{ar ? "القيمة المسجلة لا تعني أن المال تحرك" : "Recorded value does not prove money moved"}</b>{ar ? "ينشئ الحجز إدخالاً بحالة «غير محصّل» وبقيمة الخدمة المنشورة. لا تُعتبر القيمة مدفوعة إلا بعد حدث مزود موقّع." : "Booking creates a not-charged entry using the published service fee. Value is counted as paid only after a signed provider event."}</p><i>{data?.paymentProvider.enabled ? `${data.paymentProvider.provider.toUpperCase()} · ${data.paymentProvider.mode?.toUpperCase()}` : (ar ? "المزود غير نشط" : "PROVIDER INACTIVE")}</i></div>
 
       {loading && !data ? <WorkspaceState tone="loading" title={ar ? "جارٍ تحميل دفتر المدفوعات" : "Loading payment ledger"} description={ar ? "يتم التحقق من دور مسؤول المنصة." : "Verifying the platform administrator role."}/> : error ? <WorkspaceState tone={error === "forbidden" ? "restricted" : "error"} title={error === "auth" ? (ar ? "يلزم تسجيل الدخول" : "Sign in required") : error === "forbidden" ? (ar ? "دور مسؤول المنصة مطلوب" : "Platform administrator access required") : (ar ? "تعذر تحميل الدفتر" : "Ledger could not be loaded")} description={error === "forbidden" ? (ar ? "يجب تعيين دور مسؤول منصة نشط لهذا الحساب." : "This account must have an active platform administrator role.") : (ar ? "أعد المحاولة أو افتح الدعم." : "Try again or open support if the problem continues.")} actionHref={error === "auth" ? "/auth" : error === "forbidden" ? "/admin/access" : "/support"} actionLabel={error === "auth" ? (ar ? "تسجيل الدخول" : "Sign in") : error === "forbidden" ? (ar ? "مراجعة الوصول" : "Review access") : (ar ? "فتح الدعم" : "Open support")}/> : data && <>
@@ -114,6 +118,5 @@ export default function FinanceOperations() {
         <section className="finance-boundaries"><article><span>↔</span><div><h2>{ar ? "تأكيد المزود والمطابقة" : "Provider confirmation and reconciliation"}</h2><p>{data.paymentProvider.enabled ? (ar ? "تُعتمد تغييرات الدفتر من أحداث Stripe الموقّعة. تبقى مطابقة كشف البنك والتسوية خارج التطبيق." : "Ledger changes are accepted from signed Stripe events. Bank-statement reconciliation and settlement remain outside the application.") : (ar ? "بوابة الدفع غير مفعلة. لا توجد مطابقة كشف بنك أو حساب مستحقات لمقدم الخدمة." : "The payment gateway is inactive. No bank-statement or provider-payable reconciliation is connected.")}</p><small>{data.metrics.processorEventsReceived} {ar ? "حدث مزود مسجل" : "provider events recorded"} · {data.metrics.processorEventsFailed} {ar ? "فشل معالجة" : "processing failures"}</small></div><b>{data.paymentProvider.webhookReady ? (ar ? "التوقيع جاهز" : "Signed webhook ready") : (ar ? "غير نشط" : "Inactive")}</b></article><article><span>↩</span><div><h2>{ar ? "تنفيذ الاسترداد" : "Refund execution"}</h2><p>{ar ? "يمكن للدفتر تسجيل استرداد أكده المزود، لكنه لا يبدأ إرسال الأموال تلقائياً." : "The ledger can record a provider-confirmed refund, but Qivaya does not initiate money movement automatically."}</p></div><b>{data.metrics.pendingRefundEntries ? `${data.metrics.pendingRefundEntries} ${ar ? "معلّق" : "recorded pending"}` : (ar ? "لا يوجد معلّق" : "None pending")}</b></article></section>
         <footer className="finance-footer live-finance-footer"><span>ⓘ</span><p>{ar ? "كل عرض لهذه الإجماليات مسجل في سجل التدقيق. لا تحتوي هذه الصفحة على أسماء المرضى أو مراجع المواعيد." : "Every view of these aggregates is audited. This page contains no patient names or appointment references."}</p><a href="/admin/audit">{ar ? "فتح سجل التدقيق" : "Open audit ledger"}</a></footer>
       </>}
-    </div></section>
-  </main>;
+  </AdminOperationsWorkspace>;
 }

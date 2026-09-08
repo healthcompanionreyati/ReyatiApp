@@ -10,7 +10,7 @@ test("shared operations shells keep navigation and content in one fluid grid", (
   const provider = read("app/provider/page.tsx");
   assert.match(css, /\.page \{[\s\S]*?min-height: calc\(100dvh - var\(--qv-header-height\)\)/);
   assert.match(css, /\.twoColumn \{[\s\S]*?grid-template-columns: minmax\(0, 1\.25fr\) minmax\(18rem, \.75fr\)/);
-  assert.match(css, /@media \(max-width: 64rem\)[\s\S]*?\.twoColumn \{ grid-template-columns: minmax\(0, 1fr\); \}/);
+  assert.match(css, /@container qv-workspace \(max-width: 64rem\)[\s\S]*?\.twoColumn \{ grid-template-columns: minmax\(0, 1fr\); \}/);
   for (const page of [admin, provider]) {
     assert.match(page, /operations\.module\.css/);
     assert.match(page, /<Workspace>/);
@@ -29,7 +29,7 @@ test("operations workspaces enforce readable headings and responsive metric grid
   const primitives = read("app/ui/workspace.module.css");
   assert.match(css, /\.statGrid \{[\s\S]*?repeat\(auto-fit, minmax\(min\(100%, 12rem\), 1fr\)\)/);
   assert.match(css, /\.linkGrid \{[\s\S]*?repeat\(auto-fit, minmax\(min\(100%, 14rem\), 1fr\)\)/);
-  assert.match(css, /@media \(max-width: 42rem\)[\s\S]*?\.row \{ grid-template-columns: auto minmax\(0, 1fr\)/);
+  assert.match(css, /@container qv-workspace \(max-width: 42rem\)[\s\S]*?\.row \{ grid-template-columns: auto minmax\(0, 1fr\)/);
   assert.match(primitives, /\.sectionHeading h2 \{[\s\S]*?font-size: var\(--qv-heading-3\)/);
 });
 
@@ -40,6 +40,27 @@ test("account profile has a skip-link target and shared theme-aware workspace", 
   assert.match(page, /<PageHeading/);
   assert.match(page, /operations\.module\.css/);
   assert.doesNotMatch(page, /next\/image|patient-profile\.module\.css/);
+});
+
+test("core administrator routes use one responsive operations workspace", () => {
+  const routes = [
+    "app/admin/operations/page.tsx",
+    "app/admin/organizations/page.tsx",
+    "app/admin/verification/page.tsx",
+    "app/admin/access/page.tsx",
+    "app/admin/audit/page.tsx",
+    "app/admin/finance/page.tsx",
+    "app/admin/cases/page.tsx",
+    "app/admin/moderation/page.tsx",
+  ];
+  const css = read("app/components/admin-operations-workspace.module.css");
+  assert.match(css, /@container qv-workspace \(max-width: 48rem\)/);
+  assert.match(css, /min-inline-size: 0/);
+  for (const route of routes) {
+    const page = read(route);
+    assert.match(page, /AdminOperationsWorkspace/);
+    assert.doesNotMatch(page, /-(?:sidebar|top)"/);
+  }
 });
 
 test("shared document operations workspace remains responsive and theme-aware", () => {

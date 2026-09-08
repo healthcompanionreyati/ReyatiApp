@@ -1,6 +1,7 @@
 "use client";
 
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
+import AdminOperationsWorkspace from "@/app/components/AdminOperationsWorkspace";
 
 import { useEffect, useState } from "react";
 import { WorkspaceState } from "@/app/ui/Workspace";
@@ -29,10 +30,6 @@ const requirements = [
   { en: "A separate non-emergency safety escalation route with least-privilege access", ar: "مسار منفصل لتصعيد مخاوف السلامة غير الطارئة بأقل قدر من الصلاحيات" },
 ];
 
-function initials(name: string) {
-  return name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase() || "MA";
-}
-
 async function requestBoundary() {
   const response = await fetch("/api/admin/moderation", { credentials: "same-origin" });
   if (response.status === 401) throw new Error("auth");
@@ -44,7 +41,7 @@ async function requestBoundary() {
 }
 
 export default function ModerationWorkspace() {
-  const [lang, setLang] = useReyatiLocale();
+  const [lang] = useReyatiLocale();
   const [boundary, setBoundary] = useState<ModerationBoundary | null>(null);
   const [error, setError] = useState<"auth" | "forbidden" | "unavailable" | null>(null);
   const ar = lang === "ar";
@@ -56,12 +53,17 @@ export default function ModerationWorkspace() {
     return () => { active = false; };
   }, []);
 
-  const avatar = initials(boundary?.operatorName ?? "Moderation Admin");
-
-  return <main className={`moderation-shell live-moderation-shell ${ar ? "arabic" : ""}`} dir={ar ? "rtl" : "ltr"} id="main-content" data-ui-workspace="admin">
-    <aside className="moderation-sidebar"><a href="/" className="provider-logo"><img src="/brand/qivaya-logo-reversed.png" alt="Qivaya"/><span>{ar ? "عمليات المنصة" : "Platform operations"}</span></a><div className="moderation-role"><span>{avatar}</span><div><b>{boundary?.operatorName ?? (ar ? "مسؤول المنصة" : "Platform administrator")}</b><small>{ar ? "حدود قدرة الإشراف" : "Moderation capability boundary"}</small></div></div><nav><a href="/admin"><span>◫</span>{ar ? "نظرة عامة" : "Overview"}</a><a href="/admin/verification"><span>✓</span>{ar ? "التحقق" : "Verification"}</a><a href="/admin/finance"><span>Q</span>{ar ? "المالية" : "Finance"}</a><a href="/admin/cases"><span>◇</span>{ar ? "حالات الدعم" : "Support cases"}</a><a className="active" href="/admin/moderation"><span>◉</span>{ar ? "الإشراف" : "Moderation"}</a><a href="/admin/audit"><span>▤</span>{ar ? "سجل التدقيق" : "Audit ledger"}</a></nav><div className="moderation-side-note"><span>▣</span><p><b>{ar ? "قرارات الإشراف معطلة" : "Moderation decisions are disabled"}</b>{ar ? "لا توجد بيانات مصدر موثوقة يمكن مراجعتها أو تغييرها." : "There is no authoritative content source to inspect or change."}</p></div><div className="moderation-links"><a href="/support">◇ {ar ? "الدعم" : "Support"}</a><a href="/admin">← {ar ? "لوحة العمليات" : "Operations overview"}</a></div></aside>
-    <section className="moderation-main"><header className="moderation-top"><div><span>{ar ? "القدرة غير مفعلة" : "CAPABILITY NOT ACTIVE"}</span><b>{ar ? "لا توجد مراجعات أو قرارات مخفية" : "No hidden reviews or moderation decisions"}</b></div><div><button type="button" onClick={() => setLang(ar ? "en" : "ar")}>{ar ? "English" : "العربية"}</button><a href="/notifications" aria-label={ar ? "الإشعارات" : "Notifications"}>●</a><span>{avatar}</span></div></header><div className="moderation-workspace" data-ui-admin-content>
-      <div className="moderation-heading"><div><p>{ar ? "الثقة وسلامة المحتوى" : "TRUST & CONTENT SAFETY"}</p><h1>{ar ? "إشراف المحتوى" : "Content moderation"}</h1><span>{ar ? "حالة صريحة لقدرة غير متصلة، دون طابور أو تنبيهات أو قرارات مصطنعة." : "An explicit boundary for a capability that is not connected—without invented queues, alerts, or decisions."}</span></div><a href="/admin">{ar ? "العودة إلى العمليات" : "Back to operations"} →</a></div>
+  return <AdminOperationsWorkspace
+    arabic={ar}
+    eyebrow={ar ? "الثقة وسلامة المحتوى" : "TRUST & CONTENT SAFETY"}
+    title={ar ? "إشراف المحتوى" : "Content moderation"}
+    description={ar ? "حالة صريحة لقدرة غير متصلة، دون طابور أو تنبيهات أو قرارات مصطنعة." : "An explicit boundary for a capability that is not connected—without invented queues, alerts, or decisions."}
+    boundaryTitle={ar ? "قرارات الإشراف معطلة" : "Moderation decisions are disabled"}
+    boundaryDescription={ar ? "لا توجد بيانات مصدر موثوقة يمكن مراجعتها أو تغييرها." : "There is no authoritative content source to inspect or change."}
+    companionHref="/admin/cases"
+    companionLabel={ar ? "فتح حالات الدعم" : "Open support cases"}
+    bodyClassName="moderation-workspace"
+  >
       <div className="moderation-banner"><span>▣</span><p><b>{ar ? "لا تجمع كيفايا أو تنشر تقييمات حالياً" : "Qivaya does not currently collect or publish reviews"}</b>{ar ? "لذلك لا يوجد محتوى مشروع يمكن لمشرف مراجعته أو السماح به أو تنقيحه أو إزالته." : "There is therefore no legitimate content for a moderator to allow, redact, remove, or restore."}</p><i>{ar ? "صفر عناصر" : "ZERO ITEMS"}</i></div>
 
       {error ? <WorkspaceState tone={error === "forbidden" ? "restricted" : "error"} title={error === "auth" ? (ar ? "يلزم تسجيل الدخول" : "Sign in required") : error === "forbidden" ? (ar ? "دور مسؤول المنصة مطلوب" : "Platform administrator access required") : (ar ? "تعذر التحقق من القدرة" : "Capability status could not be loaded")} description={error === "forbidden" ? (ar ? "يجب تعيين دور مسؤول منصة نشط لهذا الحساب." : "This account must have an active platform administrator role.") : (ar ? "أعد المحاولة أو افتح الدعم." : "Try again or open support if the problem continues.")} actionHref={error === "auth" ? "/auth" : error === "forbidden" ? "/admin/access" : "/support"} actionLabel={error === "auth" ? (ar ? "تسجيل الدخول" : "Sign in") : error === "forbidden" ? (ar ? "مراجعة الوصول" : "Review access") : (ar ? "فتح الدعم" : "Open support")}/> : !boundary ? <WorkspaceState tone="loading" title={ar ? "جارٍ التحقق من حالة الإشراف" : "Checking moderation capability"} description={ar ? "يتم التحقق من دور مسؤول المنصة ومصادر المحتوى." : "Verifying the administrator role and content sources."}/> : <>
@@ -71,6 +73,5 @@ export default function ModerationWorkspace() {
         <section className="moderation-policy-boundary"><span>ⓘ</span><div><h2>{ar ? "مبدأ الخصوصية الأول" : "Privacy-first product principle"}</h2><p>{ar ? "يجب ألا يطلب نظام التقييم العام من المرضى نشر تشخيص أو دواء أو تعليمات سريرية أو معلومات صحية يمكن التعرف عليها. يجب توجيه مشكلات الخدمة إلى الدعم الآمن عندما تحتاج إلى تفاصيل حسابية أو صحية." : "A public review system must never ask patients to publish diagnoses, medications, clinical instructions, or identifiable health information. Service issues needing account or health context must be routed to secure support."}</p><div><a href="/admin/cases">{ar ? "فتح حالات الدعم" : "Open support cases"} →</a><a href="/admin/audit">{ar ? "فتح سجل التدقيق" : "Open audit ledger"} →</a></div></div></section>
         <footer className="moderation-footer live-moderation-footer"><span>ⓘ</span><p>{ar ? "لا توجد مقاييس أداء للإشراف لأن القدرة لم تُفعّل بعد. لن تستنتج كيفايا أرقاماً من بيانات غير موجودة." : "There are no moderation performance metrics because the capability is not active. Qivaya will not infer numbers from data that does not exist."}</p><time>{new Intl.DateTimeFormat(ar ? "ar-QA" : "en-QA", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Qatar" }).format(new Date(boundary.generatedAt))}</time></footer>
       </>}
-    </div></section>
-  </main>;
+  </AdminOperationsWorkspace>;
 }
