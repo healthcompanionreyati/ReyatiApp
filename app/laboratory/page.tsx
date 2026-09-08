@@ -1,3 +1,51 @@
-"use client"; import { useCallback, useEffect, useState } from "react"; import styles from "@/app/clinical-services.module.css";
-type Order={id:string;providerName:string;tests:string[];priority:string;status:string;patientInstructions:string;signedAt:string;result:null|{resultText:string;summaryLabel:string;abnormalFlag:string;urgent:boolean;source:string;issuedAt:string}}; type Data={orders:Order[];boundary:string;flags:Record<string,boolean>};
-export default function LaboratoryPage(){const[data,setData]=useState<Data|null>(null),[error,setError]=useState("");const load=useCallback(async()=>{const r=await fetch("/api/laboratory",{cache:"no-store"});if(r.status===401){location.assign("/sign-in?redirect_url=/laboratory");return}const p=await r.json();if(!r.ok)throw new Error(p.message||"Laboratory orders unavailable");setData(p.data)},[]);useEffect(()=>{queueMicrotask(()=>void load().catch(e=>setError(e.message)))},[load]);return <main className={`${styles.shell} specialist-patient-shell clinical-module-experience laboratory-experience`}><header className={styles.top}><a href="/"><img src="/brand/qivaya-logo-primary.png" alt="Qivaya"/></a><a href="/appointments">Appointments</a></header><section className={styles.hero}><small>PATIENT LABORATORY</small><h1>Your signed orders, clearly tracked.</h1><p>See provider-issued test requests, preparation instructions, partner progress, and synthetic demonstration results in one controlled pathway.</p></section><section className={styles.panel}><p className={styles.boundary}>{data?.boundary||"Loading controlled laboratory boundary…"}</p>{error&&<p className={styles.error}>{error}</p>}<div className={styles.grid}>{data?.orders.map(o=><article className={styles.card} key={o.id}><span className={`${styles.pill} ${o.priority==="urgent"?styles.urgent:""}`}>{o.priority} · {o.status}</span><h3>{o.tests.join(", ")}</h3><p className={styles.meta}>Ordered by {o.providerName} · Signed {new Date(o.signedAt).toLocaleDateString()}</p><b>Preparation</b><p>{o.patientInstructions}</p>{o.result&&<div className={styles.result}><b>{o.result.summaryLabel}</b><p>{o.result.resultText}</p><small>{o.result.source.replace("_"," ")} · {o.result.abnormalFlag}{o.result.urgent?" · urgent protocol recorded":""}</small></div>}</article>)}{data&&!data.orders.length&&<article className={styles.card}><h3>No laboratory orders</h3><p>Your signed orders will appear here.</p></article>}</div></section></main>}
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import styles from "@/app/clinical-services.module.css";
+import { InlineNote, PageHeading, SectionHeading, StatusBadge, Surface, Workspace, WorkspaceState } from "@/app/ui/Workspace";
+
+type Order = { id: string; providerName: string; tests: string[]; priority: string; status: string; patientInstructions: string; signedAt: string; result: null | { resultText: string; summaryLabel: string; abnormalFlag: string; urgent: boolean; source: string; issuedAt: string } };
+type Data = { orders: Order[]; boundary: string; flags: Record<string, boolean> };
+
+export default function LaboratoryPage() {
+  const [data, setData] = useState<Data | null>(null);
+  const [error, setError] = useState("");
+
+  const load = useCallback(async () => {
+    setError("");
+    const response = await fetch("/api/laboratory", { cache: "no-store" });
+    if (response.status === 401) {
+      location.assign("/sign-in?redirect_url=/laboratory");
+      return;
+    }
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.message || "Laboratory orders unavailable");
+    setData(payload.data);
+  }, []);
+
+  useEffect(() => {
+    queueMicrotask(() => void load().catch((reason) => setError(reason.message)));
+  }, [load]);
+
+  return <main id="main-content"><Workspace>
+    <PageHeading eyebrow="Patient laboratory" title="Your signed orders, clearly tracked." description="See provider-issued test requests, preparation instructions, partner progress, and synthetic demonstration results in one controlled pathway." />
+    {data && <InlineNote><div><b>Controlled laboratory boundary</b><p>{data.boundary}</p></div></InlineNote>}
+    {!data && !error && <WorkspaceState tone="loading" title="Opening your laboratory workspace" description="Loading signed orders and declared results." />}
+    {!data && error && <WorkspaceState tone="error" title="Laboratory workspace unavailable" description={error} actionLabel="Try again" onAction={() => void load().catch((reason) => setError(reason.message))} />}
+    {data && <Surface>
+      <SectionHeading title="Laboratory orders" description="Signed requests and their latest declared status." action={<StatusBadge>{data.orders.length} {data.orders.length === 1 ? "order" : "orders"}</StatusBadge>} />
+      <div className={styles.surfaceBody}>{error && <p className={styles.error}>{error}</p>}
+      {data.orders.length ? <div className={styles.grid}>{data.orders.map((order) => <article className={styles.card} key={order.id}>
+        <StatusBadge tone={order.priority === "urgent" ? "danger" : "neutral"}>{order.priority} · {order.status}</StatusBadge>
+        <h3>{order.tests.join(", ")}</h3>
+        <p className={styles.meta}>Ordered by {order.providerName} · Signed {new Date(order.signedAt).toLocaleDateString()}</p>
+        <b>Preparation</b><p>{order.patientInstructions}</p>
+        {order.result && <div className={styles.result}>
+          <StatusBadge tone={order.result.urgent ? "danger" : "success"}>{order.result.summaryLabel}</StatusBadge>
+          <p>{order.result.resultText}</p>
+          <small>{order.result.source.replace("_", " ")} · {order.result.abnormalFlag}{order.result.urgent ? " · urgent protocol recorded" : ""}</small>
+        </div>}
+      </article>)}</div> : <WorkspaceState title="No laboratory orders" description="Your signed laboratory orders will appear here." />}</div>
+    </Surface>}
+  </Workspace></main>;
+}

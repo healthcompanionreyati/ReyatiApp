@@ -245,6 +245,32 @@ test("four clinical-service journeys share one global Qivaya workspace contract"
   assert.doesNotMatch(css, /@layer legacy|#[0-9a-fA-F]{3,8}|font-family:\s*(?:Arial|Manrope)/);
 });
 
+test("patient clinical and continuity journeys use global chrome and explicit application states", async () => {
+  const patientRoutes = await Promise.all([
+    "app/diagnostic-imaging/page.tsx",
+    "app/insurance/page.tsx",
+    "app/laboratory/page.tsx",
+    "app/pharmacy/page.tsx",
+    "app/encounter-follow-up/page.tsx",
+  ].map(source));
+
+  for (const route of patientRoutes) {
+    assert.match(route, /<Workspace>/);
+    assert.match(route, /<PageHeading/);
+    assert.match(route, /<WorkspaceState/);
+    assert.match(route, /<InlineNote/);
+    assert.doesNotMatch(route, /qivaya-logo|specialist-patient-shell|clinical-module-experience|className=\{styles\.(?:top|hero|shell)\}/);
+    assert.doesNotMatch(route, /style=\{\{/);
+  }
+
+  for (const route of patientRoutes.slice(0, 4)) {
+    assert.match(route, /<Surface(?:\s|>)/);
+    assert.match(route, /<StatusBadge/);
+  }
+  assert.match(patientRoutes[4], /<SectionHeading/);
+  assert.match(patientRoutes[4], /className=\{styles\.metrics\}/);
+});
+
 test("care operations share one responsive Qivaya workspace across every role", async () => {
   const routes = [
     "app/benefits/page.tsx", "app/partner/benefits/page.tsx", "app/admin/benefits/page.tsx",

@@ -135,6 +135,8 @@
 }
 .panel,
 .section { margin-top: var(--qv-space-5); }
+.workspaceSurface { margin-block-start: var(--qv-space-5); }
+.surfaceBody { min-width: 0; padding: var(--qv-space-5); }
 .subsectionTitle { margin-block: var(--qv-space-7) var(--qv-space-4); }
 .spacedGrid { margin-block-start: var(--qv-space-6); }
 .panel h2,
@@ -426,7 +428,8 @@
   .section,
   .card,
   .queueCard,
-  .metric { padding: var(--qv-space-4); }
+  .metric,
+  .surfaceBody { padding: var(--qv-space-4); }
   .form,
   .adminForm,
   .facts,
