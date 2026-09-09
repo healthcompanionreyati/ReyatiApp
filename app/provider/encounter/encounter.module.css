@@ -1,0 +1,83 @@
+.root {
+  min-width: 0;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(13.5rem, 0.75fr) minmax(0, 2fr) minmax(13.5rem, 0.75fr);
+  align-items: start;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--qv-border);
+  border-radius: var(--qv-radius-lg);
+  background: var(--qv-surface);
+  box-shadow: var(--qv-shadow-sm);
+}
+
+.layout > * {
+  min-width: 0;
+  grid-row: 1;
+}
+
+.layout :global(.patient-context),
+.layout :global(.encounter-main),
+.layout :global(.encounter-audit) {
+  min-height: 100%;
+}
+
+.layout :global(.context-patient h2.context-patient-name) {
+  margin: 0.625rem 0 0.25rem;
+  color: var(--qv-text);
+  font: 700 var(--qv-font-md)/1.35 var(--qv-font-heading);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--qv-space-2);
+  width: fit-content;
+  margin-inline-start: auto;
+  padding: var(--qv-space-2) var(--qv-space-3);
+  border: 1px solid var(--qv-border);
+  border-radius: 999px;
+  color: var(--qv-text-soft);
+  background: var(--qv-surface-soft);
+  font-size: var(--qv-font-xs);
+}
+
+@container qv-workspace (max-width: 64rem) {
+  .layout {
+    grid-template-columns: minmax(13.5rem, 0.7fr) minmax(0, 2fr);
+  }
+
+  .layout :global(.encounter-audit) {
+    display: none;
+  }
+}
+
+@container qv-workspace (max-width: 48rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .layout :global(.patient-context) {
+    display: none;
+  }
+
+  .layout :global(.encounter-main) {
+    grid-column: 1;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+
+  .status {
+    margin-inline-start: 0;
+  }
+}

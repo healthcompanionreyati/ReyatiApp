@@ -52,6 +52,7 @@ test("core administrator routes use one responsive operations workspace", () => 
     "app/admin/finance/page.tsx",
     "app/admin/cases/page.tsx",
     "app/admin/moderation/page.tsx",
+    "app/admin/communications/page.tsx",
   ];
   const css = read("app/components/admin-operations-workspace.module.css");
   assert.match(css, /@container qv-workspace \(max-width: 48rem\)/);
@@ -61,6 +62,17 @@ test("core administrator routes use one responsive operations workspace", () => 
     assert.match(page, /AdminOperationsWorkspace/);
     assert.doesNotMatch(page, /-(?:sidebar|top)"/);
   }
+});
+
+test("provider encounter uses the global clinical shell and local container geometry", () => {
+  const page = read("app/provider/encounter/page.tsx");
+  const css = read("app/provider/encounter/encounter.module.css");
+  assert.match(page, /ProviderClinicalWorkspace/);
+  assert.match(page, /WorkspaceState/);
+  assert.doesNotMatch(page, /encounter-top|provider-logo|setLang/);
+  assert.match(css, /@container qv-workspace \(max-width: 64rem\)/);
+  assert.match(css, /@container qv-workspace \(max-width: 48rem\)/);
+  assert.match(css, /grid-template-columns: minmax\(0, 1fr\)/);
 });
 
 test("shared document operations workspace remains responsive and theme-aware", () => {

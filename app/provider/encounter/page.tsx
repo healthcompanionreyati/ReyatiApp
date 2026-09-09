@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ProviderClinicalWorkspace from "@/app/components/ProviderClinicalWorkspace";
 import { useReyatiLocale } from "@/app/components/useReyatiLocale";
+import { WorkspaceState } from "@/app/ui/Workspace";
+import styles from "./encounter.module.css";
 
 type Appointment = {
   id: string;
@@ -32,7 +35,7 @@ function formatDate(value: string, ar = false) {
 }
 
 export default function Encounter() {
-  const [lang, setLang] = useReyatiLocale(); const ar = lang === "ar";
+  const [lang] = useReyatiLocale(); const ar = lang === "ar";
   const [appointment, setAppointment] = useState<Appointment | null>(null);
   const [noteStatus, setNoteStatus] = useState<"draft" | "finalized">("draft");
   const [version, setVersion] = useState(0);
@@ -92,13 +95,21 @@ export default function Encounter() {
 
   const locked = noteStatus === "finalized";
 
-  return <main className={`encounter-shell encounter-live-shell ${ar ? "arabic" : ""}`} dir={ar ? "rtl" : "ltr"} id="main-content">
-    <header className="encounter-top"><a href="/provider" className="provider-logo"><img src="/brand/qivaya-logo-reversed.png" alt="Qivaya"/><span>{ar ? "مساحة الزيارة" : "Encounter workspace"}</span></a><div className="encounter-context"><span className="live-dot"/><b>{locked ? (ar ? "زيارة منتهية" : "Finalized encounter") : (ar ? "مسودة سريرية خاصة" : "Private clinical draft")}</b>{appointment && <small>{formatDate(appointment.scheduledStart, ar)}</small>}</div><div><button className="lang" type="button" onClick={() => setLang(ar ? "en" : "ar")}>{ar ? "English" : "العربية"}</button><a href="/notifications">{ar ? "الإشعارات" : "Notifications"}</a><span className="provider-avatar">PR</span><b>{ar ? "حساب مقدم الرعاية" : "Provider account"}</b></div></header>
+  return <ProviderClinicalWorkspace
+    arabic={ar}
+    eyebrow={ar ? "سجل سريري محمي" : "PROTECTED CLINICAL RECORD"}
+    title={appointment ? (ar ? `زيارة ${appointment.patientName}` : `${appointment.patientName} encounter`) : (ar ? "مساحة الزيارة" : "Encounter workspace")}
+    description={appointment ? `${formatDate(appointment.scheduledStart, ar)} · ${appointment.mode.replaceAll("_", " ")}` : (ar ? "افتح موعداً مؤهلاً من جدول مقدم الرعاية لتوثيق الزيارة." : "Open an eligible appointment from the provider schedule to document the encounter.")}
+    boundaryTitle={ar ? "المسؤولية السريرية" : "Clinical responsibility"}
+    boundaryDescription={ar ? "تحقق من المعلومات مباشرة مع المريض قبل الاعتماد عليها. لا يتم استنتاج الحساسية أو التشخيصات أو الموافقات أو البيانات الديموغرافية أو المستندات." : "Verify information directly with the patient before relying on it. Allergies, diagnoses, consent, demographics, and documents are never inferred."}
+    companionHref={appointment ? `/provider/encounter-continuity?appointmentId=${encodeURIComponent(appointment.id)}` : undefined}
+    companionLabel={appointment ? (ar ? "التعديلات والمتابعة" : "Amendments and follow-up") : undefined}
+    className={styles.root}
+  >
+    {loading ? <WorkspaceState tone="loading" title={ar ? "جارٍ فتح الزيارة المحمية" : "Opening the protected encounter"} description={ar ? "جارٍ التحقق من ملكية الموعد وحالة دورة حياته الحالية." : "Verifying appointment ownership and current lifecycle state."}/> : error && !appointment ? <WorkspaceState tone="error" title={ar ? "الزيارة غير متاحة" : "Encounter unavailable"} description={error} actionHref="/provider" actionLabel={ar ? "العودة إلى جدول مقدم الرعاية" : "Return to provider schedule"}/> : appointment && <div className={`${styles.layout} encounter-live-shell`}>
+      <aside className="patient-context"><a href="/provider">{ar ? "العودة إلى الجدول ←" : "← Back to schedule"}</a><div className="context-patient"><span>{initials(appointment.patientName)}</span><h2 className="context-patient-name">{appointment.patientName}</h2><p>{ar ? "موعد مملوك للحساب" : "Account-owned appointment"}</p><i>✓ {ar ? "تم التحقق من ملكية مقدم الرعاية" : "Provider ownership verified"}</i></div><section><h2>{ar ? "الموعد" : "Appointment"}</h2><p>{formatDate(appointment.scheduledStart, ar)}</p><small>{appointment.mode.replaceAll("_", " ")} · {ar ? "الحالة" : "Status"}: {appointment.status}</small></section><section><h2>{ar ? "حدود السجل" : "Record boundary"}</h2><p>{ar ? "تظهر فقط المعلومات المدخلة لهذه الزيارة." : "Only information entered for this encounter is shown."}</p><small>{ar ? "لا يتم استنتاج الحساسية أو التشخيصات أو الموافقات أو البيانات الديموغرافية أو المستندات." : "No allergies, diagnoses, consent, demographics, or documents are inferred."}</small></section><section className="context-alert"><h2>! {ar ? "المسؤولية السريرية" : "Clinical responsibility"}</h2><p>{ar ? "تحقق من المعلومات مباشرة مع المريض قبل الاعتماد عليها." : "Verify information directly with the patient before relying on it."}</p></section><p className="context-footnote">{ar ? "يُنسب الوصول إلى الملاحظات الحساسة وتغييرات دورة الحياة إلى مقدم الرعاية المسجل." : "Sensitive note access and lifecycle changes are attributed to the signed-in provider."}</p></aside>
 
-    {loading ? <section className="encounter-live-state"><span>◌</span><h1>{ar ? "جارٍ فتح الزيارة المحمية" : "Opening the protected encounter"}</h1><p>{ar ? "جارٍ التحقق من ملكية الموعد وحالة دورة حياته الحالية." : "Verifying appointment ownership and current lifecycle state."}</p></section> : error && !appointment ? <section className="encounter-live-state error"><span>!</span><h1>{ar ? "الزيارة غير متاحة" : "Encounter unavailable"}</h1><p>{error}</p><a href="/provider">{ar ? "العودة إلى جدول مقدم الرعاية" : "Return to provider schedule"}</a></section> : appointment && <>
-      <aside className="patient-context"><a href="/provider">{ar ? "العودة إلى الجدول ←" : "← Back to schedule"}</a><div className="context-patient"><span>{initials(appointment.patientName)}</span><h1>{appointment.patientName}</h1><p>{ar ? "موعد مملوك للحساب" : "Account-owned appointment"}</p><i>✓ {ar ? "تم التحقق من ملكية مقدم الرعاية" : "Provider ownership verified"}</i></div><section><h2>{ar ? "الموعد" : "Appointment"}</h2><p>{formatDate(appointment.scheduledStart, ar)}</p><small>{appointment.mode.replaceAll("_", " ")} · {ar ? "الحالة" : "Status"}: {appointment.status}</small></section><section><h2>{ar ? "حدود السجل" : "Record boundary"}</h2><p>{ar ? "تظهر فقط المعلومات المدخلة لهذه الزيارة." : "Only information entered for this encounter is shown."}</p><small>{ar ? "لا يتم استنتاج الحساسية أو التشخيصات أو الموافقات أو البيانات الديموغرافية أو المستندات." : "No allergies, diagnoses, consent, demographics, or documents are inferred."}</small></section><section className="context-alert"><h2>! {ar ? "المسؤولية السريرية" : "Clinical responsibility"}</h2><p>{ar ? "تحقق من المعلومات مباشرة مع المريض قبل الاعتماد عليها." : "Verify information directly with the patient before relying on it."}</p></section><p className="context-footnote">{ar ? "يُنسب الوصول إلى الملاحظات الحساسة وتغييرات دورة الحياة إلى مقدم الرعاية المسجل." : "Sensitive note access and lifecycle changes are attributed to the signed-in provider."}</p></aside>
-
-      <section className="encounter-main"><div className="encounter-heading"><div><p>{ar ? "سجل سريري محمي" : "Protected clinical record"}</p><h1>{ar ? `زيارة ${appointment.patientName}` : `${appointment.patientName} encounter`}</h1></div><span><i/> {locked ? (ar ? "منتهي ومقفل" : "Finalized and locked") : version ? (ar ? `إصدار المسودة ${version}` : `Draft version ${version}`) : (ar ? "مسودة جديدة" : "New draft")}</span></div>
+      <section className="encounter-main"><div className={styles.status}><span className="live-dot"/><b>{locked ? (ar ? "منتهي ومقفل" : "Finalized and locked") : version ? (ar ? `إصدار المسودة ${version}` : `Draft version ${version}`) : (ar ? "مسودة جديدة" : "New draft")}</b></div>
         {error && <div className="encounter-live-alert error"><span>{error}</span><button onClick={() => setError("")}>×</button></div>}
         {message && <div className="encounter-live-alert success"><span>{message}</span><button onClick={() => setMessage("")}>×</button></div>}
         <div className="note-form"><div className={`draft-banner ${locked ? "locked" : ""}`}><span>{locked ? "✓" : "✎"}</span><div><b>{locked ? (ar ? "ملاحظة سريرية منتهية" : "Finalized clinical note") : (ar ? "مسودة داخلية" : "Internal draft")}</b><p>{locked ? (ar ? "هذا السجل غير قابل للتعديل. استخدم مسار التعديل المرتبط لإضافة تصحيح محفوظ." : "This record is immutable. Use the linked amendment workflow to add an attributable correction.") : (ar ? "يبقى المحتوى السريري خاصاً بمسار الرعاية المصرح به ولا يُدرج أبداً في الإشعارات." : "Clinical content remains private to the authorized care workflow and is never placed in notifications.")}</p>{locked && <a href={`/provider/encounter-continuity?appointmentId=${encodeURIComponent(appointment.id)}`}>{ar ? "فتح التعديلات والمتابعة ←" : "Open amendments and follow-up →"}</a>}</div></div>
@@ -111,6 +122,6 @@ export default function Encounter() {
       </section>
 
       <aside className="encounter-audit"><h2>{ar ? "حالة السجل" : "Record status"}</h2><dl><div><dt>{ar ? "الموعد" : "Appointment"}</dt><dd>{appointment.id}</dd></div><div><dt>{ar ? "حالة الملاحظة" : "Note state"}</dt><dd>{noteStatus}</dd></div><div><dt>{ar ? "إصدار الملاحظة" : "Note version"}</dt><dd>{version || (ar ? "غير محفوظ" : "Not saved")}</dd></div><div><dt>{ar ? "نمط الزيارة" : "Visit mode"}</dt><dd>{appointment.mode.replaceAll("_", " ")}</dd></div></dl><h2>{ar ? "ضوابط الأمان" : "Security controls"}</h2><ol><li><i/><div><b>{ar ? "فرض ملكية مقدم الرعاية" : "Provider ownership enforced"}</b><small>{ar ? "على الخادم لكل قراءة وكتابة" : "Server-side for every read and write"}</small></div></li><li><i/><div><b>{ar ? "حماية التعديلات المتزامنة" : "Concurrent edits protected"}</b><small>{ar ? "يتم فحص الإصدار قبل الحفظ" : "Version checked before saving"}</small></div></li><li><i/><div><b>{ar ? "تسجيل الإنهاء" : "Finalization recorded"}</b><small>{ar ? "قيد تدقيق وإشعار عام للمريض" : "Audit entry and generic patient notification"}</small></div></li></ol><p>{ar ? "يُستبعد المحتوى السريري من نص الإشعارات وبيانات التدقيق العامة." : "Clinical content is excluded from notification text and general audit metadata."}</p></aside>
-    </>}
-  </main>;
+    </div>}
+  </ProviderClinicalWorkspace>;
 }
