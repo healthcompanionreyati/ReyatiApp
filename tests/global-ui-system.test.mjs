@@ -356,6 +356,50 @@ test("queue and review role workspaces use global chrome and shared resilient su
   assert.match(adminQueue, /action:\s*"run_rehearsal"/);
 });
 
+test("pilot governance routes use one global admin operations workspace", () => {
+  const routes = [
+    "pilot-scope",
+    "pilot-cohort",
+    "pilot-enrollment",
+    "pilot-invitations",
+    "pilot-participation",
+    "pilot-learning",
+    "pilot-review",
+    "pilot-launch",
+    "pilot-command",
+  ];
+
+  for (const route of routes) {
+    const file = `app/admin/${route}/page.tsx`;
+    const source = read(file);
+    assert.match(
+      source,
+      /<AdminOperationsWorkspace/,
+      `${file}: shared admin operations workspace missing`,
+    );
+    assert.match(
+      source,
+      new RegExp(`/api/admin/${route}`),
+      `${file}: endpoint changed`,
+    );
+    assert.match(
+      source,
+      /bodyClassName="lifecycle-workspace"/,
+      `${file}: legacy content bridge missing`,
+    );
+    assert.doesNotMatch(
+      source,
+      /lifecycle-shell|lifecycle-side|lifecycle-main|provider-logo/,
+      `${file}: duplicate route chrome remains`,
+    );
+    assert.doesNotMatch(
+      source,
+      /setLang/,
+      `${file}: locale control must stay in global chrome`,
+    );
+  }
+});
+
 test("provider workforce governance uses one global Qivaya workspace shell", () => {
   const routes = {
     credentials: ["create", "preview", "submit"],
