@@ -3,7 +3,7 @@
 .workspace :where(section, article, aside, header, footer, form, fieldset, div) { min-inline-size: 0; max-inline-size: 100%; }
 .workspace :where(h1, h2, h3, p, small, label, li, dt, dd) { min-width: 0; max-inline-size: 100%; overflow-wrap: break-word; word-break: normal; }
 .workspace :where(code, pre, samp, kbd, [data-qv-identifier]) { overflow-wrap: anywhere; word-break: break-word; }
-.pageHeading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--qv-space-6); width: 100%; min-height: 9rem; padding: var(--qv-space-5) 0 var(--qv-space-6); border: 0; border-block-end: 1px solid var(--qv-border); border-radius: 0; background: transparent; box-shadow: none; margin-block-end: var(--qv-space-8); }
+.pageHeading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--qv-space-6); width: 100%; height: auto; min-height: 9rem; padding: var(--qv-space-5) 0 var(--qv-space-6); border: 0; border-block-end: 1px solid var(--qv-border); border-radius: 0; background: transparent; box-shadow: none; margin-block-end: var(--qv-space-8); }
 .pageHeading > div:first-child { flex: 1 1 24rem; min-width: 0; }
 .pageHeading > div { margin: 0; padding: 0; width: auto; max-width: none; border: 0; border-radius: 0; background: transparent; box-shadow: none; text-align: start; }
 .workspace > .pageHeading:last-child { margin-block-end: 0; }

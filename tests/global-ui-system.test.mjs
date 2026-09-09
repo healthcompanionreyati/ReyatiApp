@@ -262,6 +262,12 @@ test("mobile information has explicit labels and availability fields are not ico
   assert.match(read("app/ui/system.css"), /content: attr\(data-cell-label\)/);
 });
 
+test("shared page headings neutralize the legacy mobile header height", () => {
+  const css = read("app/ui/workspace.module.css");
+  assert.match(css, /\.pageHeading \{[^}]*height: auto;[^}]*min-height: 9rem;/);
+  assert.match(css, /@media \(max-width: 40rem\) \{[\s\S]*?\.pageHeading \{[^}]*min-height: 0;/);
+});
+
 test("sidebar offsets exist only inside the desktop media range", () => {
   const ast = postcss.parse(read("app/ui/system.css"));
   let offsets = 0;

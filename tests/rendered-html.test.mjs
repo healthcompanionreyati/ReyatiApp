@@ -947,6 +947,7 @@ test("provides truthful route loading feedback and workspace-specific document t
   assert.match(accessibility, /document\.title = `\$\{routeTitle\} · Qivaya`/);
   assert.match(accessibility, /"\/admin\/verification": "Provider verification"/);
   assert.match(accessibility, /"\/provider\/encounter": "Encounter workspace"/);
+  assert.match(accessibility, /"\/provider\/encounter": "مساحة الزيارة"/);
   assert.doesNotMatch(layout, /route-loading\.css/);
 });
 
