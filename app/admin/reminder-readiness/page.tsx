@@ -1,4 +1,6 @@
 "use client";
+import AdminOperationsWorkspace from "@/app/components/AdminOperationsWorkspace";
+import { Action as WorkspaceAction } from "@/app/ui/Workspace";
 /* eslint-disable react-hooks/set-state-in-effect */
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useReyatiLocale } from "@/app/components/ReyatiLocaleProvider";
@@ -8,7 +10,7 @@ type Suite = { id: string; suiteVersion: string; label: string; status: string; 
 type Data = { role: string; suiteVersion: string; occurrenceMaterializationEnabled: boolean; deliveryEnabled: boolean; suites: Suite[] };
 async function api(init?: RequestInit) { const response = await fetch("/api/admin/reminder-readiness", { credentials: "same-origin", ...init }), payload = await response.json().catch(() => ({})) as { data?: unknown; message?: string; error?: string }; if (response.status === 401) { window.location.assign("/sign-in?redirect_url=/admin/reminder-readiness"); throw new Error("Authentication required"); } if (!response.ok || payload.data === undefined) throw new Error(payload.message || payload.error || "Reminder readiness workspace unavailable"); return payload.data; }
 export default function ReminderReadinessPage() {
-  const { lang, setLang } = useReyatiLocale(), ar = lang === "ar";
+  const { lang } = useReyatiLocale(), ar = lang === "ar";
   const [data, setData] = useState<Data | null>(null), [selectedId, setSelectedId] = useState(""), [busy, setBusy] = useState(false), [error, setError] = useState(""), [notice, setNotice] = useState("");
   const suite = useMemo(() => data?.suites.find(item => item.id === selectedId) ?? data?.suites[0], [data, selectedId]), latest = suite?.runs[0];
   const load = async () => { setError(""); try { const next = await api() as Data; setData(next); setSelectedId(value => value || next.suites[0]?.id || ""); } catch (cause) { setError(cause instanceof Error ? cause.message : "Unable to load"); } };
@@ -16,10 +18,18 @@ export default function ReminderReadinessPage() {
   const submit = async (body: Record<string, unknown>, message: string) => { setBusy(true); setError(""); setNotice(""); try { await api({ method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); setNotice(message); await load(); } catch (cause) { setError(cause instanceof Error ? cause.message : "Request failed"); } finally { setBusy(false); } };
   const create = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); const form = new FormData(event.currentTarget); void submit({ operation: "create_suite", suiteVersion: form.get("suiteVersion"), label: form.get("label"), sourceReference: form.get("sourceReference") }, ar ? "تم تسجيل مجموعة الجاهزية." : "Readiness suite registered."); };
   const review = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); if (!latest) return; const form = new FormData(event.currentTarget), submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null; void submit({ operation: "review_run", runId: latest.id, version: latest.version, action: submitter?.value, note: form.get("note") }, ar ? "تم تسجيل المراجعة المستقلة." : "Independent review recorded."); };
-  return <main className={`lifecycle-shell ${ar ? "arabic" : ""}`} dir={ar ? "rtl" : "ltr"} id="main-content">
-    <aside className="lifecycle-side"><a href="/" className="provider-logo"><img src="/brand/qivaya-logo-reversed.png" alt="Qivaya"/><span>{ar ? "عمليات المنصة" : "Platform operations"}</span></a><nav><a href="/admin">{ar ? "نظرة عامة" : "Overview"}</a><a className="active" href="/admin/reminder-readiness">{ar ? "جاهزية التذكير" : "Reminder readiness"}</a><a href="/admin/report-reader">{ar ? "قارئ التقارير" : "Report Reader"}</a><a href="/admin/prescription-intelligence">{ar ? "ذكاء الوصفات" : "Prescription intelligence"}</a><a href="/admin/audit">{ar ? "سجل التدقيق" : "Audit ledger"}</a></nav><div><b>{ar ? "مراجعة مستقلة دون تشغيل" : "Independent review without activation"}</b><p>{ar ? "الدليل اصطناعي فقط ولا ينشئ حدثاً أو إشعاراً أو سجل مريض." : "Evidence is synthetic-only and creates no occurrence, notification, or patient record."}</p></div></aside>
-    <section className="lifecycle-main"><header><div><small>{ar ? "سلامة مجدول التذكير" : "REMINDER SCHEDULER SAFETY"}</small><b>{ar ? "إثبات ومراجعة قبل التشغيل" : "Evaluate and review before activation"}</b></div><div><button type="button" onClick={() => setLang(ar ? "en" : "ar")}>{ar ? "English" : "العربية"}</button><a href="/notifications">●</a></div></header><div className="lifecycle-workspace">
-      <div className="lifecycle-heading"><div><p>{ar ? "مختبر اصطناعي فقط" : "SYNTHETIC-ONLY LAB"}</p><h1>{ar ? "جاهزية تذكيرات الدواء" : "Medication Reminder Readiness"}</h1><span>{ar ? "اختبر التوقيت والحدود ومنع التكرار، ثم اطلب مراجعة مستقلة دون تشغيل الإرسال." : "Test timing, boundaries, and deduplication, then require independent review without enabling delivery."}</span></div><button type="button" onClick={() => void load()}>↻ {ar ? "تحديث" : "Refresh"}</button></div>
+  return <AdminOperationsWorkspace
+  arabic={ar}
+  eyebrow={ar ? "مختبر اصطناعي فقط" : "SYNTHETIC-ONLY LAB"}
+  title={ar ? "جاهزية تذكيرات الدواء" : "Medication Reminder Readiness"}
+  description={ar ? "اختبر التوقيت والحدود ومنع التكرار، ثم اطلب مراجعة مستقلة دون تشغيل الإرسال." : "Test timing, boundaries, and deduplication, then require independent review without enabling delivery."}
+  boundaryTitle={ar ? "مراجعة مستقلة دون تشغيل" : "Independent review without activation"}
+  boundaryDescription={ar ? "الدليل اصطناعي فقط ولا ينشئ حدثاً أو إشعاراً أو سجل مريض." : "Evidence is synthetic-only and creates no occurrence, notification, or patient record."}
+  companionHref="/admin/audit"
+  companionLabel={ar ? "سجل التدقيق" : "Audit ledger"}
+  bodyClassName="lifecycle-workspace"
+  actions={<WorkspaceAction icon="refresh" type="button" onClick={() => void load()}>↻ {ar ? "تحديث" : "Refresh"}</WorkspaceAction>}
+>
       {data && <section className="lifecycle-summary"><article><b>{data.occurrenceMaterializationEnabled || data.deliveryEnabled ? "ACTIVE" : "GATED"}</b><span>{ar ? "التشغيل والإرسال" : "materialization & delivery"}</span></article><div><b>{ar ? "فصل المشغّل عن المراجع" : "Operator–reviewer separation"}</b><p>{ar ? "لا يستطيع منفذ التقييم مراجعة تشغيله، والتحقق لا يفعّل أي مسار للمريض." : "The evaluator cannot review their own run, and verification activates no patient pathway."}</p></div></section>}
       {error && <div className="lifecycle-alert error"><span>{error}</span><button type="button" onClick={() => setError("")}>×</button></div>}{notice && <div className="lifecycle-alert success"><span>✓ {notice}</span><button type="button" onClick={() => setNotice("")}>×</button></div>}
       {data && <section className="lifecycle-grid"><div className="lifecycle-classes">{data.suites.map(item => <button type="button" key={item.id} className={suite?.id === item.id ? "active" : ""} onClick={() => setSelectedId(item.id)}><span>{item.runs[0]?.status === "verified" ? "✓" : "◇"}</span><div><b>{item.label}</b><small>{item.scenarios.length} {ar ? "حالات اصطناعية" : "synthetic scenarios"}</small></div><i className={item.runs[0]?.status === "verified" ? "approved" : "draft"}>{item.runs[0]?.status ?? item.status}</i></button>)}{data.suites.length === 0 && <p className="lifecycle-state">{ar ? "سجّل مجموعة الجاهزية للبدء." : "Register the readiness suite to begin."}</p>}</div>
@@ -34,6 +44,5 @@ export default function ReminderReadinessPage() {
           </>}
         </aside>
       </section>}
-    </div></section>
-  </main>;
+    </AdminOperationsWorkspace>;
 }

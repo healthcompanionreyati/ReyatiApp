@@ -406,6 +406,60 @@ test("pilot governance routes use one global admin operations workspace", () => 
   }
 });
 
+test("administrator lifecycle routes use one global operations workspace", () => {
+  const routes = {
+    "data-lifecycle-acceptance": "data-lifecycle-acceptance",
+    "data-lifecycle": "data-lifecycle",
+    "dependent-care": "dependent-care",
+    "dependent-transition": "dependent-care",
+    "navigator-governance": "navigator-governance",
+    observability: "observability",
+    "prescription-intelligence": "prescription-intelligence",
+    "reminder-activation-readiness": "reminder-activation-readiness",
+    "reminder-delivery-policy": "reminder-delivery-policy",
+    "reminder-readiness": "reminder-readiness",
+    "report-reader": "report-reader",
+    "retention-automation": "retention-automation",
+    "security-alerts": "security-alerts",
+  };
+  const routeTitleSource = read("app/components/AccessibilitySync.tsx");
+
+  for (const [route, endpoint] of Object.entries(routes)) {
+    const file = `app/admin/${route}/page.tsx`;
+    const source = read(file);
+    assert.match(
+      source,
+      /<AdminOperationsWorkspace/,
+      `${file}: shared admin operations workspace missing`,
+    );
+    assert.match(
+      source,
+      new RegExp(`/api/admin/${endpoint}`),
+      `${file}: endpoint changed`,
+    );
+    assert.match(
+      source,
+      /bodyClassName="lifecycle-workspace"/,
+      `${file}: legacy content bridge missing`,
+    );
+    assert.doesNotMatch(
+      source,
+      /lifecycle-shell|lifecycle-side|lifecycle-main|provider-logo/,
+      `${file}: duplicate route chrome remains`,
+    );
+    assert.doesNotMatch(
+      source,
+      /setLang/,
+      `${file}: locale control must stay in global chrome`,
+    );
+    assert.equal(
+      routeTitleSource.match(new RegExp(`"/admin/${route}":`, "g"))?.length,
+      2,
+      `${file}: English and Arabic document titles must both be registered`,
+    );
+  }
+});
+
 test("provider workforce governance uses one global Qivaya workspace shell", () => {
   const routes = {
     credentials: ["create", "preview", "submit"],
