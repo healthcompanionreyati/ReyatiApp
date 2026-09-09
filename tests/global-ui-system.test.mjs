@@ -368,6 +368,7 @@ test("pilot governance routes use one global admin operations workspace", () => 
     "pilot-launch",
     "pilot-command",
   ];
+  const routeTitleSource = read("app/components/AccessibilitySync.tsx");
 
   for (const route of routes) {
     const file = `app/admin/${route}/page.tsx`;
@@ -396,6 +397,11 @@ test("pilot governance routes use one global admin operations workspace", () => 
       source,
       /setLang/,
       `${file}: locale control must stay in global chrome`,
+    );
+    assert.match(
+      routeTitleSource,
+      new RegExp(`"/admin/${route}":`),
+      `${file}: bilingual document-title registration missing`,
     );
   }
 });

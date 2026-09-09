@@ -20,6 +20,8 @@ Nine related pilot-governance routes now use `AdminOperationsWorkspace` and the 
 
 The duplicate route-owned rail, top bar, logo, language control, page heading and boundary panel were removed. Each route retains its existing API endpoint, request payloads, role checks, optimistic-version controls, review actions and fail-closed activation boundary. The shared wrapper now owns page width, title/action reflow, global navigation, locale, theme and long-content containment. Existing lifecycle classes remain only as a bounded body-content bridge; they no longer own application chrome.
 
+The hosted acceptance pass also exposed missing document-title registrations for all nine routes. English and Arabic titles are now explicitly registered, so valid pilot workspaces no longer announce themselves as a missing page.
+
 ## Safety boundary
 
 No production or staging database fixture was created, copied or changed for this UI batch. The isolated staging runbook intentionally permits pilot-data and provider-catalogue health gates to remain data-only blockers. Production pilot seed data was not copied merely to make health reporting green.
