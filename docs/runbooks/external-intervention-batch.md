@@ -1,10 +1,12 @@
 # External intervention and acceptance batch
 
-Status date: 2026-09-09
+Status date: 2026-09-11
 
 Environment boundary: isolated staging unless a later, independently approved production window explicitly says otherwise.
 
 This is the single operating plan for the remaining work that code alone cannot complete. It consolidates the required human acceptance, owners, vendors, commercial decisions and protected credentials without weakening any existing fail-closed control.
+
+The product and technical choices are now fixed by [ADR-033](../adr/ADR-033-external-activation-baseline.md). This runbook tracks the remaining human, contractual, credential and acceptance work; it must not reopen those choices casually or treat a recorded decision as production activation.
 
 ## Rules for every intervention
 
@@ -76,13 +78,14 @@ Required decisions: pilot population and exclusions, participating providers/fac
 
 Required external inputs:
 
-- approved commercial model, currency/tax treatment and merchant-of-record decision;
-- owned Stripe account, test/live credential custodians and signed-webhook owner;
+- Tap Payments Qatar merchant onboarding for the participating facility/provider, QAR plus NAPS/QPay and supported cards;
+- approved B2B Qivaya commercial terms, currency/tax treatment and facility-as-merchant-of-record agreement;
+- Tap sandbox/live credential custodians and signed-notification owner;
 - two distinct finance/platform operators for refund maker-checker review;
 - reconciliation owner, exception SLA and bank/settlement boundary;
-- controlled test-mode acceptance and independently reviewed go/no-go evidence.
+- a Tap adapter and controlled sandbox acceptance with independently reviewed go/no-go evidence.
 
-Keep `QIVAYA_STRIPE_PAYMENTS`, `QIVAYA_STRIPE_REFUNDS` and `QIVAYA_STRIPE_RECONCILIATION` false until [the Stripe activation runbook](stripe-payments-activation.md) is complete.
+Stripe remains test/reference only and must not be activated for a Qatar-based Qivaya entity. Keep `QIVAYA_STRIPE_PAYMENTS`, `QIVAYA_STRIPE_REFUNDS` and `QIVAYA_STRIPE_RECONCILIATION` false while the vendor-neutral payment boundary is adapted to Tap. Preserve [the Stripe activation runbook](stripe-payments-activation.md) as historical acceptance coverage, not a Qatar production activation instruction.
 
 ## 5. Medical-document scanning — QV-DOC-03
 
@@ -98,32 +101,32 @@ Keep uploads, dispatch and polling false until [scanner activation](document-sca
 
 ## 6. External alerting and communications — QV-OPS-02 / QV-COMMS-01
 
-Choose and document:
+The controlled-pilot communication decision is in-app plus opt-in transactional email through Resend. SMS, WhatsApp and marketing delivery are excluded. Complete the remaining alert-activation inputs:
 
 | Decision | Required answer |
 | --- | --- |
-| Security-alert transport | Vendor/channel and contract owner |
-| Verified destinations | Role aliases only; do not put personal addresses in this file |
-| Severity thresholds | Which coded severities leave the in-app channel |
-| Response targets | Acknowledgement and escalation time per severity |
+| Security-alert transport | Resend transactional email; named contract/account owner still required |
+| Verified destinations | `security@qivaya.com`, `incident@qivaya.com`, `support@qivaya.com`; verify routing without recording personal destinations here |
+| Severity thresholds | Critical and high leave the in-app channel; medium/low remain in-app unless explicitly approved |
+| Response targets | Critical: 15-minute acknowledgement; high: 60-minute acknowledgement and 4-hour containment; medium/low: daily review |
 | On-call coverage | Named primary/backup rota and handoff process |
-| Patient messaging | SMS, WhatsApp or neither for the controlled pilot |
-| Consent model | Opt-in source, evidence, withdrawal and quiet-hours behavior |
+| Patient messaging | Neither SMS nor WhatsApp; in-app plus transactional email only |
+| Consent model | Verified contact, account master switch, category opt-in, withdrawal for new messages, and 21:00–08:00 Qatar quiet hours for non-urgent email |
 | Delivery handling | Retry, bounce/failure, suppression and incident ownership |
 
 Run a synthetic drill with privacy-safe content before any external delivery flag changes. The existing in-app route remains the authoritative fallback.
 
 ## 7. Clinical AI and external exchange — QV-CLIN-01 / QV-EXT-01
 
-Clinical AI requires an approved allowed-use statement, prohibited-use statement, model/version owner, representative evaluation dataset, acceptance thresholds, clinical reviewers, human-review workflow, incident/rollback owner and monitoring plan. Diagnosis, autonomous routing and unsupervised patient-facing interpretation remain prohibited.
+Clinical AI and user-uploaded OCR are excluded from the controlled pilot. A later draft-extraction evaluation requires an approved allowed-use statement, prohibited-use statement, model/version owner, representative evaluation dataset, acceptance thresholds, clinical reviewers, source-linked human-review workflow, incident/rollback owner and monitoring plan. Diagnosis, autonomous routing and unsupervised patient-facing interpretation remain prohibited.
 
-External exchange requires named authoritative partners and contracts for each selected capability: health-record/FHIR exchange, payer/eligibility, pharmacy/laboratory/imaging, calendar, device/wearable and identity/credential verification. Each connection needs data minimization, consent/legal basis, sandbox credentials, conformance evidence, reconciliation, outage behavior, support and key rotation before production activation.
+External exchange is excluded from the controlled pilot. The first later candidate is a read-only HL7 FHIR R4 sandbox connection. It and every subsequent payer/eligibility, pharmacy/laboratory/imaging, calendar, device/wearable or identity/credential connection require a named authoritative partner, contract, data minimization, consent/legal basis, sandbox credentials, conformance evidence, reconciliation, outage behavior, support and key rotation before production activation.
 
 ## Required activation order
 
 1. QV-STG-10 credential rotation is complete.
 2. Complete the human/device acceptance sheet and close all critical/high defects.
 3. Name pilot owners and approve the controlled scope.
-4. Select vendors/contracts and complete one integration at a time in staging.
+4. Complete the selected vendor contracts/onboarding and implement one integration at a time in staging.
 5. Collect independent approval and rollback evidence.
 6. Schedule a production window; never convert a staging pass directly into an unrestricted launch.
