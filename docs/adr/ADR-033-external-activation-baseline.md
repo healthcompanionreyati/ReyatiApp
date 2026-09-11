@@ -8,6 +8,8 @@
 
 Qivaya has working fail-closed foundations for identity, email, storage, document scanning, payments, alerting, bilingual presentation, clinical-assistance boundaries, and partner exchange. The remaining uncertainty was not primarily code: it was a set of vendor, commercial, consent, ownership, and activation decisions.
 
+As of 2026-09-11, **Qivaya is the product and working brand, not a registered legal entity**. No commercial registration or business bank account is yet available. Company formation, merchant onboarding and production vendor contracts are intentionally sequenced after the application is completed and passes synthetic production-readiness testing.
+
 This record resolves those product and technical choices without claiming that a contract has been signed, an account has been approved, a human reviewer has accepted a release, or a production feature has been switched on. No secret, personal address, patient record, or provider credential belongs in this record.
 
 ## Decisions
@@ -29,6 +31,7 @@ This record resolves those product and technical choices without claiming that a
 - **Tap Payments is the selected Qatar production candidate**, subject to merchant onboarding and contract approval. The target design is Tap-hosted checkout with QAR, NAPS/QPay and supported cards, 3DS, signed server notifications, idempotent charge handling, full refunds with maker-checker review, and read-only reconciliation.
 - No live payment flag changes until a Tap adapter and webhook verifier pass the existing synthetic, test-mode, refund, reconciliation, incident, and rollback evidence gates. Existing Stripe code and evidence remain isolated and fail closed during migration.
 - Tax treatment, healthcare-payment permissibility, facility agreements, pricing, and invoicing require finance/legal approval; this ADR is not tax or legal advice.
+- Tap merchant onboarding cannot start until the intended legal entity, commercial registration and business bank account exist. Until then, payment work is limited to vendor-neutral code, synthetic fixtures and sandbox-compatible acceptance contracts; no application screen may imply that live payment is available.
 
 Primary sources: [Stripe global availability](https://stripe.com/global), [Tap Qatar licensing](https://www.tap.company/en-qa/regulatory-licenses), [Tap NAPS/QPay integration](https://developers.tap.company/docs/qpay), and [Tap refund lifecycle](https://developers.tap.company/reference/refunds).
 
@@ -38,6 +41,7 @@ Primary sources: [Stripe global availability](https://stripe.com/global), [Tap Q
 - Production use requires private scanning and private processing, sample sharing disabled, the approved EU Central endpoint, UUID-only filenames, aggregate verdict storage, checksum verification, and fail-closed quarantine.
 - The contract and DPA must explicitly permit the intended medical-document workload and cross-border processing. If they do not, activation is rejected and the replacement must provide an approved in-region or customer-controlled deployment.
 - Uploads remain disabled until the commercial agreement, production credential, PDF page-count assurance, security review, clean/infected/failure rehearsals, and named quarantine primary/backup are complete.
+- OPSWAT commercial onboarding is postponed until after application completion and synthetic production-readiness testing. Scanner development and rehearsal remain synthetic and fail closed in the meantime.
 
 Primary sources: [OPSWAT confidentiality](https://www.opswat.com/docs/mdcloud/compliance/confidentiality), [OPSWAT privacy terms](https://www.opswat.com/legal/privacy-policy), and [OPSWAT customer DPA](https://www.opswat.com/legal/data-processing).
 
@@ -93,4 +97,4 @@ Primary source: [W3C WCAG 2.2 overview](https://www.w3.org/WAI/standards-guideli
 - QV-PAY-01 becomes a Tap onboarding and adapter programme; live Stripe activation for the Qatar entity is rejected.
 - QV-PILOT-01, QV-DOC-03, QV-OPS-02 and QV-I18N-01 remain blocked only on named people, contracts, credentials, or human acceptance evidence.
 - Every external side-effect gate remains fail closed until its runbook and independent acceptance requirements pass.
-
+- The next delivery phase is application completion and synthetic testing. It does not require company registration, a business bank account, Tap onboarding, OPSWAT onboarding or real-patient data.

@@ -4,6 +4,8 @@ Status date: 2026-09-11
 
 Environment boundary: isolated staging unless a later, independently approved production window explicitly says otherwise.
 
+Commercial boundary: Qivaya is currently a working product/brand rather than a registered legal entity. Company formation, a business bank account, merchant onboarding and paid production vendor contracts are postponed until application completion and synthetic production-readiness testing are accepted.
+
 This is the single operating plan for the remaining work that code alone cannot complete. It consolidates the required human acceptance, owners, vendors, commercial decisions and protected credentials without weakening any existing fail-closed control.
 
 The product and technical choices are now fixed by [ADR-033](../adr/ADR-033-external-activation-baseline.md). This runbook tracks the remaining human, contractual, credential and acceptance work; it must not reopen those choices casually or treat a recorded decision as production activation.
@@ -57,6 +59,8 @@ Acceptance is complete only when:
 
 ## 3. Controlled real-patient pilot — QV-PILOT-01
 
+Status: deliberately postponed until after company formation, application completion and synthetic production-readiness testing. Do not collect the owner roster or enroll a real participant merely to advance the tracker.
+
 Supply named primary and backup owners plus a coded approval/evidence reference. Blank roles block launch.
 
 | Role | Primary | Backup | Approval/evidence reference |
@@ -76,6 +80,8 @@ Required decisions: pilot population and exclusions, participating providers/fac
 
 ## 4. Payments — QV-PAY-01
 
+Status: commercial onboarding postponed. Continue vendor-neutral implementation and synthetic acceptance only; Qivaya currently has no registered entity, commercial registration or business bank account for merchant onboarding.
+
 Required external inputs:
 
 - Tap Payments Qatar merchant onboarding for the participating facility/provider, QAR plus NAPS/QPay and supported cards;
@@ -88,6 +94,8 @@ Required external inputs:
 Stripe remains test/reference only and must not be activated for a Qatar-based Qivaya entity. Keep `QIVAYA_STRIPE_PAYMENTS`, `QIVAYA_STRIPE_REFUNDS` and `QIVAYA_STRIPE_RECONCILIATION` false while the vendor-neutral payment boundary is adapted to Tap. Preserve [the Stripe activation runbook](stripe-payments-activation.md) as historical acceptance coverage, not a Qatar production activation instruction.
 
 ## 5. Medical-document scanning — QV-DOC-03
+
+Status: commercial onboarding postponed. Continue the private-scanner adapter, fail-closed controls and synthetic rehearsals only until application completion testing is accepted and an eligible legal entity can execute the agreement.
 
 Required external inputs:
 
