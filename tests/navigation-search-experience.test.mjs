@@ -6,6 +6,7 @@ import test from "node:test";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
+import { uiModule } from "./fixtures/ui-module.mjs";
 
 const require = createRequire(import.meta.url);
 function harness(file, { path = "/admin", locale = "en", props = {} } = {}) {
@@ -38,6 +39,11 @@ function harness(file, { path = "/admin", locale = "en", props = {} } = {}) {
     exports,
     require(name) {
       if (name === "react") return hooks;
+      if (name === "@/lib/ui-navigation-admin") return uiModule("lib/ui-navigation-admin.ts");
+      if (name.endsWith("/ModalLayer")) return { default: ({ children }) => React.createElement("dialog", { open: true }, children) };
+      if (name.endsWith("/Workspace")) return uiModule("app/ui/Workspace.tsx");
+      if (name.endsWith("/Icon")) return uiModule("app/ui/Icon.tsx");
+      if (name.endsWith(".module.css")) return { default: new Proxy({}, { get: (_, key) => String(key) }) };
       if (name === "next/navigation") return { usePathname: () => path };
       if (name.endsWith("/useReyatiLocale")) return { useReyatiLocale: () => [locale, () => {}] };
       if (name.endsWith("/PatientHeader")) return { default: () => null };
@@ -151,7 +157,7 @@ test("care-search form submission moves focus and scroll to results without navi
   const form = find(page.tree(), node => node.type === "form" && node.props.role === "search");
   form.props.onSubmit({ preventDefault() { calls.push(["prevent"]); } });
   assert.deepEqual(calls, [["prevent"], ["focus", true], ["scroll", "start"]]);
-  assert.ok(find(form, node => node.type === "button" && node.props.type === "submit"));
+  assert.match(renderToStaticMarkup(form), /<button[^>]*type="submit"/);
 });
 test("failed catalogue reload removes stale results and avoids false zero success", async () => {
   const page = await discovery();

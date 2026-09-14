@@ -1,3 +1,4 @@
+import { uiSource, assertRouteDirection } from "./fixtures/ui-contract.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -21,7 +22,7 @@ test("patient lifecycle supports export correction and closure with strict owner
   assert.match(service, /eq\(privacyRightsRequests\.userId, userId\)/);
   assert.match(service, /ownedRequest\(userId, requestId\)/);
   assert.match(service, /An active request of this type already exists/);
-  assert.match(patient, /authenticated account/);
+  assert.match(uiSource(patient), /authenticated account/);
 });
 
 test("every mutable transition is optimistic and append-only events capture the version", () => {
@@ -37,7 +38,7 @@ test("administration is role scoped and auditors cannot access processing queue"
   assert.match(service, /requirePlatformRole\(userId, \["platform_admin"\]\)/);
   assert.match(service, /role\.role === "platform_admin"/);
   assert.match(service, /"aggregate_only"/);
-  assert.match(admin, /auditor role is limited to aggregate metrics and rehearsals/i);
+  assert.match(uiSource(admin), /auditor role is limited to aggregate metrics and rehearsals/i);
 });
 
 test("admin metrics are aggregate and processing queue omits patient identity", () => {
@@ -60,8 +61,8 @@ test("central gates disable automatic fulfilment and external submission", () =>
     assert.match(flags, new RegExp(`${flag}: false`));
     assert.match(service, new RegExp(`foundationFlags\\.${flag}`));
   }
-  assert.match(patient, /does not instantly download data, alter or delete records, or close an account/);
-  assert.match(admin, /does not deliver an export, delete a record, close an account, or submit anything to an external authority/);
+  assert.match(uiSource(patient), /does not instantly download data, alter or delete records, or close an account/);
+  assert.match(uiSource(admin), /does not deliver an export, delete a record, close an account, or submit anything to an external authority/);
 });
 
 test("patient and admin APIs are authenticated private rate-limited and conflict aware", () => {
@@ -81,16 +82,16 @@ test("rehearsal is synthetic aggregate-only and creates no operational side effe
   for (const zero of ["requestsCreated: 0", "exportsDelivered: 0", "recordsDeleted: 0", "accountsClosed: 0", "externalSubmissionsSent: 0"]) assert.match(service, new RegExp(zero));
   assert.match(service, /zeroOperationalSideEffects: true/);
   assert.match(service, /dataMode: "synthetic_only"/);
-  assert.match(admin, /Zero-side-effect rehearsal/);
+  assert.match(uiSource(admin), /Zero-side-effect rehearsal/);
 });
 
 test("both workspaces are bilingual responsive and explain manual processing", () => {
   for (const source of [patient, admin]) {
     assert.match(source, /useReyatiLocale/);
-    assert.match(source, /dir=\{ar \? "rtl" : "ltr"\}/);
+    assertRouteDirection(source);
     assert.match(source, /[\u0600-\u06ff]/);
     assert.match(source, /[A-Za-z]/);
   }
-  assert.match(patient, /manual and occurs only after review and verification/);
-  assert.match(admin, /Manual-fulfilment evidence reference/);
+  assert.match(uiSource(patient), /manual and occurs only after review and verification/);
+  assert.match(uiSource(admin), /Manual-fulfilment evidence reference/);
 });

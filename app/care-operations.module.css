@@ -464,3 +464,49 @@
   .form textarea,
   .adminForm textarea { scroll-behavior: auto; }
 }
+
+/* Workspace-width reflow also accounts for the global navigation rail. */
+@container qv-workspace (min-width: 64.01rem) {
+  .hero:has(.heroCard) { grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr); }
+}
+
+@container qv-workspace (max-width: 64rem) {
+  .compare,
+  .progress { grid-template-columns: minmax(0, 1fr); }
+}
+
+@container qv-workspace (max-width: 42rem) {
+  .shell,
+  .console,
+  .adminShell,
+  .providerLayout,
+  .layout { padding: var(--qv-space-4) var(--qv-space-3) var(--qv-space-8); }
+  .hero { padding: var(--qv-space-6) var(--qv-space-4); }
+  .content,
+  .body,
+  .workspace,
+  .work > .content { margin-block-start: var(--qv-space-4); }
+  .panel,
+  .section,
+  .card,
+  .queueCard,
+  .metric,
+  .surfaceBody { padding: var(--qv-space-4); }
+  .form,
+  .adminForm,
+  .facts,
+  .details { grid-template-columns: minmax(0, 1fr); }
+  .wide,
+  .check { grid-column: auto; }
+  .heading,
+  .adminHead,
+  .panelHead,
+  .sectionHead,
+  .cardTop,
+  .card > header,
+  .queueCard > header { align-items: stretch; }
+  .actions > *,
+  .controls > *,
+  .button,
+  .primary { width: 100%; }
+}

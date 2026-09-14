@@ -1,3 +1,4 @@
+import { uiSource, assertRouteDirection, assertGlobalNavigation } from "./fixtures/ui-contract.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -52,7 +53,7 @@ test("automatic generation synchronization coding claims publishing and destruct
     assert.match(service, new RegExp(`foundationFlags\.${flag}`));
   }
   assert.match(service, /downstreamPublicationTriggered: false/);
-  assert.match(page, /No automatic taxonomy generation, external terminology sync, automatic publishing, or bulk destructive changes/);
+  assert.match(uiSource(page), /No automatic taxonomy generation, external terminology sync, automatic publishing, or bulk destructive changes/);
 });
 
 test("audit history is coded and excludes catalogue copy and dependency details", () => {
@@ -76,17 +77,17 @@ test("private API is authenticated rate limited role gated and action bounded", 
 test("aggregate governance and rehearsal produce no catalogue side effects", () => {
   for (const metric of ["total", "pendingReview", "approved", "active", "returned", "retired"]) assert.match(service, new RegExp(metric));
   for (const value of [/scenarioCount: 20/, /recordsCreated: 0/, /recordsActivated: 0/, /recordsRetired: 0/, /externalRequestsSent: 0/, /zeroOperationalSideEffects: true/]) assert.match(service, value);
-  assert.match(page, /Zero-side-effect rehearsal/);
+  assert.match(uiSource(page), /Zero-side-effect rehearsal/);
 });
 
 test("admin workspace is bilingual responsive accessible and recovery safe", () => {
-  assert.match(page, /useReyatiLocale/);
-  assert.match(page, /dir=\{ar \? "rtl" : "ltr"\}/);
-  assert.match(page, /role="alert"/);
-  assert.match(page, /Try again/);
-  assert.match(page, /Loading the governed register/);
-  assert.match(page, /No records in this view/);
-  assert.match(page, /aria-current="page"/);
+  assert.match(uiSource(page), /useReyatiLocale/);
+  assertRouteDirection(page);
+  assert.match(uiSource(page), /role="alert"/);
+  assert.match(uiSource(page), /Try again/);
+  assert.match(uiSource(page), /Loading the governed register/);
+  assert.match(uiSource(page), /No records in this view/);
+  assertGlobalNavigation();
   assert.match(css, /@media \(max-width: 42rem\)/);
   assert.match(css, /prefers-reduced-motion/);
 });

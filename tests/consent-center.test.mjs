@@ -1,3 +1,4 @@
+import { uiSource, assertRouteDirection } from "./fixtures/ui-contract.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -29,7 +30,7 @@ test("patients explicitly acknowledge before grant and can withdraw only owned c
   assert.match(service, /eq\(patientConsents\.userId, userId\)/);
   assert.match(service, /withdrawalAcknowledged/);
   assert.match(service, /Only an active grant can be withdrawn/);
-  assert.match(patient, /voluntarily choose to consent and know I can withdraw/);
+  assert.match(uiSource(patient), /voluntarily choose to consent and know I can withdraw/);
 });
 
 test("mutable consent and policy transitions use optimistic versions", () => {
@@ -43,7 +44,7 @@ test("immutable events preserve the policy version and are never edited", () => 
   assert.match(service, /db\.insert\(consentEvents\)/);
   assert.match(schema, /policyVersion: integer\("policy_version"\)\.notNull\(\)/);
   assert.doesNotMatch(service, /update\(consentEvents\)|delete\(consentEvents\)/);
-  assert.match(patient, /Immutable history/);
+  assert.match(uiSource(patient), /Immutable history/);
 });
 
 test("maker-checker governance separates preparer and reviewer", () => {
@@ -51,7 +52,7 @@ test("maker-checker governance separates preparer and reviewer", () => {
   assert.match(service, /current\.preparedByUserId === userId/);
   assert.match(service, /Maker-checker requires a different administrator/);
   assert.match(service, /reviewedByUserId === current\.preparedByUserId/);
-  assert.match(admin, /checker must be a different administrator from the maker/i);
+  assert.match(uiSource(admin), /checker must be a different administrator from the maker/i);
 });
 
 test("admin access is role-scoped and auditors receive aggregate metrics only", () => {
@@ -59,7 +60,7 @@ test("admin access is role-scoped and auditors receive aggregate metrics only", 
   assert.match(service, /requirePlatformRole\(userId, \["platform_admin"\]\)/);
   assert.match(service, /role\.role === "platform_admin" \? policies\.map/);
   assert.match(service, /"aggregate_only"/);
-  assert.match(admin, /auditor role is limited to aggregate metrics and rehearsals/i);
+  assert.match(uiSource(admin), /auditor role is limited to aggregate metrics and rehearsals/i);
 });
 
 test("audit metadata is coded and excludes policy notices and sensitive free text", () => {
@@ -74,8 +75,8 @@ test("central flags keep forbidden consent automation disabled", () => {
     assert.match(flags, new RegExp(`${flag}: false`));
     assert.match(service, new RegExp(`foundationFlags\\.${flag}`));
   }
-  assert.match(patient, /No blanket consent or silent renewal/);
-  assert.match(admin, /Activation here does not enable downstream use/);
+  assert.match(uiSource(patient), /No blanket consent or silent renewal/);
+  assert.match(uiSource(admin), /Activation here does not enable downstream use/);
 });
 
 test("patient and admin APIs are authenticated private rate-limited and conflict aware", () => {
@@ -95,16 +96,16 @@ test("rehearsal is synthetic aggregate-only with zero operational side effects",
   for (const zero of ["policiesChanged: 0", "consentsGranted: 0", "consentsWithdrawn: 0", "downstreamActivations: 0", "externalSynchronizations: 0"]) assert.match(service, new RegExp(zero));
   assert.match(service, /dataMode: "synthetic_only"/);
   assert.match(service, /zeroOperationalSideEffects: true/);
-  assert.match(admin, /Zero-side-effect rehearsal/);
+  assert.match(uiSource(admin), /Zero-side-effect rehearsal/);
 });
 
 test("patient and governance surfaces are bilingual responsive and explicit", () => {
   for (const source of [patient, admin]) {
     assert.match(source, /useReyatiLocale/);
-    assert.match(source, /dir=\{ar \? "rtl" : "ltr"\}/);
+    assertRouteDirection(source);
     assert.match(source, /[\u0600-\u06ff]/);
     assert.match(source, /[A-Za-z]/);
   }
-  assert.match(patient, /fresh explicit acknowledgement/);
-  assert.match(admin, /no external synchronization, provider override, or silent renewal/i);
+  assert.match(uiSource(patient), /fresh explicit acknowledgement/);
+  assert.match(uiSource(admin), /no external synchronization, provider override, or silent renewal/i);
 });

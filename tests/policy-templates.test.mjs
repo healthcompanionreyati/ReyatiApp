@@ -1,3 +1,4 @@
+import { uiSource, assertRouteDirection, assertGlobalNavigation } from "./fixtures/ui-contract.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -27,7 +28,7 @@ test("bilingual editions enforce locale parity and bounded copy", () => {
   assert.match(service, /English and Arabic copies must use the same placeholders/);
   assert.match(service, /bodyEn", 4000, 12/);
   assert.match(service, /titleEn", 160, 3/);
-  assert.match(page, /Both locales must use the same placeholders/);
+  assert.match(uiSource(page), /Both locales must use the same placeholders/);
 });
 
 test("placeholders use a fixed allowlist and reject malformed or unknown values", () => {
@@ -73,7 +74,7 @@ test("delivery legal clinical translation synchronization and auto publication s
   for (const flag of ["policyTemplatesOutboundDelivery", "policyTemplatesLegalEffect", "policyTemplatesClinicalInstructionGeneration", "policyTemplatesAutomaticTranslation", "policyTemplatesExternalSync"]) assert.match(service, new RegExp(`foundationFlags.${flag}`));
   assert.match(service, /messageSent: false/);
   assert.match(service, /externallyPublished: false/);
-  assert.match(page, /No delivery, legal effect, clinical instructions, automatic translation or publishing, or external synchronization/);
+  assert.match(uiSource(page), /No delivery, legal effect, clinical instructions, automatic translation or publishing, or external synchronization/);
 });
 
 test("private action-bounded API is authenticated, role-gated, and rate-limited", () => {
@@ -89,7 +90,7 @@ test("aggregate metrics and auditor visibility do not expose template copy", () 
   for (const metric of ["total", "pendingReview", "approved", "active", "returned", "retired", "expiring"]) assert.match(service, new RegExp(metric));
   assert.match(service, /aggregate_only/);
   assert.match(service, /role.role === "security_auditor" \? \[\] : items.map/);
-  assert.match(page, /Aggregate-only view/);
+  assert.match(uiSource(page), /Aggregate-only view/);
 });
 
 test("twenty-four scenario rehearsal has no operational side effects", () => {
@@ -98,17 +99,17 @@ test("twenty-four scenario rehearsal has no operational side effects", () => {
   assert.match(service, /outboundMessagesSent: 0/);
   assert.match(service, /externalRequestsSent: 0/);
   assert.match(service, /zeroOperationalSideEffects: true/);
-  assert.match(page, /Twenty-four scenarios without changing templates or sending messages/);
+  assert.match(uiSource(page), /Twenty-four scenarios without changing templates or sending messages/);
 });
 
 test("admin interface is bilingual, RTL, accessible, responsive, and recovery-safe", () => {
-  assert.match(page, /useReyatiLocale/);
-  assert.match(page, /dir=\{ar\?"rtl":"ltr"\}/);
-  assert.match(page, /role="alert"/);
-  assert.match(page, /Try again/);
-  assert.match(page, /Loading the private register/);
-  assert.match(page, /No templates yet/);
-  assert.match(page, /aria-current="page"/);
+  assert.match(uiSource(page), /useReyatiLocale/);
+  assertRouteDirection(page);
+  assert.match(uiSource(page), /role="alert"/);
+  assert.match(uiSource(page), /Try again/);
+  assert.match(uiSource(page), /Loading the private register/);
+  assert.match(uiSource(page), /No templates yet/);
+  assertGlobalNavigation();
   assert.match(css, /@media \(max-width: 42rem\)/);
   assert.match(css, /prefers-reduced-motion/);
 });

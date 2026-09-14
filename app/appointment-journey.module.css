@@ -5,6 +5,20 @@
   align-items: start;
 }
 
+.boundary {
+  display: grid;
+  gap: var(--qv-space-1);
+  padding: var(--qv-space-4);
+  border: 1px solid var(--qv-border);
+  border-radius: var(--qv-radius-md);
+  color: var(--qv-text);
+  background: var(--qv-primary-soft);
+  font-size: var(--qv-font-sm);
+  line-height: 1.6;
+}
+
+.boundary :where(p, span) { margin: 0; color: var(--qv-text-soft); }
+
 .panel {
   min-width: 0;
   padding: var(--qv-space-6);
@@ -143,6 +157,20 @@
 }
 
 @media (max-width: 42rem) {
+  .grid { gap: var(--qv-space-4); }
+  .panel { padding: var(--qv-space-4); border-radius: var(--qv-radius-md); }
+  .panelHead, .cardTop { align-items: stretch; }
+  .cardTop { flex-direction: column; }
+  .cardTop span { width: fit-content; }
+  .actions > button { flex: 1 1 10rem; }
+}
+
+/* Workspace-width reflow also accounts for the global navigation rail. */
+@container qv-workspace (max-width: 64rem) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@container qv-workspace (max-width: 42rem) {
   .grid { gap: var(--qv-space-4); }
   .panel { padding: var(--qv-space-4); border-radius: var(--qv-radius-md); }
   .panelHead, .cardTop { align-items: stretch; }

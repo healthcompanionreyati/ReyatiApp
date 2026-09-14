@@ -293,6 +293,9 @@ export default function AccessibilitySync() {
 
     const sync = () => {
       syncRouteScope();
+      // The root shell can hydrate before a streamed route. Mutating that
+      // route's attributes early causes React hydration mismatches.
+      if (document.querySelector('[data-qv-workspace]:not([data-qv-hydrated="true"])')) return;
       const root = document.querySelector<HTMLElement>("main[dir]");
       const direction = root?.dir === "rtl" ? "rtl" : "ltr";
       const arabic = direction === "rtl";
@@ -497,6 +500,7 @@ export default function AccessibilitySync() {
     document.addEventListener("invalid", handleInvalid, true);
     document.addEventListener("input", handleFieldInput);
     document.addEventListener("change", handleFieldInput);
+    window.addEventListener("qivaya:workspace-ready", scheduleSync);
     let observer: MutationObserver | null = null;
     syncRouteScope();
     const initialSyncTimer = window.setTimeout(() => {
@@ -516,6 +520,7 @@ export default function AccessibilitySync() {
       document.removeEventListener("invalid", handleInvalid, true);
       document.removeEventListener("input", handleFieldInput);
       document.removeEventListener("change", handleFieldInput);
+      window.removeEventListener("qivaya:workspace-ready", scheduleSync);
       document.body.classList.remove("has-open-dialog");
       delete document.body.dataset.route;
       delete document.body.dataset.denseRouteGroup;

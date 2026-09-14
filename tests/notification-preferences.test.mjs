@@ -110,7 +110,7 @@ test("synthetic rehearsal has zero operational side effects", () => {
 });
 
 test("patient and admin surfaces are bilingual accessible and recoverable", () => {
-  for (const source of [patient, admin]) { assert.match(source, /useReyatiLocale/); assert.match(source, /العربية/); assert.match(source, /English/); assert.match(source, /role="alert"/); }
+  for (const source of [patient, admin]) { assert.match(source, /useReyatiLocale/); assert.match(source, /dir=\{ar \? "rtl" : "ltr"\}/); assert.match(source, /role="alert"/); }
   assert.match(patient, /role="switch"/);
   assert.match(patient, /aria-checked/);
   assert.match(patient, /Loading your preferences/);

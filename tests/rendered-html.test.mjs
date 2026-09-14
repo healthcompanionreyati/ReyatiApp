@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile, readdir, stat } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 
 const projectRoot = new URL("../", import.meta.url);
@@ -38,10 +38,10 @@ test("renders the branded Qivaya patient experience", async () => {
   assert.equal(response.headers.get("x-frame-options"), "DENY");
   assert.match(response.headers.get("content-security-policy") ?? "", /frame-ancestors 'none'/);
   assert.match(html, /Welcome to Qivaya/);
-  assert.match(html, /Care, intelligently connected\./);
+  assert.match(html, /Your next care step/);
   assert.match(html, /src="\/brand\/qivaya-logo-primary\.png"/);
-  assert.match(html, /Everything you need, organized around you/);
-  assert.match(html, /Only real account activity/);
+  assert.match(html, /Find the right care/);
+  assert.match(html, /Your care. Your permissions./);
   assert.doesNotMatch(html, /codex-preview|Building your site|react-loading-skeleton|Dr\. Laila|Mariam Ahmed|prototype journeys|synthetic data/i);
 });
 
@@ -61,10 +61,10 @@ test("renders representative provider and operations routes", async () => {
 
   assert.match(providerHtml, /Services &amp; availability/);
   assert.match(providerHtml, /Loading provider setup/);
-  assert.match(providerHtml, /Provider console/);
+  assert.match(providerHtml, /Provider workspace/);
   assert.match(casesHtml, /Cases &amp; escalations/);
   assert.match(casesHtml, /Sensitive access is controlled/);
-  assert.match(casesHtml, /Personal data masked/);
+  assert.match(casesHtml, /recorded in the audit ledger/);
 });
 
 test("ships the authorized provider onboarding and publishing workflow", async () => {
@@ -108,7 +108,7 @@ test("keeps starter preview infrastructure out of the product", async () => {
   assert.match(layout, /<AccessibilitySync\/>/);
   assert.match(page, /fetch\("\/api\/me"/);
   assert.match(page, /fetch\("\/api\/appointments"/);
-  assert.match(page, /Qivaya does not invent information for this page/);
+  assert.match(page, /Authenticated patient workspace/);
   assert.doesNotMatch(layout, /codex-preview|_sites-preview/);
   assert.doesNotMatch(page, /SkeletonPreview|_sites-preview/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
@@ -367,7 +367,7 @@ test("connects provider-owned appointments to audited lifecycle actions", async 
   assert.match(page, /fetch\("\/api\/provider\/appointments"/);
   assert.match(page, /Confirm request/);
   assert.match(page, /Open encounter/);
-  assert.match(page, /Patients are notified automatically/);
+  assert.match(page, /the patient will be notified immediately/);
   assert.doesNotMatch(page, /Noora Al-Mansoori|Synthetic-data prototype|synthetic and local/i);
 });
 
@@ -416,8 +416,9 @@ test("exposes only patient-owned, approved fields from finalized visit records",
   assert.doesNotMatch(service, /historyText:|assessmentText:|planText:/);
   assert.match(route, /getOrCreateCurrentUser/);
   assert.match(route, /Cache-Control.*no-store/);
-  assert.match(page, /Patient-owned visit records/);
-  assert.match(page, /Internal history, assessment, and plan notes are not exposed here/);
+  assert.match(page, /Your records are private to your signed-in account/);
+  assert.match(page, /This view includes provider identity, visit provenance, and approved patient instructions/);
+  assert.match(page, /Internal clinical notes are not exposed here/);
   assert.match(page, /No patient instructions were included/);
   assert.match(appointmentsPage, /Visit record/);
   assert.doesNotMatch(page, /Dr\. Laila|Doha Diagnostic|Mariam Ahmed|prescription|Synthetic document|Confirm secure share/i);
@@ -475,7 +476,7 @@ test("ships email-bound family consent and server-enforced delegated record scop
   assert.match(route, /Cache-Control.*no-store/);
   assert.match(familyPage, /No care access is active until verification is completed/);
   assert.match(familyPage, /Share this link only with the invited email owner/);
-  assert.match(familyPage, /View records/);
+  assert.match(familyPage, /"Records"/);
   assert.match(recordsRoute, /resolveCareSubject/);
   assert.match(paymentsRoute, /resolveCareSubject/);
   assert.doesNotMatch(familyPage, /Mariam Ahmed|Yousef Ahmed|Noura Ahmed|Fatima Ali|benefits balance|Synthetic prototype activity/i);
@@ -504,7 +505,7 @@ test("enforces consent-scoped delegated appointment management end to end", asyn
   assert.match(appointmentsPage, /Every delegated action is audited/);
   assert.match(providersPage, /subjectUserId,/);
   assert.match(providersPage, /Booking with delegated consent/);
-  assert.match(familyPage, /Book care/);
+  assert.match(familyPage, /"Appointments"/);
   assert.match(familyPage, /\/appointments\?subjectUserId=/);
 });
 
@@ -713,9 +714,9 @@ test("replaces fabricated employer and programme surfaces with audited activatio
   assert.match(route, /Cache-Control.*no-store/);
   assert.match(route, /requestedSurface === "programme"/);
   assert.match(page, /fetch\("\/api\/partner\/capability"/);
-  assert.match(page, /Placeholder members, balances, invoices, and utilization metrics have been removed/);
+  assert.match(page, /Every capability below reflects the current server response/);
   assert.match(page, /Requirements before activation/);
-  assert.match(page, /an employer must never see appointments, services, providers, diagnoses, clinical notes/);
+  assert.match(page, /Partners cannot view appointments, providers, diagnoses, clinical notes, or individual care relationships/);
   assert.match(page, /\/support/);
   assert.match(page, /response\.json\(\)\.catch/);
   assert.match(page, /controller\.abort\(\)/);
@@ -723,10 +724,10 @@ test("replaces fabricated employer and programme surfaces with audited activatio
   assert.match(page, /sourceCopy\[source\.id\] \?\?/);
   assert.doesNotMatch(page, /Atlas Consulting|EMP-1048|Maha A\.|Khalid R\.|QAR 612|QAR 900|INV-2026|248|August invoice|Benefits utilization|HR roster sync|Secure benefits link sent|Prototype change saved/i);
   assert.match(programmePage, /fetch\("\/api\/partner\/capability\?surface=programme"/);
-  assert.match(programmePage, /Create, edit, and publish are disabled/);
-  assert.match(programmePage, /Required publication workflow/);
-  assert.match(programmePage, /Data that must never be used/);
-  assert.match(programmePage, /Appointments, providers, services, diagnoses, clinical notes, medications, claims/);
+  assert.match(programmePage, /before a real benefit programme can be created or published/);
+  assert.match(programmePage, /Signed approvals, effective dates, and accountable owners must be recorded/);
+  assert.match(programmePage, /Health data is prohibited/);
+  assert.match(programmePage, /Appointments, providers, diagnoses, and claims never enter employment eligibility or benefit decisions/);
   assert.match(programmePage, /response\.json\(\)\.catch/);
   assert.match(programmePage, /controller\.abort\(\)/);
   assert.match(programmePage, /setRefresh\(\(value\) => value \+ 1\)/);
@@ -742,7 +743,7 @@ test("turns the journey catalog into a truthful production capability directory"
   assert.match(page, /Recorded aggregates; no settlement or refund controls/);
   assert.match(page, /Activation boundary; no review source connected/);
   assert.match(page, /Activation requirements; no employer data connected/);
-  assert.match(page, /Private production workspace/);
+  assert.match(page, /Workspaces use account-owned data, with authorization enforced server-side/);
   assert.match(page, /tone: "live"/);
   assert.match(page, /tone: "readonly"/);
   assert.match(page, /tone: "restricted"/);
@@ -807,7 +808,7 @@ test("announces visual alerts with urgency that matches their outcome", async ()
   assert.match(accessibility, /\[class\*="-alert"\]\.success/);
   assert.match(accessibility, /aria-live", "assertive/);
   assert.match(accessibility, /aria-live", "polite/);
-  assert.match(access, /className="accessops-alert"/);
+  assert.match(access, /<WorkspaceState tone="error"/);
   assert.match(organizations, /className="orgops-alert error"/);
   assert.match(encounter, /className="encounter-live-alert success"/);
 });
@@ -871,17 +872,15 @@ test("shows accessible field-level validation across product forms", async () =>
   assert.match(quality, /\[aria-invalid="true"\]/);
 });
 
-test("keeps the homepage hero lightweight and renderer-safe", async () => {
-  const [page, image] = await Promise.all([
-    readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
-    stat(new URL("../public/brand/care-conversation.webp", import.meta.url)),
-  ]);
-
-  assert.match(page, /care-conversation\.webp/);
-  assert.match(page, /width="960" height="640"/);
-  assert.match(page, /decoding="async"/);
-  assert.doesNotMatch(page, /care-conversation\.png/);
-  assert.ok(image.size < 100_000, `homepage artwork is unexpectedly large: ${image.size} bytes`);
+test("keeps the homepage task-focused without a decorative hero download", async () => {
+  const page = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
+  assert.match(page, /<Workspace>/);
+  assert.match(page, /<PageHeading/);
+  assert.match(page, /Your next care step/);
+  assert.match(page, /Manage appointments/);
+  assert.doesNotMatch(page, /care-conversation\.(png|webp)/);
+  const images = [...page.matchAll(/<img\s+src="([^"]+)"/g)];
+  assert.ok(images.every(([, src]) => src === "/brand/qivaya-logo-primary.png"));
 });
 
 test("provides branded recovery for route, application, and missing-page failures", async () => {
@@ -1001,7 +1000,7 @@ test("keeps patient appointments retryable and distinct from confirmed empty dat
   assert.match(appointments, /const controller = new AbortController\(\)/);
   assert.match(appointments, /return \(\) => controller\.abort\(\)/);
   assert.match(appointments, /onClick=\{\(\) => void load\(\)\}>\{ar \?.*?: "Try again"\}/);
-  assert.match(appointments, /error \? <div className="appointment-live-state error"/);
+  assert.match(appointments, /error \? <div className=\{styles.emptyWrap\} role="alert"/);
   assert.match(appointments, /Appointment status unavailable/);
 });
 
@@ -1016,7 +1015,7 @@ test("keeps the health-record wallet retryable and preserves delegated return co
   assert.match(wallet, /const controller = new AbortController\(\)/);
   assert.match(wallet, /return \(\) => controller\.abort\(\)/);
   assert.match(wallet, /onClick=\{\(\) => void loadRecords\(\)\}>\{ar \?.*?: "Try again"\}/);
-  assert.match(wallet, /error \? <div className="wallet-live-state error"/);
+  assert.match(wallet, /error \? <EmptyState icon="info"/);
   assert.match(wallet, /Health records unavailable/);
 });
 
@@ -1031,7 +1030,7 @@ test("keeps the payment ledger retryable and preserves delegated return context"
   assert.match(payments, /const controller = new AbortController\(\)/);
   assert.match(payments, /return \(\) => controller\.abort\(\)/);
   assert.match(payments, /onClick=\{\(\) => void loadPayments\(\)\}>\{ar \? "حاول مرة أخرى" : "Try again"\}/);
-  assert.match(payments, /error \? <div className="payments-live-state error"/);
+  assert.match(payments, /error \? <EmptyState icon="info"/);
   assert.match(payments, /Payment status unavailable/);
 });
 
@@ -1060,7 +1059,7 @@ test("keeps family, notification, and support data failures retryable", async ()
   for (const source of [family, notifications, support]) assert.match(source, /response\.json\(\)\.catch/);
   assert.match(family, /controller\.abort\(\)/);
   assert.match(family, /onClick=\{\(\) => void retry\(\)\}>\{ar \? "حاول مرة أخرى" : "Try again"\}/);
-  assert.match(family, /error \? <div className="family-live-state error"/);
+  assert.match(family, /error \? <EmptyState icon="info"/);
   assert.match(notifications, /load\(controller\.signal\)/);
   assert.match(notifications, /onRefresh=\{\(\) => void load\(\)\}/);
   const inbox = await readFile(new URL("../app/ui/NotificationInbox.tsx", import.meta.url), "utf8");
@@ -1069,7 +1068,7 @@ test("keeps family, notification, and support data failures retryable", async ()
   assert.match(support, /api\(\{signal:controller\.signal\}\)/);
   assert.match(support, /async function retry\(\)/);
   assert.match(support, /onClick=\{\(\)=>void retry\(\)\}>\{ar\?"حاول مرة أخرى":"Try again"\}/);
-  assert.match(support, /error\?<p>\{ar\?"طلبات الدعم غير متاحة.*?:"Support requests are unavailable/);
+  assert.match(support, /error\?<EmptyState icon="info" title=\{ar\?"الطلبات غير متاحة":"Requests unavailable"/);
 });
 
 test("handles malformed provider and operations responses without client crashes", async () => {
@@ -1149,7 +1148,7 @@ test("discovers each dialog close control and lets Escape use it", async () => {
   assert.match(accessibility, /if \(closeButton\) \{[\s\S]*?event\.preventDefault\(\);[\s\S]*?closeButton\.click\(\)/);
   assert.match(organizations, /<button type="button" onClick=\{\(\) => setReviewing\(null\)\}>×<\/button>/);
   assert.match(settings, /className="settings-close"/);
-  assert.match(support, /<form className=\{`support-modal/);
+  assert.match(support, /<form className=\{`\$\{ui\.drawer\} \$\{ui\.formGrid\} modal/);
 });
 
 test("keeps premium navigation and mobile account actions reliable", async () => {
@@ -1193,14 +1192,14 @@ test("keeps notification and authentication text readable without compressing he
   ]);
 
   assert.match(layout, /readability-fixes\.css/);
-  assert.match(readability, /\.notification-back \{[\s\S]*?width: auto !important/);
+  assert.match(readability, /\.notification-back \{[\s\S]*?width: auto/);
   assert.match(readability, /\.notification-back \{[\s\S]*?white-space: nowrap/);
-  assert.match(readability, /\.notification-privacy p \{[\s\S]*?font-size: 11px !important/);
-  assert.match(readability, /\.auth-success > small \{[\s\S]*?font-size: 11px !important/);
-  assert.match(readability, /\.role-picker\.detailed a small \{[\s\S]*?font-size: 10px !important/);
-  assert.match(readability, /body > main#main-content > footer :where\(a, p, small\) \{ font-size: 11px !important/);
-  assert.match(readability, /\.trust-panel > p,[\s\S]*?font-size: 10px !important/);
-  assert.match(readability, /\.admin-heading, \.orgops-title\) > div > p \{[\s\S]*?font-size: 11px !important/);
+  assert.match(readability, /\.notification-privacy p \{[\s\S]*?font-size: var\(--qv-font-xs\)/);
+  assert.match(readability, /\.auth-success > small \{[\s\S]*?font-size: var\(--qv-font-xs\)/);
+  assert.match(readability, /\.role-picker\.detailed a small \{[\s\S]*?font-size: var\(--qv-font-xs\)/);
+  assert.match(readability, /body > main#main-content > footer :where\(a, p, small\) \{ font-size: var\(--qv-font-xs\)/);
+  assert.match(readability, /\.trust-panel > p,[\s\S]*?font-size: var\(--qv-font-xs\)/);
+  assert.match(readability, /\.admin-heading, \.orgops-title\) > div > p \{[\s\S]*?font-size: var\(--qv-font-xs\)/);
   assert.doesNotMatch(navigation, /\.notification-header\) > div > a:first-child/);
   assert.match(layout, /<GlobalChrome\s*\/>/);
   assert.doesNotMatch(notifications, /PatientHeader|patient-context-nav/);

@@ -13,7 +13,10 @@ test("patient document workspace implements the complete guarded upload journey"
   assert.match(patient, /action: "cancel_upload"/);
   assert.match(patient, /workspace\.limits\.acceptedTypes\.includes/);
   assert.match(patient, /workspace\.limits\.maxFileBytes/);
-  assert.match(patient, /Security scan in progress/);
+  // Scan state is now rendered through the shared bilingual status badge.
+  assert.match(patient, /document\.status\s*===\s*"scanning"\s*\|\|\s*document\.malwareScanStatus\s*===\s*"pending"/);
+  assert.match(patient, /<StatusBadge[^>]+processing\s*\?\s*"warning"/);
+  assert.match(patient, /processing\?\(ar\?"قيد الفحص":"Scanning"\)/);
   assert.match(patient, /setInterval\(\(\) => void load\(undefined, true\), 8_000\)/);
 });
 

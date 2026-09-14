@@ -368,3 +368,40 @@
   .credit,
   .delivery { break-inside: avoid; box-shadow: none; }
 }
+
+/* Workspace-width reflow also accounts for the global navigation rail. */
+@container qv-workspace (max-width: 64rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .heroSeal { display: none; }
+}
+
+@container qv-workspace (max-width: 42rem) {
+  .shell,
+  .console,
+  .layout,
+  .caseWork { padding: var(--qv-space-4) var(--qv-space-3) var(--qv-space-8); }
+  .hero { padding: var(--qv-space-6) var(--qv-space-4); }
+  .content,
+  .body,
+  .workspace,
+  .work > .content { margin-block-start: var(--qv-space-4); }
+  .panel,
+  .card,
+  .receipt,
+  .credit,
+  .delivery,
+  .caseRail,
+  .caseFacts { padding: var(--qv-space-4); }
+  .form { grid-template-columns: minmax(0, 1fr); }
+  .sectionHead,
+  .detailHead,
+  .caseHeader,
+  .row,
+  .toolbar,
+  .receipt > header,
+  .card > header { align-items: stretch; }
+  .actions > *,
+  .toolbar > *,
+  .primary,
+  .caseButton { width: 100%; }
+}

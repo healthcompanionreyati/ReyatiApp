@@ -744,3 +744,78 @@
   .progressRing,
   .ring { transition: none; }
 }
+
+/* Workspace-width reflow also accounts for the global navigation rail. */
+@container qv-workspace (max-width: 64rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .heroStatus { width: 100%; justify-items: start; text-align: start; }
+  .progressRing,
+  .ring { width: 6rem; height: 6rem; }
+  .progressRing::before,
+  .ring::before { width: 4.75rem; height: 4.75rem; }
+}
+
+@container qv-workspace (max-width: 42rem) {
+  .shell,
+  .layout,
+  .adminShell { padding: var(--qv-space-4) var(--qv-space-3) var(--qv-space-8); }
+  .hero { padding: var(--qv-space-6) var(--qv-space-4); }
+  .heading { padding: var(--qv-space-6) var(--qv-space-4); }
+  .panel,
+  .card,
+  .article,
+  .adminPanel,
+  .progressCard,
+  .nextPanel,
+  .starter,
+  .setup,
+  .controls,
+  .gates,
+  .stageSection,
+  .dependencies,
+  .distributions,
+  .coverage,
+  .rehearsals,
+  .roadmap,
+  .summary,
+  .evidence,
+  .details,
+  .nextSteps { padding: var(--qv-space-4); }
+  .form,
+  .setupForm,
+  .policyForm,
+  .adminForm,
+  .policyCopy,
+  .setupPair { grid-template-columns: minmax(0, 1fr); }
+  .stageCard,
+  .actionCard,
+  .gateClear,
+  .gateBlocked,
+  .dependency,
+  .nextAction { grid-template-columns: auto minmax(0, 1fr); }
+  .stageCard > :last-child,
+  .actionCard > :last-child,
+  .gateClear > :last-child,
+  .gateBlocked > :last-child,
+  .dependency > :last-child,
+  .nextAction > :last-child { grid-column: 2; }
+  .panelHead,
+  .adminHead,
+  .sectionHead,
+  .groupHead,
+  .controlRow,
+  .row,
+  .card > header { align-items: stretch; }
+  .actions > *,
+  .adminActions > *,
+  .formActions > *,
+  .controlActions > *,
+  .starterActions > *,
+  .primary,
+  .secondary,
+  .danger,
+  .refresh { width: 100%; }
+  .article button,
+  .button,
+  .run { width: 100%; }
+}

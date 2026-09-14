@@ -47,10 +47,10 @@ test("all four endpoints are active-account protected, no-store, bounded and wri
 
 test("change-control experience is bilingual, themed, responsive, discoverable, and registered", async () => {
   const [workspace, css, nav, titles, dashboard, registry, preflight, launch, runbook] = await Promise.all([
-    read("app/components/DocumentChangeControlWorkspace.tsx"), read("app/components/document-change-control-workspace.module.css"), read("app/components/AdminNavigation.tsx"), read("app/components/AccessibilitySync.tsx"), read("app/admin/page.tsx"), read("lib/capability-registry.ts"), read("app/components/DocumentPreflightWorkspace.tsx"), read("lib/document-launch-readiness.ts"), read("docs/runbooks/document-production-change-control-suite.md"),
+    read("app/components/DocumentChangeControlWorkspace.tsx"), read("app/components/document-change-control-workspace.module.css"), read("lib/ui-navigation-admin.ts"), read("app/components/AccessibilitySync.tsx"), read("lib/ui-navigation-admin.ts"), read("lib/capability-registry.ts"), read("app/components/DocumentPreflightWorkspace.tsx"), read("lib/document-launch-readiness.ts"), read("docs/runbooks/document-production-change-control-suite.md"),
   ]);
   for (const route of ["document-change-window", "document-change-review", "document-change-observation", "document-rollback-control"]) { assert.match(workspace, new RegExp(`/admin/${route}`)); assert.match(nav, new RegExp(`/admin/${route}`)); assert.match(titles, new RegExp(`/admin/${route}`)); assert.match(dashboard, new RegExp(`/admin/${route}`)); }
-  assert.match(workspace, /التحكم بتغيير المستندات/); assert.match(workspace, /DOCUMENT CHANGE CONTROL/); assert.match(css, /data-theme="dark"/); assert.match(css, /@media\(max-width:720px\)/);
+  assert.match(workspace, /التحكم بتغيير المستندات/); assert.match(workspace, /DOCUMENT CHANGE CONTROL/); assert.match(css, /var\(--qv-surface\)/); assert.match(css, /@media \(max-width: 42rem\)/);
   for (const capability of ["document_change_window_preparation", "document_change_independent_review", "document_change_posture_verification", "document_change_rollback_control"]) assert.match(registry, new RegExp(capability));
   assert.match(preflight, /\/admin\/document-change-window/); assert.match(launch, /\/admin\/document-change-window/); assert.match(runbook, /four protected workspaces/);
 });

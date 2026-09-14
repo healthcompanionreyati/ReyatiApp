@@ -55,15 +55,15 @@ test("four routes share protected no-store handling and limit writes", async () 
 
 test("preflight suite is bilingual, themed, responsive, discoverable, and registered", async () => {
   const [workspace, css, nav, titles, registry, dashboard, launch, runbook] = await Promise.all([
-    read("app/components/DocumentPreflightWorkspace.tsx"), read("app/components/document-preflight-workspace.module.css"), read("app/components/AdminNavigation.tsx"), read("app/components/AccessibilitySync.tsx"), read("lib/capability-registry.ts"), read("app/admin/page.tsx"), read("lib/document-launch-readiness.ts"), read("docs/runbooks/document-production-preflight-suite.md"),
+    read("app/components/DocumentPreflightWorkspace.tsx"), read("app/components/document-change-control-workspace.module.css"), read("lib/ui-navigation-admin.ts"), read("app/components/AccessibilitySync.tsx"), read("lib/capability-registry.ts"), read("lib/ui-navigation-admin.ts"), read("lib/document-launch-readiness.ts"), read("docs/runbooks/document-production-preflight-suite.md"),
   ]);
   for (const route of ["legal-hold-review", "retention-safety", "document-runtime-posture", "document-activation-preflight"]) {
     assert.match(nav, new RegExp(`/admin/${route}`)); assert.match(titles, new RegExp(`/admin/${route}`)); assert.match(dashboard, new RegExp(`/admin/${route}`));
   }
   assert.match(workspace, /فحص إنتاج المستندات/);
   assert.match(workspace, /DOCUMENT PRODUCTION PREFLIGHT/);
-  assert.match(css, /data-theme="dark"/);
-  assert.match(css, /@media\(max-width:720px\)/);
+  assert.match(css, /var\(--qv-surface\)/);
+  assert.match(css, /@media \(max-width: 42rem\)/);
   for (const capability of ["document_legal_hold_review_desk", "document_retention_safety_desk", "document_runtime_posture_inspector", "document_activation_preflight"]) assert.match(registry, new RegExp(capability));
   assert.match(launch, /\/admin\/retention-safety/);
   assert.match(launch, /\/admin\/legal-hold-review/);

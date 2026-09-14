@@ -214,3 +214,31 @@
 @media (prefers-reduced-motion: reduce) {
   .form textarea { scroll-behavior: auto; }
 }
+
+/* Workspace-width reflow also accounts for the global navigation rail. */
+@container qv-workspace (max-width: 64rem) {
+  .two { grid-template-columns: minmax(0, 1fr); }
+  .sticky { position: static; }
+}
+
+@container qv-workspace (max-width: 42rem) {
+  .shell,
+  .console { padding: var(--qv-space-4) var(--qv-space-3) var(--qv-space-8); }
+  .hero { padding: var(--qv-space-6) var(--qv-space-4); }
+  .shell > .panel,
+  .shell > .body,
+  .work > .content { margin-block-start: var(--qv-space-4); }
+  .panel,
+  .card,
+  .metric,
+  .surfaceBody { padding: var(--qv-space-4); }
+  .form,
+  .details { grid-template-columns: minmax(0, 1fr); }
+  .wide,
+  .check { grid-column: auto; }
+  .card header { align-items: stretch; }
+  .actions > *,
+  .form button,
+  .button,
+  .primary { width: 100%; }
+}

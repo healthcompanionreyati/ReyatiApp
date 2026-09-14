@@ -1,3 +1,4 @@
+import { uiSource } from "./fixtures/ui-contract.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -39,12 +40,12 @@ test("continuity operations are role-scoped, optimistic, audited, and notificati
 
 test("continuity UI is bilingual and confirms irreversible cancellation", async () => {
   const page = await source("app/admin/continuity/page.tsx"); const css = await source("app/care-continuity.css");
-  assert.match(page, /Care Continuity Centre/);
-  assert.match(page, /مركز استمرارية الرعاية/);
-  assert.match(page, /<ConfirmActionDialog/);
-  assert.match(page, /locale=\{lang\}/);
-  assert.match(page, /minLength=\{10\} maxLength=\{1000\}/);
-  assert.match(page, /does not imply payment or refund movement/);
+  assert.match(uiSource(page), /Care Continuity Centre/);
+  assert.match(uiSource(page), /مركز استمرارية الرعاية/);
+  assert.match(uiSource(page), /<ConfirmActionDialog/);
+  assert.match(uiSource(page), /locale=\{lang\}/);
+  assert.match(uiSource(page), /minLength=\{10\} maxLength=\{1000\}/);
+  assert.match(uiSource(page), /does not imply payment or refund movement/);
   assert.match(css, /continuity-layout/);
 });
 

@@ -34,7 +34,7 @@ const journeys: Journey[] = [
   { group: "operations", href: "/admin/cases", icon: "◇", title: "Support operations", titleAr: "عمليات الدعم", text: "Role-gated case ownership, replies, and resolution", textAr: "ملكية الحالات والردود والحل حسب الدور", status: "Restricted", statusAr: "مقيّد", tone: "restricted" },
   { group: "operations", href: "/admin/moderation", icon: "◉", title: "Review moderation", titleAr: "إشراف التقييمات", text: "Activation boundary; no review source connected", textAr: "حدود تفعيل؛ لا يوجد مصدر تقييمات متصل", status: "Not active", statusAr: "غير نشط", tone: "inactive" },
   { group: "operations", href: "/admin/audit", icon: "▤", title: "Audit ledger", titleAr: "سجل التدقيق", text: "Scoped, append-only privileged event history", textAr: "سجل أحداث مميّزة محدد وغير قابل للتعديل", status: "Restricted", statusAr: "مقيّد", tone: "restricted" },
-  { group: "all", href: "/auth", icon: "✓", title: "Secure account", titleAr: "الحساب الآمن", text: "ChatGPT identity and role-aware workspace entry", textAr: "هوية ChatGPT والدخول إلى المساحات حسب الدور", status: "Live", statusAr: "نشط", tone: "live" },
+  { group: "all", href: "/auth", icon: "✓", title: "Secure account", titleAr: "الحساب الآمن", text: "Verified identity and role-aware workspace entry", textAr: "هوية موثقة والدخول إلى المساحات حسب الدور", status: "Live", statusAr: "نشط", tone: "live" },
 ];
 
 const capabilityByHref: Record<string, string> = {

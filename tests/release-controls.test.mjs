@@ -1,3 +1,4 @@
+import { uiSource, assertRouteDirection, assertGlobalNavigation } from "./fixtures/ui-contract.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -46,7 +47,7 @@ test("approval is evidence only and no activation endpoint or lifecycle exists",
   assert.match(service, /proposal_approved_as_evidence/);
   assert.doesNotMatch(api, /body\.action === "activate"|body\.action === "deploy"/);
   assert.doesNotMatch(schema, /activatedAt|deployedAt/);
-  assert.match(page, /Approval is not activation/);
+  assert.match(uiSource(page), /Approval is not activation/);
 });
 
 test("proposal requires ownership rollback expiry and a valid change window", () => {
@@ -77,17 +78,17 @@ test("aggregate metrics and 20-plus rehearsal are zero side effect", () => {
   for (const metric of ["total", "pendingReview", "approvedEvidence", "returned", "expired"]) assert.match(service, new RegExp(metric));
   assert.match(service, /scenarioCount = scenarios\.length/);
   for (const value of [/proposalsChanged: 0/, /runtimeActivations: 0/, /deployments: 0/, /externalRequests: 0/, /zeroOperationalSideEffects: true/]) assert.match(service, value);
-  assert.match(page, /More than twenty scenarios/);
+  assert.match(uiSource(page), /More than twenty scenarios/);
 });
 
 test("admin workspace is bilingual RTL responsive and recovery safe", () => {
-  assert.match(page, /useReyatiLocale/);
-  assert.match(page, /dir=\{ar \? "rtl" : "ltr"\}/);
-  assert.match(page, /role="alert"/);
-  assert.match(page, /Try again/);
-  assert.match(page, /Loading the private release register/);
-  assert.match(page, /No proposals in this view/);
-  assert.match(page, /aria-current="page"/);
+  assert.match(uiSource(page), /useReyatiLocale/);
+  assertRouteDirection(page);
+  assert.match(uiSource(page), /role="alert"/);
+  assert.match(uiSource(page), /Try again/);
+  assert.match(uiSource(page), /Loading the private release register/);
+  assert.match(uiSource(page), /No proposals in this view/);
+  assertGlobalNavigation();
   assert.match(css, /@media \(max-width: 42rem\)/);
   assert.match(css, /prefers-reduced-motion/);
 });

@@ -23,6 +23,7 @@ function component(file) {
   return exports;
 }
 const Inbox = component("app/ui/NotificationInbox.tsx").default;
+const { Workspace } = component("app/ui/Workspace.tsx");
 const noop = () => {};
 const defaults = { ar: false, items: [], unreadCount: 0, filter: "all", loading: false, loadingMore: false, saving: false, error: "", notice: "", hasMore: false, onFilter: noop, onRefresh: noop, onRead: noop, onReadAll: noop, onMore: noop, onDismiss: noop };
 const render = props => renderToStaticMarkup(React.createElement(Inbox, { ...defaults, ...props }));
@@ -93,6 +94,9 @@ test("inbox actions call the supplied controller and cannot change filters mid-s
   function elements(node) {
     if (!node || typeof node !== "object") return [];
     if (Array.isArray(node)) return node.flatMap(elements);
+    // This controller test inspects real action components. Workspace lifecycle
+    // hooks run in React/browser acceptance, not during manual tree traversal.
+    if (node.type === Workspace) return elements(node.props.children);
     if (typeof node.type === "function") return elements(node.type(node.props));
     return [node, ...elements(node.props?.children)];
   }
@@ -109,8 +113,8 @@ test("Arabic content and responsive structure remain shared with the English inb
   assert.match(html, /صندوق الوارد/);
   assert.match(html, /تفضيلات التواصل/);
   const css = read("app/ui/inbox.module.css");
-  assert.match(css, /grid-template-columns: minmax\(0, 1fr\) var\(--qv-aside\)/);
-  assert.match(css, /@media \(max-width: 64rem\)/);
+  assert.match(css, /grid-template-columns: minmax\(0, 1fr\) minmax\(16rem, var\(--qv-aside\)\)/);
+  assert.match(css, /@container qv-workspace \(max-width: 58rem\)[^{]*\{\s*\.layout\s*\{\s*grid-template-columns: minmax\(0, 1fr\)/);
   assert.match(css, /width: 100%; min-width: 0/);
   assert.doesNotMatch(css, /word-break: break-all|width: 28[0-9]px/);
 });
@@ -136,7 +140,7 @@ test("care filters and provider cards own their hydrated layout without legacy r
   assert.match(page, /<label>\{ar \? "الجنس" : "Gender"\}<select/);
   assert.match(page, /reyatiNumber\(service\.feeQar, lang\)/);
   assert.match(page, /onClick=\{\(\) => openProvider\(provider\)\}/);
-  assert.match(read("app/ui/care.module.css"), /@container \(max-width: 44rem\)/);
+  assert.match(read("app/ui/care.module.css"), /@container qv-workspace \(max-width: 48rem\)[^{]*\{\s*\.providerCard\s*\{\s*grid-template-columns: 3rem minmax\(0, 1fr\)/);
   assert.match(read("app/ui/workspace.module.css"), /\.pageHeading > div \{ margin: 0; padding: 0/);
-  assert.match(read("app/ui/workspace.module.css"), /\.pageHeading \{[^}]*padding: 0; border: 0;/);
+  assert.match(read("app/ui/workspace.module.css"), /\.pageHeading \{[^}]*height: auto;[^}]*padding: var\(--qv-space-5\) 0 var\(--qv-space-6\); border: 0;/);
 });

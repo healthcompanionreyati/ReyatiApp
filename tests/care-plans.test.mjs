@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { uiSource } from "./fixtures/ui-contract.mjs";
 
 const files = {
   schema: await readFile(new URL("../db/care-plans-schema.ts", import.meta.url), "utf8"),
@@ -65,7 +66,7 @@ test("emergency boundary is explicit and bilingual", () => {
 
 test("clinical automation and external side effects remain excluded", () => {
   assert.doesNotMatch(files.service, /openai|anthropic|diagnos|recommendationEngine|deviceApi|sendSms|sendEmail|webhook|fetch\(/i);
-  assert.match(files.adminPage, /No diagnosis, autonomous recommendation, device integration, clinical automation, or external messaging is enabled/);
+  assert.match(uiSource(files.adminPage), /No diagnosis, autonomous recommendation, device integration, clinical automation, or external messaging is enabled/);
   assert.match(files.service, /externalMessagesSent: 0/);
   assert.match(files.service, /deviceActionsTriggered: 0/);
   assert.match(files.service, /clinicalInstructionsChanged: 0/);

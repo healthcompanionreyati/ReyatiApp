@@ -1,6 +1,8 @@
 /* Scoped product primitives; no dependencies on legacy page class names. */
 .workspace { container: qv-workspace / inline-size; width: 100%; max-width: var(--qv-content); min-width: 0; margin-inline: auto; padding: var(--qv-space-8) var(--qv-page-gutter) var(--qv-space-12); --qv-local-text: var(--qv-text); --qv-local-muted: var(--qv-text-soft); }
 .workspace :where(section, article, aside, header, footer, form, fieldset, div) { min-inline-size: 0; max-inline-size: 100%; }
+/* Card headings are content, not application bars: translated titles must grow. */
+.workspace :where(article, section) > header { height: auto; min-height: 0; }
 .workspace :where(h1, h2, h3, p, small, label, li, dt, dd) { min-width: 0; max-inline-size: 100%; overflow-wrap: break-word; word-break: normal; }
 .workspace :where(code, pre, samp, kbd, [data-qv-identifier]) { overflow-wrap: anywhere; word-break: break-word; }
 .pageHeading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--qv-space-6); width: 100%; height: auto; min-height: 9rem; padding: var(--qv-space-5) 0 var(--qv-space-6); border: 0; border-block-end: 1px solid var(--qv-border); border-radius: 0; background: transparent; box-shadow: none; margin-block-end: var(--qv-space-8); }

@@ -30,7 +30,8 @@ test("the task tracker uses stable statuses and has at most one active batch", (
 });
 
 test("external activation work remains visibly blocked", () => {
-  for (const task of ["QV-PILOT-01", "QV-PAY-01", "QV-DOC-03", "QV-OPS-02", "QV-CLIN-01"]) {
+  for (const task of ["QV-PILOT-01", "QV-PAY-01", "QV-DOC-03", "QV-OPS-02"]) {
     assert.match(tracker, new RegExp(`BLOCKED — ${task}:`));
   }
+  assert.match(tracker, /DEFERRED — QV-CLIN-01:/);
 });

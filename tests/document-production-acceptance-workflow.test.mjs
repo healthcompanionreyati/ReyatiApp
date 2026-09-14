@@ -30,9 +30,9 @@ test("four APIs share active-account auth, no-store responses, bounded bodies an
 });
 
 test("workflow is bilingual, dark themed, responsive, discoverable and registered", async () => {
-  const [workspace,css,nav,titles,dashboard,registry,launch,runbook] = await Promise.all([read("app/components/DocumentAcceptanceWorkspace.tsx"),read("app/components/document-change-control-workspace.module.css"),read("app/components/AdminNavigation.tsx"),read("app/components/AccessibilitySync.tsx"),read("app/admin/page.tsx"),read("lib/capability-registry.ts"),read("lib/document-launch-readiness.ts"),read("docs/runbooks/document-production-acceptance-workflow.md")]);
+  const [workspace,css,nav,titles,dashboard,registry,launch,runbook] = await Promise.all([read("app/components/DocumentAcceptanceWorkspace.tsx"),read("app/components/document-change-control-workspace.module.css"),read("lib/ui-navigation-admin.ts"),read("app/components/AccessibilitySync.tsx"),read("lib/ui-navigation-admin.ts"),read("lib/capability-registry.ts"),read("lib/document-launch-readiness.ts"),read("docs/runbooks/document-production-acceptance-workflow.md")]);
   for (const route of ["document-assurance-collection","document-assurance-review","lifecycle-acceptance-submission","lifecycle-acceptance-review"]) { assert.match(workspace,new RegExp(`/admin/${route}`)); assert.match(nav,new RegExp(`/admin/${route}`)); assert.match(titles,new RegExp(`/admin/${route}`)); assert.match(dashboard,new RegExp(`/admin/${route}`)); }
-  assert.match(workspace,/ضمان وقبول الإنتاج/); assert.match(workspace,/PRODUCTION ASSURANCE & ACCEPTANCE/); assert.match(css,/data-theme="dark"/); assert.match(css,/@media\(max-width:720px\)/);
+  assert.match(workspace,/ضمان وقبول الإنتاج/); assert.match(workspace,/PRODUCTION ASSURANCE & ACCEPTANCE/); assert.match(css,/var\(--qv-surface\)/); assert.match(css,/@media \(max-width: 42rem\)/);
   for (const capability of ["document_assurance_collection_desk","document_assurance_independent_review","lifecycle_acceptance_submission_desk","lifecycle_acceptance_independent_review"]) assert.match(registry,new RegExp(capability));
   assert.match(launch,/\/admin\/document-assurance-collection/); assert.match(launch,/\/admin\/lifecycle-acceptance-submission/); assert.match(runbook,/Four protected workspaces/);
 });

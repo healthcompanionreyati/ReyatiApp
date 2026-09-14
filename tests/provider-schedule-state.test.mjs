@@ -7,6 +7,7 @@ import { runInNewContext } from "node:vm";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
+import { uiModule } from "./fixtures/ui-module.mjs";
 
 const require = createRequire(import.meta.url);
 const source = readFileSync(new URL("../app/provider/page.tsx", import.meta.url), "utf8");
@@ -44,6 +45,7 @@ function harness(locale = "en") {
       if (name.endsWith("/useReyatiLocale")) return { useReyatiLocale: () => [locale, () => {}] };
       if (name.endsWith("/Icon")) return { default: () => React.createElement("svg"), navigationIcon: () => "records" };
       if (name.endsWith("/Workspace")) return {
+        WorkspaceState: uiModule("app/ui/Workspace.tsx").WorkspaceState,
         Action: ({ children, variant, icon, ...props }) => React.createElement("button", props, children),
         ActionLink: ({ children, variant, icon, ...props }) => React.createElement("a", props, children),
         EmptyState: ({ title, description, children, busy }) => React.createElement("div", { role: "status", "aria-busy": busy }, title, description, children),
@@ -111,7 +113,7 @@ test("pending-provider denial presents setup recovery instead of an empty schedu
   noScheduleData(html);
   assert.match(html, /role="alert"/);
   assert.match(html, /Provider setup required/);
-  assert.match(html, /href="\/provider\/services">Review provider setup/);
+  assert.match(html, /href="\/provider\/services"[^>]*>Review provider setup/);
 });
 
 test("Arabic denial preserves RTL and the localized setup action", async () => {

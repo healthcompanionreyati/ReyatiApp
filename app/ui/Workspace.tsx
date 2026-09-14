@@ -1,13 +1,22 @@
-import type { ButtonHTMLAttributes, AnchorHTMLAttributes, ReactNode } from "react";
+"use client";
+
+import { useEffect, useRef, type ButtonHTMLAttributes, type AnchorHTMLAttributes, type ReactNode } from "react";
 import Icon, { type IconName } from "./Icon";
 import styles from "./workspace.module.css";
 
 export function Workspace({ children }: { children: ReactNode }) {
-  return <div className={styles.workspace} data-qv-workspace>{children}</div>;
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // Legacy accessibility enhancements must not mutate streamed React markup
+    // before this workspace has hydrated.
+    if (root.current) root.current.dataset.qvHydrated = "true";
+    window.dispatchEvent(new Event("qivaya:workspace-ready"));
+  }, []);
+  return <div ref={root} className={styles.workspace} data-qv-workspace>{children}</div>;
 }
 export function PageHeading({ eyebrow, title, description, actions }: { eyebrow?: string; title: string; description?: string; actions?: ReactNode }) {
   return <header className={styles.pageHeading} data-qv-heading>
-    <div>{eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}<h1>{title}</h1>{description && <p className={styles.description}>{description}</p>}</div>
+    <div>{eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}<h1 id="qivaya-page-content" tabIndex={-1}>{title}</h1>{description && <p className={styles.description}>{description}</p>}</div>
     {actions && <div className={styles.actions}>{actions}</div>}
   </header>;
 }

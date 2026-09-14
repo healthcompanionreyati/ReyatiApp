@@ -1,3 +1,4 @@
+import { uiSource } from "./fixtures/ui-contract.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -38,13 +39,14 @@ test("API is authenticated, private, role-gated, rate-limited, and operation-whi
 
 test("participant workspace is bilingual, responsive, accessible, and dark-theme aware", async () => {
   const [page, css] = await Promise.all([read("app/admin/pilot-participant-rehearsal/page.tsx"), read("app/admin-governance.module.css")]);
-  assert.match(page, /Participant Journey Rehearsal/);
-  assert.match(page, /بروفة رحلة المشارك/);
-  assert.match(page, /AdminNavigation/);
-  assert.match(page, /aria-live/);
-  assert.match(page, /aria-label/);
-  assert.match(page, /next\/image/);
-  assert.match(page, /plan\.checks\.map/);
+  assert.match(uiSource(page), /Participant Journey Rehearsal/);
+  assert.match(uiSource(page), /بروفة رحلة المشارك/);
+  assert.match(uiSource(page), /AdminOperationsWorkspace/);
+  assert.match(uiSource(page), /aria-live/);
+  assert.match(uiSource(page), /aria-label/);
+  assert.doesNotMatch(page, /next\/image/); // Branding belongs to the single global rail.
+  assert.match(await read("app/ui/GlobalChrome.tsx"), /next\/image/);
+  assert.match(uiSource(page), /plan\.checks\.map/);
   assert.match(css, /var\(--qv-bg\)/);
   assert.match(css, /@media \(max-width: 42rem\)/);
   assert.match(css, /overflow-wrap: anywhere/);
@@ -66,8 +68,8 @@ test("evidence export is aggregate-only and journey is discoverable", async () =
 
 test("initial workspace loading cancels on unmount without synchronous effect state writes", async () => {
   const page = await read("app/admin/pilot-participant-rehearsal/page.tsx");
-  assert.match(page, /requestCentre\(undefined, controller\.signal\)/);
-  assert.match(page, /return \(\) => controller\.abort\(\)/);
-  assert.match(page, /if \(controller\.signal\.aborted\) return/);
+  assert.match(uiSource(page), /requestCentre\(undefined, controller\.signal\)/);
+  assert.match(uiSource(page), /return \(\) => controller\.abort\(\)/);
+  assert.match(uiSource(page), /if \(controller\.signal\.aborted\) return/);
   assert.doesNotMatch(page, /useEffect\(\(\) => \{ void load\(\)/);
 });

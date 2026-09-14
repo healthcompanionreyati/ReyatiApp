@@ -1,3 +1,4 @@
+import { uiSource } from "./fixtures/ui-contract.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -44,8 +45,8 @@ test("refund endpoint is authenticated, rate limited, and idempotent", async () 
 
 test("finance UI separates execution from signed confirmation and reconciliation", async () => {
   const page = await source("app/admin/finance-controls/page.tsx");
-  assert.match(page, /Execute approved refund/);
-  assert.match(page, /signed Stripe webhook confirms the refund/);
-  assert.match(page, /refundExecution\?\.status==="confirmed"/);
+  assert.match(uiSource(page), /Execute approved refund/);
+  assert.match(uiSource(page), /signed Stripe webhook confirms the refund/);
+  assert.match(uiSource(page), /refundExecution\?\.status\s*===\s*"confirmed"/);
   assert.doesNotMatch(page, /signin-with-chatgpt/);
 });

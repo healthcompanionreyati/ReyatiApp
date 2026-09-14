@@ -1,3 +1,4 @@
+import { uiSource, assertRouteDirection, assertGlobalNavigation } from "./fixtures/ui-contract.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -26,12 +27,12 @@ test("existing account, patient profile, and contact models are used without ide
 });
 
 test("all editable profile fields are explicit, bounded, and versioned", () => {
-  for (const field of ["reyatiDisplayName", "preferredLanguage", "timezone", "contactDisplayPreference", "emergencyContactReference", "communicationSupportNeeds", "completionState"]) { assert.match(schema, new RegExp(field)); assert.match(service, new RegExp(field)); assert.match(patient, new RegExp(field)); }
+  for (const field of ["reyatiDisplayName", "preferredLanguage", "timezone", "contactDisplayPreference", "emergencyContactReference", "communicationSupportNeeds", "completionState"]) { assert.match(schema, new RegExp(field)); assert.match(service, new RegExp(field)); assert.match(uiSource(patient), new RegExp(field)); }
   assert.match(service, /DISPLAY_NAME_LIMIT = 80/);
   assert.match(service, /EMERGENCY_CONTACT_REFERENCE_LIMIT = 160/);
   assert.match(service, /COMMUNICATION_SUPPORT_NEEDS_LIMIT = 500/);
-  assert.match(patient, /maxLength=\{data\.options\.emergencyContactReferenceLimit\}/);
-  assert.match(patient, /maxLength=\{data\.options\.communicationSupportNeedsLimit\}/);
+  assert.match(uiSource(patient), /maxLength=\{data\.options\.emergencyContactReferenceLimit\}/);
+  assert.match(uiSource(patient), /maxLength=\{data\.options\.communicationSupportNeedsLimit\}/);
 });
 
 test("strict ownership, optimistic concurrency, and idempotent updates protect mutations", () => {
@@ -48,16 +49,16 @@ test("immutable events and audit metadata exclude contact values and notes", () 
   assert.match(service, /changedCodesJson: JSON\.stringify\(changedCodes\)/);
   assert.match(service, /contactValuesIncluded: false/);
   assert.match(service, /noteContentIncluded: false/);
-  assert.match(patient, /Immutable coded history/);
+  assert.match(uiSource(patient), /Immutable coded history/);
 });
 
 test("identity and contact claims are clear and safe", () => {
-  assert.match(patient, /Sign-in identity is read-only/);
-  assert.match(patient, /does not change them or claim contact verification/);
-  assert.match(patient, /Read-only identity/);
-  assert.match(patient, /User-entered, optional, and not a verified contact method/);
-  assert.match(patient, /not an emergency dispatch service/);
-  assert.match(patient, /No clinical needs are inferred/);
+  assert.match(uiSource(patient), /Sign-in identity is read-only/);
+  assert.match(uiSource(patient), /does not change them or claim contact verification/);
+  assert.match(uiSource(patient), /Read-only identity/);
+  assert.match(uiSource(patient), /User-entered, optional, and not a verified contact method/);
+  assert.match(uiSource(patient), /not an emergency dispatch service/);
+  assert.match(uiSource(patient), /No clinical needs are inferred/);
 });
 
 test("central flags keep forbidden profile capabilities disabled", () => {
@@ -75,8 +76,8 @@ test("admin governance is aggregate-only and excludes identities and content", (
   assert.match(service, /requirePlatformRole\(userId, \["platform_admin", "security_auditor"\]\)/);
   assert.match(service, /visibility: "aggregate_only"/);
   assert.match(service, /groupBy\(patientProfileSettings\.completionState\)/);
-  assert.match(admin, /Administrators cannot view patient names, email addresses, emergency references, or communication needs/);
-  assert.match(admin, /Counts only; no user-level rows, contact values, references, or note content/);
+  assert.match(uiSource(admin), /Administrators cannot view patient names, email addresses, emergency references, or communication needs/);
+  assert.match(uiSource(admin), /Counts only; no user-level rows, contact values, references, or note content/);
 });
 
 test("synthetic rehearsal has zero operational side effects", () => {
@@ -84,11 +85,11 @@ test("synthetic rehearsal has zero operational side effects", () => {
   for (const zero of ["profilesChanged: 0", "identitiesMutated: 0", "contactsVerified: 0", "identitiesDisclosed: 0", "externalSynchronizations: 0", "clinicalInferences: 0"]) assert.match(service, new RegExp(zero));
   assert.match(service, /dataMode: "synthetic_only"/);
   assert.match(service, /zeroOperationalSideEffects: true/);
-  assert.match(admin, /Zero-side-effect rehearsal/);
+  assert.match(uiSource(admin), /Zero-side-effect rehearsal/);
 });
 
 test("patient and admin surfaces are bilingual, RTL, responsive, and recoverable", () => {
-  for (const source of [patient, admin]) { assert.match(source, /useReyatiLocale/); assert.match(source, /dir=\{ar \? "rtl" : "ltr"\}/); assert.match(source, /العربية/); assert.match(source, /English/); assert.match(source, /role="alert"/); }
-  assert.match(patient, /Loading your profile/); assert.match(patient, /No recorded changes yet/); assert.match(patient, /Try again/);
-  assert.match(admin, /Loading aggregate metrics/); assert.match(admin, /No rehearsals have run yet/); assert.match(admin, /Retry/);
+  for (const source of [patient, admin]) { assert.match(source, /useReyatiLocale/); assertRouteDirection(source); assertGlobalNavigation(); assertGlobalNavigation(); assert.match(source, /role="alert"/); }
+  assert.match(uiSource(patient), /Loading your profile/); assert.match(uiSource(patient), /No recorded changes yet/); assert.match(uiSource(patient), /Try again/);
+  assert.match(uiSource(admin), /Loading aggregate metrics/); assert.match(uiSource(admin), /No rehearsals have run yet/); assert.match(uiSource(admin), /Retry/);
 });

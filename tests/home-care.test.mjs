@@ -1,3 +1,4 @@
+import { uiSource } from "./fixtures/ui-contract.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -65,8 +66,8 @@ test("patient, partner, and admin APIs are private and rate limited", async () =
 
 test("all three role surfaces explain the safe operating boundary", async () => {
   const [patient, partner, admin] = await Promise.all([read("app/home-care/page.tsx"), read("app/partner/home-care/page.tsx"), read("app/admin/home-care/page.tsx")]);
-  assert.match(patient, /Trusted care, brought to your door/);
-  assert.match(partner, /The right professional\. The right visit/);
-  assert.match(partner, /does not imply live worker location tracking/);
-  assert.match(admin, /Approved supply\. Controlled escalation/);
+  assert.match(uiSource(patient), /Trusted care, brought to your door/);
+  assert.match(uiSource(partner), /The right professional\. The right visit/);
+  assert.match(uiSource(partner), /does not imply live worker location tracking/);
+  assert.match(uiSource(admin), /Approved supply\. Controlled escalation/);
 });

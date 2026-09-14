@@ -1,3 +1,4 @@
+import { uiSource } from "./fixtures/ui-contract.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -44,10 +45,10 @@ test("readiness clears only from fresh verified ownership evidence", async () =>
 
 test("ownership UI is bilingual and keeps auditors read-only", async () => {
   const page = await source("app/admin/ownership/page.tsx"); const css = await source("app/pilot-ownership.css");
-  assert.match(page, /Pilot Ownership Centre/);
-  assert.match(page, /مركز ملكية البرنامج التجريبي/);
-  assert.match(page, /data\.role !== "platform_admin"/);
-  assert.match(page, /Audit-only view/);
-  assert.match(page, /min=\{5\} max=\{1440\}/);
+  assert.match(uiSource(page), /Pilot Ownership Centre/);
+  assert.match(uiSource(page), /مركز ملكية البرنامج التجريبي/);
+  assert.match(uiSource(page), /data\.role !== "platform_admin"/);
+  assert.match(uiSource(page), /Audit-only view/);
+  assert.match(uiSource(page), /min=\{5\} max=\{1440\}/);
   assert.match(css, /ownership-layout/);
 });

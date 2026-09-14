@@ -382,7 +382,14 @@ test("core platform consoles share the global admin layout without collapsed tex
     "app/admin/finance/page.tsx",
     "app/admin/moderation/page.tsx",
   ];
-  for (const route of routes) assert.match(await source(route), /data-ui-workspace="admin"/);
+  for (const route of routes) {
+    const page = await source(route);
+    if (route === "app/admin/page.tsx") {
+      assert.match(page, /data-ui-workspace="admin"/);
+      assert.match(page, /<Workspace>/);
+    } else assert.match(page, /<AdminOperationsWorkspace/);
+  }
+  assert.match(await source("app/components/AdminOperationsWorkspace.tsx"), /data-ui-admin-operations=\{role === "admin" \|\| undefined\}/);
 
   const css = await source("app/ui/system.css");
   for (const selector of [

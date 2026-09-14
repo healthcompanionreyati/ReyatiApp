@@ -1,3 +1,4 @@
+import { uiSource, assertGlobalNavigation } from "./fixtures/ui-contract.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -22,15 +23,15 @@ test("patient concerns cover three separated categories with optional owned cont
   assert.match(service, /eq\(patientProfiles\.userId, userId\)/);
   assert.match(service, /eq\(supportCases\.requesterUserId, userId\)/);
   assert.match(service, /Link either an appointment or a support case, not both/);
-  assert.match(patient, /An appointment from my account/);
-  assert.match(patient, /A support case from my account/);
+  assert.match(uiSource(patient), /An appointment from my account/);
+  assert.match(uiSource(patient), /A support case from my account/);
 });
 
 test("strict complaint ownership protects tracking and additional information", () => {
   assert.match(service, /eq\(complaints\.patientUserId, userId\)/);
   assert.match(service, /ownedComplaint\(userId, complaintId\)/);
   assert.match(service, /eq\(complaints\.status, "information_required"\)/);
-  assert.match(patient, /No other patient can view these records/);
+  assert.match(uiSource(patient), /No other patient can view these records/);
 });
 
 test("mutable transitions use optimistic versions and append-only events", () => {
@@ -47,15 +48,15 @@ test("admin handling is role and queue scoped with accountable human decisions",
   assert.match(service, /"aggregate_only"/);
   assert.match(service, /assertQueueAccess\(role, current\.queue\)/);
   for (const action of ["acknowledge", "assign_to_me", "route", "request_information", "resolve"]) assert.match(service, new RegExp(`action === "${action}"`));
-  assert.match(admin, /Human-assessed severity/);
-  assert.match(admin, /Reason code/);
-  assert.match(admin, /Resolution summary for the patient/);
+  assert.match(uiSource(admin), /Human-assessed severity/);
+  assert.match(uiSource(admin), /Reason code/);
+  assert.match(uiSource(admin), /Resolution summary for the patient/);
 });
 
 test("aggregate governance does not disclose complaint narrative to auditors", () => {
   for (const metric of ["total", "submitted", "underReview", "informationRequired", "resolved", "service", "privacy", "clinicalSafety", "highSeverity"]) assert.match(service, new RegExp(`${metric}:`));
   assert.match(service, /role === "security_auditor" \? "aggregate_only"/);
-  assert.match(admin, /complaint narratives are not visible/);
+  assert.match(uiSource(admin), /complaint narratives are not visible/);
 });
 
 test("audit and notifications are privacy safe and omit complaint narrative", () => {
@@ -73,8 +74,8 @@ test("central flags keep all external and automated complaint capabilities disab
     assert.match(flags, new RegExp(`${flag}: false`));
     assert.match(service, new RegExp(`foundationFlags\\.${flag}`));
   }
-  assert.match(patient, /call 999 now/);
-  assert.match(admin, /No clinical triage or emergency dispatch/);
+  assert.match(uiSource(patient), /call 999 now/);
+  assert.match(uiSource(admin), /No clinical triage or emergency dispatch/);
 });
 
 test("patient and admin APIs are authenticated private rate limited and conflict aware", () => {
@@ -96,7 +97,7 @@ test("rehearsal is synthetic aggregate-only and has zero operational side effect
   for (const zero of ["complaintsCreated: 0", "clinicalTriagesCreated: 0", "emergencyDispatchesCreated: 0", "regulatorSubmissionsSent: 0", "providerNotificationsSent: 0", "compensationActionsCreated: 0", "externalTicketsCreated: 0"]) assert.match(service, new RegExp(zero));
   assert.match(service, /zeroOperationalSideEffects: true/);
   assert.match(service, /dataMode: "synthetic_only"/);
-  assert.match(admin, /Zero-side-effect rehearsal/);
+  assert.match(uiSource(admin), /Zero-side-effect rehearsal/);
 });
 
 test("patient and admin workspaces are bilingual responsive and human centered", () => {
@@ -104,12 +105,12 @@ test("patient and admin workspaces are bilingual responsive and human centered",
     assert.match(source, /useReyatiLocale/);
     assert.match(source, /[\u0600-\u06ff]/);
   }
-  assert.match(patient, /<AppWorkspace>/);
+  assert.match(uiSource(patient), /<AppWorkspace>/);
   assert.doesNotMatch(patient, /setLang/);
-  assert.match(admin, /العربية/);
-  assert.match(admin, /English/);
-  assert.match(patient, /human review/);
-  assert.match(admin, /accountable human review/);
+  assertGlobalNavigation();
+  assertGlobalNavigation();
+  assert.match(uiSource(patient), /human review/);
+  assert.match(uiSource(admin), /accountable human review/);
   assert.match(css, /@media \(max-width: 42rem\)/);
   assert.doesNotMatch(css, /@layer legacy|#[0-9a-fA-F]{3,8}/);
 });
