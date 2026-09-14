@@ -13,6 +13,11 @@ test("verification and sign-in instructions retain Clerk's native headings", () 
   for (const page of ["sign-in/[[...sign-in]]", "sign-up/[[...sign-up]]"]) {
     const source = readFileSync(new URL(`../app/${page}/page.tsx`, import.meta.url), "utf8");
     assert.doesNotMatch(source, /clerk-native-heading/);
-    assert.match(source, /rootBox: "clerk-qivaya-root"/);
+    assert.match(source, /appearance=\{authAppearance\}/);
   }
+  const shared = readFileSync(new URL("../app/components/AuthEntry.tsx", import.meta.url), "utf8");
+  assert.match(shared, /rootBox: styles\.widget/);
+  assert.match(shared, /headerTitle: styles\.widgetTitle/);
+  const css = readFileSync(new URL("../app/components/auth-entry.module.css", import.meta.url), "utf8");
+  assert.doesNotMatch(css, /\.widgetTitle\s*\{[^}]*display:\s*none/);
 });

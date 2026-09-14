@@ -50,6 +50,7 @@
 .header .actions :global(.qivaya-theme-toggle) { width: var(--qv-control); padding: 0; border-color: transparent; background: transparent; }
 .header .actions :global(.qivaya-theme-toggle) b { display: none; }
 .authTheme { position: fixed; inset-block-end: var(--qv-space-4); inset-inline-end: var(--qv-space-4); z-index: var(--qv-z-header); }
+.authEntryTheme { position: absolute; inset-block-start: var(--qv-space-4); inset-block-end: auto; }
 @media (max-width: 70rem) {
   .context { display: none; }
   .primary { gap: 0; }

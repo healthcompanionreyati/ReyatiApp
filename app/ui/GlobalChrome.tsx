@@ -45,7 +45,7 @@ export default function GlobalChrome() {
     }).catch(() => { /* Page-owned auth/error states remain authoritative. */ });
     return () => controller.abort();
   }, [workspace]);
-  if (!workspace) return <div className={styles.authTheme}><ThemeController /></div>;
+  if (!workspace) return <div className={`${styles.authTheme} ${/^\/sign-(in|up)(\/|$)/.test(path) ? styles.authEntryTheme : ""}`}><ThemeController /></div>;
   const navigation = navigationFor(workspace);
   const title = workspaceLabels[workspace][ar ? "ar" : "en"];
   const identityInitials = identity.split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toLocaleUpperCase();
