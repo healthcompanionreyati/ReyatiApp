@@ -28,4 +28,4 @@ This verifies the rendered entry screens, not password/OTP submission or all sub
 
 ## Release state
 
-Committed locally on `staging`. Not pushed or deployed: the preceding release is still waiting for Vercel deployment authorization. The user's currently open hosted tab therefore remains on the old design until publication. Production is unchanged.
+Committed as `73ef3a651dc627681993b866ad3dffca58be36ae` and deployed to protected Vercel Preview `dpl_CeASi7DsCFRkNuzcLrg58GnTChM6`. The existing `qivaya-staging-preview.vercel.app` alias now points to that deployment. Hosted sign-in was rechecked in light and dark themes; the card, labels, fields, buttons and footer are readable with no overlap. Production is unchanged.
