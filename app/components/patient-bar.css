@@ -6,7 +6,7 @@ header.qv-bar nav { display:flex; flex:1; justify-content:center; gap:3px; }
 header.qv-bar :is(a,button):hover,header.qv-bar [aria-current] { background:var(--qv-primary-soft,#e0f2f5); color:var(--qv-primary,#006478); }
 header.qv-bar [aria-current] { box-shadow:inset 0 -3px currentColor; }
 header.qv-bar :focus-visible { outline:3px solid currentColor; outline-offset:2px; }
-header.qv-bar .qv-account { background:#133b45; color:white; padding:0 18px; }
+header.qv-bar .app-account { background:#133b45; color:white; padding:0 18px; }
 header.qv-bar .qv-menu { display:none; }
 main.home-experience { overflow:visible!important; background:var(--qv-bg,#f7f9fa); }
 main.home-experience section.home-hero-v2 { display:grid!important; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important; width:min(1240px,92%)!important; margin:clamp(20px,3vw,44px) auto 0!important; padding:0!important; gap:0!important; min-height:0!important; border:1px solid var(--qv-border,#dce7ea)!important; border-radius:26px!important; overflow:hidden; background:var(--qv-surface,#fff)!important; align-items:stretch!important; }
@@ -34,7 +34,9 @@ main.home-experience .home-hero-visual img { position:absolute; inset:0; width:1
  main.home-experience section.home-hero-v2 { grid-template-columns:1fr!important; border-radius:18px!important; }
  main.home-experience .home-hero-v2 .home-hero-visual { display:none!important; }
  main.home-experience .home-primary-actions a.home-button { flex:1 1 auto; }
- header.qv-bar :is(button,.qv-account) { padding:0 7px; font-size:13px; }
+ header.qv-bar :is(button,.app-account) { padding:0 7px; font-size:13px; }
  header.qv-bar img { width:clamp(76px,24vw,116px); }
  header.qv-bar { flex-wrap:wrap; }
 }
+header.qv-bar .app-account.active { outline:2px solid var(--qv-primary,#007a8f); outline-offset:2px; }
+header.qv-bar .app-locale { flex-shrink:0; }
