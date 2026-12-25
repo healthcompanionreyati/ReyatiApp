@@ -141,7 +141,7 @@ export default function Home() {
     <section className="home-hero-v2">
       <div className="home-hero-copy">
         <p className="home-kicker">{ar ? "مساحة المريض" : "PATIENT WORKSPACE"}</p>
-        <h1>{welcome(user?.displayName, ar)}</h1>
+        <h1>{loading ? (ar ? "مرحباً بك في كيفايا" : "Welcome to Qivaya") : welcome(user?.displayName, ar)}</h1>
         <p className="home-lead">{ar ? "ابحث عن الرعاية وتابع مواعيدك وسجلاتك الصحية." : "Find care, manage your visits and check your health records."}</p>
         <div className="home-primary-actions">
           <a className="home-button primary" href="/providers">{ar ? "ابحث عن رعاية" : "Find care"}</a>
