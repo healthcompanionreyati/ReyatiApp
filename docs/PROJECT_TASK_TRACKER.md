@@ -2,6 +2,8 @@
 
 This file is the persistent source of truth for implementation work. Every batch must update this board in the same commit as the implementation. A task is marked done only when its acceptance evidence exists in the repository or the deployed production environment.
 
+- [ ] **IN PROGRESS — QV-UX-03: Patient navigation and compact greetings** — Shared patient header, Back and Home links, and account headings. Also corrected initial loading in the admin rehearsal screen. Pending release and signed-in UI verification.
+
 ## Status rules
 
 - `[x] DONE` — implemented, verified, and committed.

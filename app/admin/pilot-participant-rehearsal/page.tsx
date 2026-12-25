@@ -54,7 +54,20 @@ export default function PilotParticipantRehearsalPage() {
     finally { setLoading(false); }
   }, []);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    // Initial state already indicates loading. Ignore responses after unmount.
+    let active = true;
+    void requestCentre().then(next => {
+      if (!active) return;
+      setData(next);
+      setPlanId(next.selectedPlan?.id ?? "");
+    }).catch((cause: unknown) => {
+      if (active) setError(cause instanceof Error ? cause.message : "Participant rehearsal is unavailable");
+    }).finally(() => {
+      if (active) setLoading(false);
+    });
+    return () => { active = false; };
+  }, []);
 
   async function run() {
     if (!data?.selectedPlan) return;

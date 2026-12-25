@@ -1,4 +1,5 @@
 "use client";
+import { welcome } from "./components/Wayfinding";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import PatientHeader from "@/app/components/PatientHeader";
@@ -139,18 +140,18 @@ export default function Home() {
 
     <section className="home-hero-v2">
       <div className="home-hero-copy">
-        <p className="home-kicker">{ar ? "رعاية مترابطة بذكاء" : "CARE, INTELLIGENTLY CONNECTED"}</p>
-        <h1>{loading ? (ar ? "مرحباً بك في كيفايا" : "Welcome to Qivaya") : (ar ? `مرحباً، ${displayName}` : `Welcome, ${displayName}`)}</h1>
-        <p className="home-lead">{ar ? "رعايتك ومواعيدك وسجلاتك في مساحة آمنة وواضحة، مصممة لتساعدك على معرفة الخطوة التالية." : "Your care, appointments, and records in one secure, clear workspace—designed to make the next step easy to understand."}</p>
+        <p className="home-kicker">{ar ? "مساحة المريض" : "PATIENT WORKSPACE"}</p>
+        <h1>{loading ? (ar ? "مرحباً بك في كيفايا" : "Welcome to Qivaya") : welcome(user?.displayName, ar)}</h1>
+        <p className="home-lead">{ar ? "ابحث عن الرعاية وتابع مواعيدك وسجلاتك الصحية." : "Find care, manage your visits and check your health records."}</p>
         <div className="home-primary-actions">
           <a className="home-button primary" href="/providers">{ar ? "ابحث عن رعاية" : "Find care"}</a>
-          <a className="home-button secondary" href="/navigator">{ar ? "ابدأ بموجّه الرعاية" : "Start with Care Navigator"}</a>
+          <a className="home-button secondary" href="/navigator">{ar ? "موجّه الرعاية" : "Care Navigator"}</a>
         </div>
         <p className="home-emergency"><span aria-hidden="true">999</span>{ar ? "لحالة طارئة تهدد الحياة في قطر، اتصل على 999 فوراً." : "For a life-threatening emergency in Qatar, call 999 immediately."}</p>
       </div>
       <div className="home-hero-visual" aria-hidden="true">
         <img src="/brand/care-conversation.webp" alt="" width="960" height="640" decoding="async" fetchPriority="high" />
-        <span className="home-weave cyan" /><span className="home-weave white" /><span className="home-weave sand" />
+
       </div>
     </section>
 
