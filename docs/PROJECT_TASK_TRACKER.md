@@ -2,6 +2,8 @@
 
 This file is the persistent source of truth for implementation work. Every batch must update this board in the same commit as the implementation. A task is marked done only when its acceptance evidence exists in the repository or the deployed production environment.
 
+- [ ] IN PROGRESS — Patient navigation, Back and Home links, safe compact greetings. Pending release and signed-in UI verification.
+
 ## Status rules
 
 - `[x] DONE` — implemented, verified, and committed.
