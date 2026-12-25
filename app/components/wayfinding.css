@@ -1,0 +1,10 @@
+nav.qv-way { display:flex; align-items:center; gap:12px; flex-wrap:wrap; min-height:52px; padding:4px clamp(14px,4vw,68px); color:var(--qv-text,#133b45); background:var(--qv-surface,#fff); border-bottom:1px solid var(--qv-border,#d7e6eb); font:600 14px/1.45 Manrope,Arial,sans-serif; }
+nav.qv-way a { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; color:var(--qv-primary,#007a8f); text-decoration:none; }
+nav.qv-way a:first-child { padding-inline-end:14px; border-inline-end:1px solid var(--qv-border,#d7e6eb); }
+nav.qv-way a:hover { text-decoration:underline; }
+nav.qv-way a:focus-visible { outline:3px solid currentColor; outline-offset:2px; }
+nav.qv-way strong { overflow-wrap:anywhere; }
+
+.auth-stage > header:has(.qv-way) { height:auto; min-height:52px; flex-wrap:wrap; gap:8px; }
+.auth-stage > header nav.qv-way { padding:0; border:none; background:transparent; }
+.auth-stage > header nav.qv-way :is(strong,span:not(a span)) { display:none; }

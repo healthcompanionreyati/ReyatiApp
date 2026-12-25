@@ -1,16 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useReyatiLocale } from "./useReyatiLocale";
 
 type DockItem = { href: string; icon: string; label: string; exact?: boolean; aliases?: string[] };
 
 const patientItems: DockItem[] = [
-  { href: "/", icon: "H", label: "Home", exact: true },
-  { href: "/providers", icon: "C", label: "Find care", aliases: ["/navigator", "/facilities", "/saved-care"] },
-  { href: "/appointments", icon: "A", label: "Visits", aliases: ["/queue", "/pre-visit-intake", "/appointment-preparation", "/appointment-accommodations", "/post-visit-actions"] },
-  { href: "/wallet", icon: "R", label: "My health", aliases: ["/laboratory", "/diagnostic-imaging", "/pharmacy", "/care-plan", "/health-profile", "/emergency-profile", "/immunizations", "/screening-history", "/health-measurements", "/symptom-journal", "/wellness-journal", "/document-capture", "/record-index", "/care-timeline"] },
-  { href: "/journeys", icon: "M", label: "More", aliases: ["/family", "/payments", "/payment-receipts", "/support", "/notifications", "/account", "/privacy-rights", "/consents", "/benefits", "/insurance", "/reviews", "/complaints", "/settings", "/notification-preferences", "/service-status", "/health-library", "/connections", "/device-connections"] },
+  { href: "/", icon: "⌂", label: "Home", exact: true },
+  { href: "/providers", icon: "⌕", label: "Find care", aliases: ["/navigator", "/facilities", "/saved-care"] },
+  { href: "/appointments", icon: "▦", label: "Visits", aliases: ["/queue", "/pre-visit-intake", "/appointment-preparation", "/appointment-accommodations", "/post-visit-actions"] },
+  { href: "/wallet", icon: "▤", label: "My health", aliases: ["/laboratory", "/diagnostic-imaging", "/pharmacy", "/care-plan", "/health-profile", "/emergency-profile", "/immunizations", "/screening-history", "/health-measurements", "/symptom-journal", "/wellness-journal", "/document-capture", "/record-index", "/care-timeline"] },
+  { href: "/journeys", icon: "•••", label: "More", aliases: ["/family", "/payments", "/payment-receipts", "/support", "/notifications", "/account", "/privacy-rights", "/consents", "/benefits", "/insurance", "/reviews", "/complaints", "/settings", "/notification-preferences", "/service-status", "/health-library", "/connections", "/device-connections"] },
 ];
 
 const providerItems: DockItem[] = [
@@ -25,7 +25,7 @@ const adminItems: DockItem[] = [
   { href: "/admin", icon: "O", label: "Overview", exact: true },
   { href: "/admin/verification", icon: "V", label: "Verify" },
   { href: "/admin/finance", icon: "F", label: "Finance" },
-  { href: "/admin/cases", icon: "C", label: "Cases" },
+  { href: "/admin/cases", icon: "⌕", label: "Cases" },
   { href: "/admin/audit", icon: "A", label: "Audit" },
 ];
 
@@ -52,16 +52,13 @@ function active(path: string, item: DockItem) {
 export default function MobileDock() {
   const [locale] = useReyatiLocale();
   const ar = locale === "ar";
-  const [path, setPath] = useState("");
-  useEffect(() => {
-    const updatePath = () => setPath(window.location.pathname);
-    queueMicrotask(updatePath);
-  }, []);
+  const path = usePathname() || "";
+
 
   let items: DockItem[] | null = null;
   let label = ar ? "تنقل المريض" : "Patient navigation";
   const providerRoute = path === "/provider" || path.startsWith("/provider/");
-  if (path && !providerRoute && !path.startsWith("/admin") && !path.startsWith("/partner") && !path.startsWith("/auth") && !path.startsWith("/signin") && !path.startsWith("/demo")) items = patientItems;
+  if (path && !providerRoute && !path.startsWith("/admin") && !path.startsWith("/partner") && !path.startsWith("/auth") && !path.startsWith("/sign-") && !path.startsWith("/signin") && !path.startsWith("/demo")) items = patientItems;
   if (providerRoute) { items = providerItems; label = ar ? "تنقل مقدم الرعاية" : "Provider navigation"; }
   if (path.startsWith("/admin")) { items = adminItems; label = ar ? "تنقل الإدارة" : "Administration navigation"; }
   if (path.startsWith("/partner")) { items = partnerItems; label = ar ? "تنقل الشريك" : "Partner navigation"; }
